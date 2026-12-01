@@ -1,0 +1,44 @@
+# Todo lo que necesita el repo: pipeline, grafo y agente, web, scripts y tests.
+# Versiones exactas del portátil donde salieron las cifras oficiales (Python 3.12):
+#   pip install -r requirements.txt
+# Aparte: Tesseract necesita su programa con el idioma español, y el agente E,
+# llama-server con el modelo.
+
+# Rueda de PyTorch solo para CPU
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Núcleo
+numpy==2.2.6
+pillow==13.0.0
+pydantic==2.13.3
+rapidfuzz==3.14.3
+PyYAML==6.0.2
+
+# OpenCV: paddlex pide el contrib y docTR el normal; los dos dan el mismo módulo cv2,
+# así que van en la misma versión para que no importe cuál se instale el último.
+opencv-contrib-python==4.10.0.84
+opencv-python==4.10.0.84
+
+# OCR
+paddlepaddle==3.3.1
+paddleocr==3.5.0
+paddlex==3.5.1
+python-doctr==1.0.1
+torch==2.6.0
+torchvision==0.21.0
+pytesseract==0.3.13
+
+# Grafo
+langgraph==1.2.4
+
+# Web
+fastapi==0.136.1
+uvicorn==0.34.0
+python-multipart==0.0.28
+
+# Scripts y tests
+prettytable==3.17.0
+psutil==7.0.0
+pytest==8.3.5
+httpx==0.28.1
+ruff==0.11.5
