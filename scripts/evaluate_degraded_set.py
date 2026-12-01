@@ -112,14 +112,13 @@ def support_info(result: dict, final: dict[str, tuple]) -> dict:
     Útil es la que cambia algo: el filtro, si marca verificaciones; la relectura, si
     incorpora un valor y su verificación cambia de estado.
     """
-    from src.agentic.tools import CAMPO_VERIFICACION
-
     first = {k: tuple(v) for k, v in ((result.get("first_pass") or {}).get("statuses") or {}).items()}
     runs = []
     for e in result.get("support_log") or []:
         if e["function"] == "IMAGE_QUALITY":
             useful = e["marked"]
         else:
+            from src.agentic.tools import CAMPO_VERIFICACION  # solo hace falta con relecturas
             verif = CAMPO_VERIFICACION[e["target"]]
             useful = e["incorporated"] and first.get(verif) != final.get(verif)
         runs.append({**e, "useful": bool(useful)})
