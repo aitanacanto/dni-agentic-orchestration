@@ -1,4 +1,4 @@
-"""Normalización del texto: limpieza del OCR y forma común para comparar nombres."""
+"""Normalización del texto: limpieza del OCR y formas comunes para comparar."""
 import re
 import unicodedata
 
@@ -34,3 +34,14 @@ def normalize_text(text: str | None) -> str | None:
     text = strip_accents(text.upper().strip())
     text = re.sub(r"[^A-Z0-9\s]", " ", text)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def normalize_reading(text: str | None) -> str | None:
+    """Mayúsculas, sin tildes y con espacios simples, pero con la puntuación.
+
+    Sirve para comparar dos lecturas de un mismo campo: ESPAÑOLA y ESPANOLA son la misma.
+    """
+    if text is None:
+        return None
+    decomposed = unicodedata.normalize("NFKD", text.upper())
+    return " ".join("".join(c for c in decomposed if not unicodedata.combining(c)).split())

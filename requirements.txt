@@ -14,10 +14,13 @@ pydantic==2.13.3
 rapidfuzz==3.14.3
 PyYAML==6.0.2
 
-# OpenCV: paddlex pide el contrib y docTR el normal; los dos dan el mismo módulo cv2,
-# así que van en la misma versión para que no importe cuál se instale el último.
+# OpenCV: paddlex pide el contrib y docTR el normal, y los tres paquetes dan el mismo
+# módulo cv2. En el entorno de referencia manda el headless 5.0, el último instalado;
+# para asegurarlo, después de instalar esto:
+#   pip install --force-reinstall --no-deps opencv-python-headless==5.0.0.93
 opencv-contrib-python==4.10.0.84
-opencv-python==4.10.0.84
+opencv-python==4.13.0.92
+opencv-python-headless==5.0.0.93
 
 # OCR
 paddlepaddle==3.3.1
