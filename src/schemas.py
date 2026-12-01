@@ -72,6 +72,7 @@ class DocumentEvidence(BaseModel):
 
     @model_validator(mode="after")
     def _check_dates_order(self) -> DocumentEvidence:
+        """Anota si la caducidad no es posterior al nacimiento."""
         if not (self.birth_date.value and self.expiry_date.value):
             return self
         try:

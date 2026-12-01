@@ -75,6 +75,7 @@ def compare_name_components(
 
 
 def _status_from_score(score: float) -> str:
+    """Estado según la puntuación de parecido."""
     if score >= COMPONENT_FUZZY:
         return "fuzzy_match"
     if score >= COMPONENT_WEAK:

@@ -17,6 +17,9 @@ LINE2_PATTERN = re.compile(r"(\d{6}\d[MFX]\d{6}\d[A-Z]{3})([A-Z0-9<]{0,11})(\d)"
 LINE1_PATTERN = re.compile(r"I[D<]?ESP[A-Z0-9<]{20,}")
 MIN_LINE3_CHARS = 10
 
+# Un nacimiento con año de dos cifras mayor que este es del siglo XX.
+BIRTH_CENTURY_PIVOT = 26
+
 
 @dataclass
 class TD1Lines:
@@ -35,6 +38,7 @@ def icao_check(data: str) -> int:
 
 
 def _char_value(char: str) -> int:
+    """Valor de un carácter para el dígito de control."""
     if char == "<":
         return 0
     if char.isdigit():
@@ -42,6 +46,13 @@ def _char_value(char: str) -> int:
     if "A" <= char <= "Z":
         return ord(char) - ord("A") + 10
     return 0
+
+
+def mrz_full_year(yy: int, is_expiry: bool) -> int:
+    """Año con cuatro cifras de una fecha de la MRZ. La caducidad siempre es 20xx."""
+    if is_expiry or yy <= BIRTH_CENTURY_PIVOT:
+        return 2000 + yy
+    return 1900 + yy
 
 
 def parse_mrz_from_back(
@@ -66,6 +77,7 @@ def _extract_td1_lines(
     nif: str | None,
     support_number: str | None,
 ) -> TD1Lines | None:
+    """Las tres líneas de la MRZ dentro del texto OCR."""
     text = ocr_text.upper()
 
     # La línea 2 es la más fácil de reconocer y sirve de ancla para las otras dos.
@@ -110,6 +122,7 @@ def _reconstruct_line1(support_number: str, nif: str) -> str:
 
 
 def _read_line3(text_after_line2: str) -> str | None:
+    """Línea 3 a partir del texto que sigue a la línea 2."""
     chars: list[str] = []
     for char in text_after_line2.lstrip():
         if char.isalpha() and char.isupper():
@@ -182,6 +195,7 @@ def _verify_check_digits(line1: str, line2: str) -> tuple[dict[str, bool], dict[
 
 
 def _check(data: str, check_char: str, shown_value: str | None = None) -> tuple[bool, dict]:
+    """Comprueba un dígito de control y devuelve su detalle."""
     calculated = icao_check(data)
     detail = {
         "field_value": shown_value or data,
@@ -193,6 +207,7 @@ def _check(data: str, check_char: str, shown_value: str | None = None) -> tuple[
 
 
 def _score_from_checks(valid: dict[str, bool]) -> int:
+    """Porcentaje de dígitos de control correctos."""
     return int(sum(valid.values()) / len(valid) * 100)
 
 
@@ -210,4 +225,5 @@ def _split_names(line3: str) -> tuple[str, str]:
 
 
 def _parse_sex(char: str) -> Sex:
+    """Sexo de la MRZ; X si la letra no es válida."""
     return Sex(char) if char in ("M", "F", "X") else Sex.X

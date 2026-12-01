@@ -47,6 +47,7 @@ def _all_words(result) -> Iterator:
 
 
 def _to_bbox(geometry) -> BBox:
+    """Caja de docTR en nuestro formato."""
     top_left, bottom_right = geometry[0], geometry[1]  # ya normalizadas a [0, 1]
     return BBox(
         x_min=float(top_left[0]),

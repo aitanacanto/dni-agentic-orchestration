@@ -35,6 +35,7 @@ def compare_document_number(front_fields: dict, back_fields: dict) -> dict:
 
 
 def _compare_nifs(front_nif: str | None, back_nif: str | None) -> dict:
+    """Estado de la comparación entre los dos NIF."""
     if not front_nif and not back_nif:
         return {"status": "not_comparable", "severity": "warning"}
 

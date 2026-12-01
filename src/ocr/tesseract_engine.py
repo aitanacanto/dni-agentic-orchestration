@@ -52,6 +52,7 @@ class TesseractOCREngine(OCREngine):
 
 
 def _to_confidence(raw) -> float:
+    """Confianza de Tesseract entre 0 y 1."""
     try:
         return float(raw) / 100.0  # Tesseract la da de 0 a 100
     except (TypeError, ValueError):
