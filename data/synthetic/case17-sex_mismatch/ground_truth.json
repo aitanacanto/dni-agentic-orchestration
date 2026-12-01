@@ -1,0 +1,30 @@
+{
+  "case_id": "case_17",
+  "manipulation_type": "sex_mismatch",
+  "tool_used": "nano_banana",
+  "front_image": "data/synthetic/case17-sex_mismatch/front_case17.jpg",
+  "back_image": "data/synthetic/case17-sex_mismatch/back_case17.jpg",
+  "fields_modified": [
+    "sex"
+  ],
+  "fields_intact": [
+    "document_number",
+    "support_number",
+    "name",
+    "surnames",
+    "birth_date",
+    "issue_date",
+    "expiry_date",
+    "mrz"
+  ],
+  "original_value": "F",
+  "modified_value": "M",
+  "_attack_model": "Atacante que cambia el sexo del anverso (F -> M); la MRZ del reverso conserva F.",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [],
+  "expected_failing_verifications": [
+    "CROSS_SEX"
+  ],
+  "_missing_reason_code": "El agente marca la verificacion CROSS_SEX como fallida, pero no emite un reason code especifico: no existe un codigo tipo CROSS_SEX_MISMATCH en decision_agent.py. La deteccion se mide por la verificacion fallida, no por reason code.",
+  "notes": "Caso que motivo anadir la verificacion cruzada CROSS_SEX. El anverso es el manipulado; el reverso es el especimen 4.0 original (MRZ con sexo F)."
+}

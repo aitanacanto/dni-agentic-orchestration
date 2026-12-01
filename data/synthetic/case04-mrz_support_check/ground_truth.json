@@ -1,0 +1,40 @@
+{
+  "case_id": "case_04",
+  "manipulation_type": "mrz_check_digit_document_number",
+  "tool_used": "mrz_generator",
+  "front_image": "data/synthetic/case04-mrz_support_check/front_case4.jpg (espécimen original sin tocar)",
+  "back_image": "data/synthetic/case04-mrz_support_check/back_case4.jpg",
+  "fields_modified": [
+    "doc_number_check"
+  ],
+  "mrz_lines": [
+    "IDESPCAA000000999999999R<<<<<<",
+    "8001014F3106028ESP<<<<<<<<<<<6",
+    "ESPANOLA<ESPANOLA<<CARMEN<<<<<"
+  ],
+  "corruption_detail": {
+    "doc_number_check": {
+      "original": "4",
+      "corrupted": "9",
+      "auto_adjusted": false
+    }
+  },
+  "calculated_checks": {
+    "doc_number_check": "4",
+    "birth_check": "4",
+    "expiry_check": "8",
+    "composite": "6"
+  },
+  "expected_detection": "MRZ check del número de soporte KO",
+  "expected_decision": "revision_manual",
+  "expected_reason_codes": [
+    "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+  ],
+  "expected_failing_verifications": [
+    "MRZ_ICAO"
+  ],
+  "expected_failing_check_digits": [
+    "document_number"
+  ],
+  "notes": "MRZ generada sinteticamente sobre plantilla inpainted del especimen. El digito de control del numero de soporte se cambia de 4 a 9 en la linea 1 impresa; el compuesto se calcula sobre la linea ya corrupta, de modo que en el documento impreso falla exactamente el digito atacado. Decision esperada (justificacion de diseno): un digito de control es un unico caracter leido por OCR, asi que un solo digito fallido es ambiguo entre manipulacion y error de lectura; corresponde revision humana (revision_manual), no un rechazo automatico. Deteccion indirecta (hallazgo 1): el parser TD1 rechaza la linea 1 leida porque su digito de control (9) no cuadra y la reconstruye desde el NIF y el soporte del anverso con el digito correcto (4); asi el digito atacado deja de ser observable y la corrupcion solo aflora en el digito compuesto, que el generador calculo sobre la linea corrupta impresa. El texto anterior de expected_detection ('MRZ check compuesto KO (deteccion indirecta, ver notes)') describia como lo veia el sistema, no la manipulacion disenada. Con expected_failing_check_digits = ['document_number'] este caso no coincide en diagnostico mientras la reconstruccion oculte el digito atacado: esa discrepancia es la evidencia del hallazgo. Con PassportEye operativo (score>=30) la atribucion seria directa."
+}

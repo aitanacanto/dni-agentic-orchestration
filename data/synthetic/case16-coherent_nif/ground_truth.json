@@ -1,0 +1,57 @@
+{
+  "case_id": "case_16",
+  "manipulation_type": "coherent_identity_swap",
+  "manipulation_scope": "full_coherent",
+  "tool_used": "nano_banana + mrz_generator",
+  "front_image": "data/synthetic/case16-coherent_nif/front_case16.jpg",
+  "back_image": "data/synthetic/case16-coherent_nif/back_case16.jpg",
+  "fields_modified": [
+    "nif_anverso_principal",
+    "nif_anverso_lateral",
+    "nif_mrz",
+    "mrz_check_digits"
+  ],
+  "fields_intact": [
+    "support_number",
+    "name",
+    "surnames",
+    "birth_date",
+    "issue_date",
+    "expiry_date",
+    "sex"
+  ],
+  "original_value": "99999999R",
+  "modified_value": "12345678Z",
+  "mrz_lines": [
+    "IDESPCAA000000412345678Z<<<<<<",
+    "8001014F3106028ESP<<<<<<<<<<<7",
+    "ESPANOLA<ESPANOLA<<CARMEN<<<<<"
+  ],
+  "mrz_check_digits": {
+    "document_number": {
+      "value": "4",
+      "valid": true
+    },
+    "birth_date": {
+      "value": "4",
+      "valid": true
+    },
+    "expiry_date": {
+      "value": "8",
+      "valid": true
+    },
+    "composite": {
+      "value": "7",
+      "valid": true
+    }
+  },
+  "expected_decision": "valido",
+  "expected_reason_codes": [
+    "ALL_CHECKS_PASSED"
+  ],
+  "expected_failing_verifications": [],
+  "_rationale": "El NIF se sustituyo de forma coherente en TODAS sus apariciones: las dos del anverso (principal y lateral) y la de la MRZ del reverso, con los digitos de control ICAO 9303 recalculados y un NIF valido por modulo 23 (12345678Z). El documento es internamente consistente en todas sus verificaciones cruzadas, y el sistema lo acepta como valido.",
+  "_theoretical_limit": "Este caso delimita el alcance de la validacion por coherencia interna: un swap de identidad coherente en todas las fuentes del documento es indetectable por este metodo. Detectarlo exigiria verificacion biometrica, consulta de registros oficiales o analisis forense de imagen, todos ellos fuera del alcance del sistema.",
+  "_complementary_case": "case_12 cubre el escenario detectable: una falsificacion parcial (solo el anverso alterado) que rompe la coherencia cruzada anverso-MRZ y se detecta via CROSS_NIF. La pareja case_12 / case_16 delimita la frontera entre lo que el sistema detecta y lo que no.",
+  "notes": "La MRZ es internamente perfecta (score 100, 4/4 check digits OK) y coherente con el anverso, por lo que ninguna verificacion falla. El resultado valido NO es un fallo del sistema: es el limite teorico documentado del enfoque."
+}

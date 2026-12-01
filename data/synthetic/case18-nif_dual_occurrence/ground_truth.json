@@ -1,0 +1,49 @@
+{
+  "case_id": "case_18",
+  "manipulation_type": "nif_intra_front_inconsistency",
+  "tool_used": "nano_banana",
+  "back_image": "data/synthetic/case18-nif_dual_occurrence/back_case18.jpg",
+  "fields_modified": [
+    "document_number"
+  ],
+  "fields_intact": [
+    "support_number",
+    "name",
+    "surnames",
+    "birth_date",
+    "issue_date",
+    "expiry_date",
+    "sex",
+    "mrz"
+  ],
+  "original_value": "99999999R",
+  "modified_value": "12345678Z",
+  "_attack_model": "El DNI 4.0 imprime el NIF dos veces en el anverso (numero principal junto a la etiqueta DNI, y una repeticion pequena en el margen izquierdo). El atacante altera UNA SOLA de las dos apariciones para hacerla coincidir con la MRZ del reverso (12345678Z), dejando la otra con el valor original (99999999R). Las dos variantes cubren las dos elecciones posibles: 18a altera la lateral, 18b altera la principal. Un documento autentico nunca lleva dos NIF distintos impresos, asi que la incoherencia intra-anverso es por si sola prueba de manipulacion.",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [
+    "FRONT_NIF_INCONSISTENT"
+  ],
+  "expected_failing_verifications": [
+    "FRONT_NIF_CONSISTENCY"
+  ],
+  "_known_limitation": "La variante 18a NO se detecta (sale valido) y el sistema queda asimetrico ante la MISMA manipulacion. Causa raiz: el detector de PaddleOCR falla al segmentar el numero PRINCIPAL del 4.0 cuando su valor es '99999999R' (ocho digitos identicos); recupera solo el fragmento de cola '99R' (x=638-741), que se descarta por no encajar en el patron NIF. En 18a la aparicion intacta es justo la principal, asi que el OCR solo entrega la lateral ya alterada (12345678Z), que coincide con la MRZ: no hay dos valores que comparar y la verificacion queda inerte. En 18b la alterada es la principal (12345678Z, digitos variados) y ambas se leen, por lo que FRONT_NIF_CONSISTENCY dispara como regla dura. Verificado que NO es un problema de umbral de confianza (identico con min_confidence=0.0: el detector nunca genera caja para la region) ni del patron de extraccion. Es un ARTEFACTO DEL NIF FICTICIO DEL ESPECIMEN: ningun DNI real tiene ocho digitos identicos. Con NIF de digitos variados ambas apariciones se leen correctamente (case_16 y la variante 18b lo demuestran, conf 1.00). Se conservan ambas variantes sin regenerar para documentar la asimetria y su causa.",
+  "variants": [
+    {
+      "variant_id": "18a",
+      "front_image": "data/synthetic/case18-nif_dual_occurrence/front_case18a.jpg",
+      "altered_appearance": "lateral",
+      "front_nif_lateral": "12345678Z",
+      "front_nif_principal": "99999999R",
+      "_detection_note": "No detectable con el OCR actual: la aparicion principal intacta (99999999R) no se lee (fragmento '99R'), de modo que solo se observa la lateral alterada, coherente con la MRZ."
+    },
+    {
+      "variant_id": "18b",
+      "front_image": "data/synthetic/case18-nif_dual_occurrence/front_case18b.jpg",
+      "altered_appearance": "principal",
+      "front_nif_lateral": "99999999R",
+      "front_nif_principal": "12345678Z",
+      "_detection_note": "Detectable: ambas apariciones se leen (12345678Z principal, 99999999R lateral) y FRONT_NIF_CONSISTENCY falla como regla dura."
+    }
+  ],
+  "notes": "Caso que motivo anadir la verificacion FRONT_NIF_CONSISTENCY (coherencia entre las apariciones repetidas del NIF en el anverso) y el reason code FRONT_NIF_INCONSISTENT. La MRZ del reverso (back.jpg) lleva 12345678Z. Las dos variantes comparten reverso y solo difieren en cual de las dos apariciones del anverso fue alterada."
+}

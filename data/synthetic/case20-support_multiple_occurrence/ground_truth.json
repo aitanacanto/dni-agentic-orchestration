@@ -1,0 +1,49 @@
+{
+  "case_id": "case_20",
+  "manipulation_type": "support_dual_occurrence_mismatch",
+  "tool_used": "nano_banana",
+  "back_image": "data/synthetic/case20-support_multiple_occurrence/back_case20.jpg",
+  "fields_modified": [
+    "support_number"
+  ],
+  "fields_intact": [
+    "document_number",
+    "name",
+    "surnames",
+    "birth_date",
+    "issue_date",
+    "expiry_date",
+    "sex",
+    "mrz"
+  ],
+  "original_value": "CAA000000",
+  "modified_value": "CAB000000",
+  "_attack_model": "El numero de soporte aparece dos veces en el anverso: bajo la etiqueta NUM SOPORTE y grabado en el holograma ovalado del margen superior derecho. El atacante altera UNA sola de las dos apariciones, dejando la otra con el valor original. Las dos variantes cubren las dos elecciones posibles.",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [
+    "FRONT_SUPPORT_INCONSISTENT"
+  ],
+  "expected_failing_verifications": [
+    "FRONT_SUPPORT_CONSISTENCY"
+  ],
+  "_confusable_guard_note": "CAA000000 y CAB000000 difieren en un unico caracter (A frente a B), que es justo la forma que ablanda la guarda de caracteres confundibles de FRONT_SUPPORT_CONSISTENCY. La guarda NO se activa aqui porque el par {A,B} no pertenece al conjunto de confundibles {0/O, 5/S, 1/I, 8/B, 2/Z}, definido a partir de confusiones opticas reales del OCR. El caso confirma que la guarda es lo bastante estrecha para no enmascarar esta manipulacion: la regla dura dispara con normalidad.",
+  "variants": [
+    {
+      "variant_id": "20a",
+      "front_image": "data/synthetic/case20-support_multiple_occurrence/front_case20a.jpg",
+      "altered_appearance": "etiqueta_num_soporte",
+      "front_support_label": "CAB000000",
+      "front_support_hologram": "CAA000000",
+      "_detection_note": "Verificado por OCR: etiqueta CAB000000 (conf 0.95, alterada) y holograma CAA000000 (conf 0.87, intacto). Ambas superan el umbral de confianza de 0.85, asi que la verificacion es evaluable."
+    },
+    {
+      "variant_id": "20b",
+      "front_image": "data/synthetic/case20-support_multiple_occurrence/front_case20b.jpg",
+      "altered_appearance": "holograma",
+      "front_support_label": "CAA000000",
+      "front_support_hologram": "CAB000000",
+      "_detection_note": "Verificado por OCR: etiqueta CAA000000 (conf 0.94, intacta) y holograma CAB000000 (conf 0.98, alterado). Caso inverso de 20a."
+    }
+  ],
+  "notes": "Primer caso que ejercita la rama de FALLO de FRONT_SUPPORT_CONSISTENCY. Complementa a case_15, donde la manipulacion afecto a las DOS apariciones y por tanto la coherencia interna pasaba, detectandose via CROSS_SUPPORT contra la MRZ. Aqui la manipulacion es parcial y la delata el propio anverso. El reverso es el especimen 4.0 original (MRZ con soporte CAA000000)."
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "case_15",
+  "manipulation_type": "support_number_mismatch",
+  "tool_used": "nano_banana",
+  "front_image": "data/synthetic/case15-soporte_mismatch/front_case15.jpg",
+  "back_image": "data/synthetic/case15-soporte_mismatch/back_case15.jpg",
+  "fields_modified": [
+    "support_number"
+  ],
+  "fields_intact": [
+    "document_number",
+    "name",
+    "surnames",
+    "birth_date",
+    "issue_date",
+    "expiry_date",
+    "sex",
+    "mrz"
+  ],
+  "original_value": "CAA000000",
+  "modified_value": "CAB000000",
+  "_attack_model": "Atacante que cambia el numero de soporte del anverso (CAA000000 -> CAB000000) en sus dos apariciones; la MRZ del reverso conserva CAA000000.",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [
+    "CROSS_SUPPORT_MISMATCH"
+  ],
+  "expected_failing_verifications": [
+    "CROSS_SUPPORT"
+  ],
+  "notes": "Caso que motivo anadir la verificacion cruzada CROSS_SUPPORT, que no existia. El anverso es el manipulado; el reverso es el especimen 4.0 original (MRZ con soporte CAA000000)."
+}

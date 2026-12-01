@@ -1,0 +1,31 @@
+{
+  "case_id": "case_03",
+  "manipulation_type": "nif_format_too_short",
+  "tool_used": "nano_banana",
+  "front_image": "data/synthetic/case03-invalid_format/front_case3.jpg",
+  "back_image": "data/synthetic/case03-invalid_format/back_case3.jpg",
+  "fields_modified": [
+    "document_number"
+  ],
+  "fields_intact": [
+    "support_number",
+    "name",
+    "surnames",
+    "birth_date",
+    "issue_date",
+    "expiry_date",
+    "sex",
+    "mrz"
+  ],
+  "original_value": "99999999R",
+  "modified_value": "9999999R",
+  "_attack_model": "Atacante que elimina un digito del NIF, dejandolo con 7 digitos + letra (longitud anomala).",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [
+    "NIF_FORMAT_INVALID"
+  ],
+  "expected_failing_verifications": [
+    "NIF_MOD23"
+  ],
+  "notes": "Caso que motivo separar el fallo de FORMATO del fallo de CHECKSUM en el validador. El anverso es el manipulado; el reverso es el especimen 4.0 original."
+}

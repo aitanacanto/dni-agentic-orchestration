@@ -1,0 +1,31 @@
+{
+  "case_id": "case_12",
+  "manipulation_type": "nif_front_back_mismatch",
+  "tool_used": "nano_banana",
+  "front_image": "data/synthetic/case12-nif_mismatch_back_front/front_case12.jpg",
+  "back_image": "data/synthetic/case12-nif_mismatch_back_front/back_case12.jpg",
+  "fields_modified": [
+    "document_number"
+  ],
+  "fields_intact": [
+    "support_number",
+    "name",
+    "surnames",
+    "birth_date",
+    "issue_date",
+    "expiry_date",
+    "sex",
+    "mrz"
+  ],
+  "original_value": "99999999R",
+  "modified_value": "12345678Z",
+  "_attack_model": "Atacante que cambia el NIF del anverso a 12345678Z de forma coherente en sus dos apariciones (principal y lateral); la MRZ del reverso conserva 99999999R. 12345678Z es un NIF valido en modulo 23, por lo que NIF_MOD23 pasa: la deteccion depende exclusivamente de la coherencia anverso vs MRZ. Es el espejo de case_16 (alli se cambio la MRZ; aqui se cambia el anverso).",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [
+    "CROSS_DOCNUM_MISMATCH"
+  ],
+  "expected_failing_verifications": [
+    "CROSS_NIF"
+  ],
+  "notes": "diseño a confirmar. Valores leidos por OCR del anverso: NIF 12345678Z en ambas posiciones, soporte CAA000000 y demas campos intactos. El anverso es el manipulado; el reverso es el especimen 4.0 original (MRZ con 99999999R)."
+}

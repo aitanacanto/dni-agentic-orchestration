@@ -1,0 +1,32 @@
+{
+  "case_id": "case_01",
+  "manipulation_type": "nif_checksum_invalid_letter",
+  "tool_used": "nano_banana",
+  "front_image": "data/synthetic/case01-incorrect_letter/front_case1.jpg",
+  "back_image": "data/synthetic/case01-incorrect_letter/back_case1.jpg",
+  "fields_modified": [
+    "document_number"
+  ],
+  "fields_intact": [
+    "support_number",
+    "name",
+    "surnames",
+    "birth_date",
+    "issue_date",
+    "expiry_date",
+    "sex",
+    "mrz"
+  ],
+  "original_value": "99999999R",
+  "modified_value": "99999999A",
+  "_attack_model": "Atacante que altera la letra de control del NIF sin recalcularla. El NIF aparece en dos posiciones del anverso (principal y lateral), ambas cambiadas coherentemente a 99999999A.",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [
+    "NIF_CHECKSUM_FAIL"
+  ],
+  "expected_failing_verifications": [
+    "NIF_MOD23",
+    "CROSS_NIF"
+  ],
+  "notes": "El anverso es el manipulado; el reverso es el especimen 4.0 original (MRZ con 99999999R)."
+}

@@ -1,0 +1,57 @@
+{
+  "x0": 63.0,
+  "y_line1": 439.0,
+  "y_line2": 486.0,
+  "y_line3": 532.5,
+  "char_width": 28.733333333333334,
+  "char_height": 40.0,
+  "text_color": [
+    51,
+    50,
+    46
+  ],
+  "mrz_bbox": [
+    63.0,
+    422.0,
+    930.0,
+    553.0
+  ],
+  "image_size": [
+    1000,
+    636
+  ],
+  "source_image": "data/raw/4.0/back.jpg",
+  "ocr_engine": "paddleocr",
+  "rows_debug": [
+    {
+      "text": "IDESPCAA000000499999999R<<<<<<",
+      "bbox": [
+        69.0,
+        422.0,
+        929.0,
+        456.0
+      ],
+      "char_width_est": 28.666666666666668
+    },
+    {
+      "text": "8001014F3106028ESP<<<<<<<<<<<1",
+      "bbox": [
+        68.0,
+        466.0,
+        930.0,
+        506.0
+      ],
+      "char_width_est": 28.733333333333334
+    },
+    {
+      "text": "ESPANOLA<ESPANOLA<<CARMEN<<<<<",
+      "bbox": [
+        63.0,
+        512.0,
+        930.0,
+        553.0
+      ],
+      "char_width_est": 28.9
+    }
+  ]
+}

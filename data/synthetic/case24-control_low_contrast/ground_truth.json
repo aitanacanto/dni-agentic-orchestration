@@ -1,0 +1,33 @@
+{
+  "case_id": "case_24",
+  "manipulation_type": "control_low_contrast",
+  "tool_used": "generate_control_cases.py",
+  "front_image": "data/synthetic/case24-control_low_contrast/front_case24.jpg",
+  "back_image": "data/synthetic/case24-control_low_contrast/back_case24.jpg",
+  "fields_modified": [],
+  "fields_intact": [
+    "document_number",
+    "support_number",
+    "name",
+    "surnames",
+    "birth_date",
+    "issue_date",
+    "expiry_date",
+    "sex",
+    "mrz"
+  ],
+  "transformation": "Contraste reducido al 60% sobre los tres canales: px * 0.6 + 50.",
+  "expected_decision": "valido",
+  "acceptable_decisions": [
+    "valido",
+    "revision_manual"
+  ],
+  "expected_reason_codes": [
+    "ALL_CHECKS_PASSED"
+  ],
+  "expected_failing_verifications": [],
+  "_purpose": "Tolerancia a iluminacion deficiente. Simula una foto con poca luz o reflejos que aplanan el rango dinamico. Mide si la perdida de contraste impide separar tinta de fondo.",
+  "_control_rationale": "Control negativo: documento AUTENTICO sin ninguna manipulacion de datos. Se genera por transformacion determinista del especimen 4.0 original con scripts/generate_control_cases.py (sin IA), aplicando la degradacion a AMBAS caras. Mide la tasa de falsos positivos: cualquier veredicto distinto de valido seria el sistema rechazando un documento legitimo.",
+  "_degradation_tolerance_note": "Si una degradacion llegara a impedir la lectura fiable de los campos, el veredicto revision_manual NO seria un fallo: seria el sistema reconociendo que no puede decidir con garantias, que es el comportamiento correcto. Solo un valido sobre documento manipulado, o un invalido sobre documento autentico, constituyen error.",
+  "notes": "Medido: el veredicto se mantiene en valido con score 100 y la MRZ se parsea intacta (score 100, line1_source=ocr). La confianza media del OCR apenas cae respecto al especimen, lo que indica que estas intensidades de degradacion quedan holgadamente dentro del margen de tolerancia de PaddleOCR PP-OCRv5."
+}

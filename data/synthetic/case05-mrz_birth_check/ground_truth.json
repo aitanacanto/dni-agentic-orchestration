@@ -1,0 +1,40 @@
+{
+  "case_id": "case_05",
+  "manipulation_type": "mrz_check_digit_birth_date",
+  "tool_used": "mrz_generator",
+  "front_image": "data/synthetic/case05-mrz_birth_check/front_case5.jpg (espécimen original sin tocar)",
+  "back_image": "data/synthetic/case05-mrz_birth_check/back_case5.jpg",
+  "fields_modified": [
+    "birth_check"
+  ],
+  "mrz_lines": [
+    "IDESPCAA000000499999999R<<<<<<",
+    "8001017F3106028ESP<<<<<<<<<<<0",
+    "ESPANOLA<ESPANOLA<<CARMEN<<<<<"
+  ],
+  "corruption_detail": {
+    "birth_check": {
+      "original": "4",
+      "corrupted": "7",
+      "auto_adjusted": false
+    }
+  },
+  "calculated_checks": {
+    "doc_number_check": "4",
+    "birth_check": "4",
+    "expiry_check": "8",
+    "composite": "0"
+  },
+  "expected_detection": "MRZ check nacimiento KO",
+  "expected_decision": "revision_manual",
+  "expected_reason_codes": [
+    "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+  ],
+  "expected_failing_verifications": [
+    "MRZ_ICAO"
+  ],
+  "expected_failing_check_digits": [
+    "birth_date"
+  ],
+  "notes": "MRZ generada sinteticamente sobre plantilla inpainted del especimen. El check compuesto se recalcula sobre los datos ya corruptos, de modo que falla exactamente el digito de control atacado (excepto case_08, que ataca la estructura). Decision esperada (justificacion de diseno): un digito de control es un unico caracter leido por OCR, asi que un solo digito fallido es ambiguo entre manipulacion y error de lectura; corresponde revision humana (revision_manual), no un rechazo automatico."
+}

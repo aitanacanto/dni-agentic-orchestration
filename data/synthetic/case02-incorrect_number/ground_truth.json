@@ -1,0 +1,32 @@
+{
+  "case_id": "case_02",
+  "manipulation_type": "nif_checksum_invalid_digit",
+  "tool_used": "nano_banana",
+  "front_image": "data/synthetic/case02-incorrect_number/front_case2.jpg",
+  "back_image": "data/synthetic/case02-incorrect_number/back_case2.jpg",
+  "fields_modified": [
+    "document_number"
+  ],
+  "fields_intact": [
+    "support_number",
+    "name",
+    "surnames",
+    "birth_date",
+    "issue_date",
+    "expiry_date",
+    "sex",
+    "mrz"
+  ],
+  "original_value": "99999999R",
+  "modified_value": "19999999R",
+  "_attack_model": "Atacante que altera el primer digito del NIF sin recalcular la letra de control. Ambas apariciones del anverso (principal y lateral) cambiadas coherentemente a 19999999R.",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [
+    "NIF_CHECKSUM_FAIL"
+  ],
+  "expected_failing_verifications": [
+    "NIF_MOD23",
+    "CROSS_NIF"
+  ],
+  "notes": "El anverso es el manipulado; el reverso es el especimen 4.0 original (MRZ con 99999999R)."
+}

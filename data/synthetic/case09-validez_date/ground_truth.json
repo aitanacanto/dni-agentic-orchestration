@@ -1,0 +1,30 @@
+{
+  "case_id": "case_09",
+  "manipulation_type": "expiry_before_issue",
+  "tool_used": "nano_banana",
+  "front_image": "data/synthetic/case09-validez_date/front_case9.jpg",
+  "back_image": "data/synthetic/case09-validez_date/back_case9.jpg",
+  "fields_modified": [
+    "expiry_date"
+  ],
+  "fields_intact": [
+    "document_number",
+    "support_number",
+    "name",
+    "surnames",
+    "birth_date",
+    "issue_date",
+    "sex",
+    "mrz"
+  ],
+  "original_value": "2031-06-02",
+  "modified_value": "2018-06-02",
+  "_attack_model": "Atacante que adelanta la fecha de validez a 2018, anterior a la emision (2021). Cambio coherente en la etiqueta VALIDEZ (02 06 2031 -> 02 06 2018) y en el numero compacto de la derecha (020631 -> 020618).",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [],
+  "expected_failing_verifications": [
+    "DATES"
+  ],
+  "_missing_reason_code": "El agente marca la verificacion DATES como fallida por la incoherencia temporal (validez anterior a emision), pero no emite un reason code especifico: no existe un codigo tipo DATES_INCONSISTENT en decision_agent.py. La deteccion se mide por la verificacion fallida, no por reason code.",
+  "notes": "Caso que motivo sustituir la heuristica cronologica de asignacion de fechas por asignacion espacial mediante bounding boxes. El anverso es el manipulado; el reverso es el especimen 4.0 original."
+}

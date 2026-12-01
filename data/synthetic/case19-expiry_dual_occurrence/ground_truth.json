@@ -1,0 +1,48 @@
+{
+  "case_id": "case_19",
+  "manipulation_type": "expiry_dual_occurrence_mismatch",
+  "tool_used": "nano_banana",
+  "back_image": "data/synthetic/case19-expiry_dual_occurrence/back_case19.jpg",
+  "fields_modified": [
+    "expiry_date"
+  ],
+  "fields_intact": [
+    "document_number",
+    "support_number",
+    "name",
+    "surnames",
+    "birth_date",
+    "issue_date",
+    "sex",
+    "mrz"
+  ],
+  "original_value": "02/06/2031 (compacto 020631)",
+  "modified_value": "02/06/2028 (compacto 020628)",
+  "_attack_model": "El DNI 4.0 imprime la fecha de validez dos veces en el anverso: en claro junto a la etiqueta VALIDEZ y en formato compacto DDMMYY en el margen derecho. El atacante adelanta la caducidad tres anios pero solo en UNA de las dos apariciones, dejando la otra con el valor original. Las dos variantes cubren las dos elecciones posibles. La fecha manipulada es plausible por si sola (posterior a la emision de 2021), asi que la coherencia temporal DATES no la detecta: la deteccion depende exclusivamente de la redundancia interna del anverso.",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [
+    "FRONT_EXPIRY_INCONSISTENT"
+  ],
+  "expected_failing_verifications": [
+    "FRONT_EXPIRY_CONSISTENCY"
+  ],
+  "variants": [
+    {
+      "variant_id": "19a",
+      "front_image": "data/synthetic/case19-expiry_dual_occurrence/front_case19a.jpg",
+      "altered_appearance": "etiqueta_validez",
+      "front_expiry_labeled": "02/06/2028",
+      "front_expiry_compact": "020631",
+      "_detection_note": "Verificado por OCR: la fecha en claro se leyo como 02/06/2028 (alterada) y el compacto como 020631 (intacto). FRONT_EXPIRY_CONSISTENCY compara 020628 contra 020631 y falla como regla dura."
+    },
+    {
+      "variant_id": "19b",
+      "front_image": "data/synthetic/case19-expiry_dual_occurrence/front_case19b.jpg",
+      "altered_appearance": "compacto_ddmmyy",
+      "front_expiry_labeled": "02/06/2031",
+      "front_expiry_compact": "020628",
+      "_detection_note": "Verificado por OCR: la fecha en claro se leyo como 02/06/2031 (intacta) y el compacto como 020628 (alterado). Caso inverso de 19a; la deteccion es simetrica porque la verificacion compara las dos apariciones entre si, sin privilegiar ninguna."
+    }
+  ],
+  "notes": "Primer caso que ejercita la rama de FALLO de FRONT_EXPIRY_CONSISTENCY; hasta ahora la verificacion solo se habia observado pasando. El reverso es el especimen 4.0 original, compartido por ambas variantes. En estas imagenes el OCR solo lee una aparicion del numero de soporte (la etiqueta, no el holograma), asi que FRONT_SUPPORT_CONSISTENCY queda NO EVALUABLE."
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "case_13",
+  "manipulation_type": "given_name_mismatch",
+  "tool_used": "nano_banana",
+  "front_image": "data/synthetic/case13-name_mismatch/front_case13.jpg",
+  "back_image": "data/synthetic/case13-name_mismatch/back_case13.jpg",
+  "fields_modified": [
+    "name"
+  ],
+  "fields_intact": [
+    "document_number",
+    "support_number",
+    "surnames",
+    "birth_date",
+    "issue_date",
+    "expiry_date",
+    "sex",
+    "mrz"
+  ],
+  "original_value": "CARMEN",
+  "modified_value": "JUAN",
+  "_attack_model": "Atacante que cambia el nombre de pila del anverso (CARMEN -> JUAN); la MRZ del reverso conserva CARMEN.",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [
+    "MRZ_NAME_MISMATCH"
+  ],
+  "expected_failing_verifications": [
+    "CROSS_NAME"
+  ],
+  "notes": "El anverso es el manipulado; el reverso es el especimen 4.0 original (MRZ con nombre CARMEN)."
+}

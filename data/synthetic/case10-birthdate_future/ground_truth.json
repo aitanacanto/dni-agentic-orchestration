@@ -1,0 +1,30 @@
+{
+  "case_id": "case_10",
+  "manipulation_type": "birth_date_future",
+  "tool_used": "nano_banana",
+  "front_image": "data/synthetic/case10-birthdate_future/front_case10.jpg",
+  "back_image": "data/synthetic/case10-birthdate_future/back_case10.jpg",
+  "fields_modified": [
+    "birth_date"
+  ],
+  "fields_intact": [
+    "document_number",
+    "support_number",
+    "name",
+    "surnames",
+    "issue_date",
+    "expiry_date",
+    "sex",
+    "mrz"
+  ],
+  "original_value": "1980-01-01",
+  "modified_value": "2050-01-01",
+  "_attack_model": "Atacante que cambia la fecha de nacimiento a 2050 (futuro) solo en el anverso; la MRZ del reverso conserva 1980.",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [],
+  "expected_failing_verifications": [
+    "DATES"
+  ],
+  "_missing_reason_code": "El agente marca la verificacion DATES como fallida (caducidad 2031 anterior al nacimiento 2050), pero no emite un reason code especifico: no existe un codigo tipo DATES_INCONSISTENT en decision_agent.py. La deteccion se mide por la verificacion fallida.",
+  "notes": "Deteccion por dos vias independientes: coherencia temporal interna (caducidad anterior al nacimiento) y mismatch anverso (2050) vs MRZ (1980). El anverso es el manipulado; el reverso es el especimen 4.0 original."
+}

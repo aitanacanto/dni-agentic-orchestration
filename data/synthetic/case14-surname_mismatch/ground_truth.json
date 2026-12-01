@@ -1,0 +1,31 @@
+{
+  "case_id": "case_14",
+  "manipulation_type": "surname_mismatch",
+  "tool_used": "nano_banana",
+  "front_image": "data/synthetic/case14-surname_mismatch/front_case14.jpg",
+  "back_image": "data/synthetic/case14-surname_mismatch/back_case14.jpg",
+  "fields_modified": [
+    "surnames"
+  ],
+  "fields_intact": [
+    "document_number",
+    "support_number",
+    "name",
+    "birth_date",
+    "issue_date",
+    "expiry_date",
+    "sex",
+    "mrz"
+  ],
+  "original_value": "ESPANOLA ESPANOLA",
+  "modified_value": "GARCIA LOPEZ",
+  "_attack_model": "Atacante que cambia ambos apellidos del anverso (ESPANOLA ESPANOLA -> GARCIA LOPEZ); la MRZ del reverso conserva ESPANOLA ESPANOLA.",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [
+    "MRZ_NAME_MISMATCH"
+  ],
+  "expected_failing_verifications": [
+    "CROSS_NAME"
+  ],
+  "notes": "Caso que destapo dos problemas: (1) el extractor descartaba los apellidos cuando el OCR degradaba la etiqueta APELLIDOS (leida como APTLUIDOS) y recurria silenciosamente al MRZ, enmascarando el mismatch; (2) la divergencia entre DocumentPipeline.run() y TracedPipelineRunner hacia que el fix no llegara a la web. El anverso es el manipulado; el reverso es el especimen 4.0 original."
+}

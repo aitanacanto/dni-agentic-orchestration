@@ -1,0 +1,30 @@
+{
+  "case_id": "case_11",
+  "manipulation_type": "birth_date_front_back_mismatch",
+  "tool_used": "nano_banana",
+  "front_image": "data/synthetic/case11-birthdate_front_back_different/front_case11.jpg",
+  "back_image": "data/synthetic/case11-birthdate_front_back_different/back_case11.jpg",
+  "fields_modified": [
+    "birth_date"
+  ],
+  "fields_intact": [
+    "document_number",
+    "support_number",
+    "name",
+    "surnames",
+    "issue_date",
+    "expiry_date",
+    "sex",
+    "mrz"
+  ],
+  "original_value": "1980-01-01",
+  "modified_value": "1985-03-15",
+  "_attack_model": "Atacante que cambia la fecha de nacimiento del anverso a 1985-03-15; la MRZ del reverso conserva 1980-01-01. A diferencia de case_10, la fecha modificada es plausible (pasada y anterior a la caducidad), por lo que la incoherencia solo es visible al contrastar anverso con MRZ.",
+  "expected_decision": "invalido",
+  "expected_reason_codes": [],
+  "expected_failing_verifications": [
+    "CROSS_BIRTHDATE"
+  ],
+  "_missing_reason_code": "El agente marca CROSS_BIRTHDATE como fallida pero no emite reason code de fecha de nacimiento.",
+  "notes": "Valores leidos por OCR del anverso: nacimiento 15/03/1985 (especimen: 01/01/1980), NIF/soporte/sexo intactos. La deteccion la aporta la verificacion cruzada CROSS_BIRTHDATE (nacimiento anverso vs MRZ), anadida para cubrir este gap: la fecha modificada es plausible (pasada y anterior a la caducidad), asi que DATES por si sola no la detectaria."
+}

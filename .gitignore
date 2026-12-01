@@ -1,0 +1,6 @@
+# MIDV-2020: dataset externo, no se redistribuye
+data/synthetic/MIDV2020/
+
+# Las imágenes degradadas se regeneran; solo se versiona el manifest
+data/degraded/*
+!data/degraded/manifest.json

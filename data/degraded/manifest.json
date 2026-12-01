@@ -1,0 +1,3685 @@
+{
+  "meta": {
+    "generator": "scripts/generate_degraded_set.py",
+    "levels": {
+      "original": null,
+      "blur_s2": {
+        "transform": "blur",
+        "sigma": 2,
+        "jpeg_guardado": 95
+      },
+      "blur_s3": {
+        "transform": "blur",
+        "sigma": 3,
+        "jpeg_guardado": 95
+      },
+      "jpeg_q20": {
+        "transform": "jpeg",
+        "calidad": 20,
+        "jpeg_guardado": 20
+      },
+      "contrast_20": {
+        "transform": "contrast",
+        "factor": 0.2,
+        "jpeg_guardado": 95
+      }
+    },
+    "count": 54,
+    "notes": {
+      "proposito": "Conjunto común del experimento que compara el sistema base (A), las funciones de apoyo aplicadas siempre (B) y el grafo que decide cuándo aplicarlas (C). Los niveles son los del barrido de baseline-A sobre el espécimen donde la lectura falla: σ=2 y contraste 20% (no se leen nombre ni sexo), σ=3 (falso INVALIDO) y JPEG 20 (falla CROSS_NIF).",
+      "degradaciones": "Funciones de scripts/robustness_sweep.py a través de generate(): desenfoque gaussiano de PIL (radius=sigma), contraste px*f + (1-f)*128, y reguardado en JPEG a la calidad indicada (95 para desenfoque y contraste, 20 para el nivel JPEG). La degradación es determinista: --verify lo comprueba por hash.",
+      "dos_caras_mismo_nivel": "Se degradan las dos caras con el mismo nivel. En la realidad son capturas distintas y podrían tener calidades distintas; degradarlas por separado multiplicaría el conjunto y no cabía en el plazo.",
+      "nivel_original": "El nivel original copia los bytes de las imágenes del ground truth, sin reguardar: coincide con lo que evalúa scripts/evaluate_adversarial_cases.py. Por eso el original no pasa por el reguardado en JPEG que sí tienen los niveles degradados, y la comparación entre el original y sus niveles incluye esa diferencia.",
+      "sin_degradar": "case_22, case_23 y case_24 ya están degradados (JPEG 50, desenfoque σ=1 y contraste 60%): degradarlos otra vez apilaría degradaciones, así que entran sin degradar como controles del sistema base. case_16 (falsificación coherente) entra sin degradar: sale VALIDO por diseño y comprueba que los tres sistemas lo mantienen.",
+      "nitidez_de_partida": "Los anversos manipulados no son comparables entre sí en nitidez de partida: Nano Banana los reescribió a 1024x651 con varianzas del laplaciano muy distintas entre sí y respecto al espécimen (ver images.*.laplacian_var). Al desenfocar convergen, pero en JPEG y contraste la diferencia puede notarse. Es una limitación declarada, no corregida. laplacian_var: varianza del laplaciano de 4 vecinos sobre la imagen completa en gris (PIL, a su tamaño); focus_filter: la métrica del filtro de calidad (teselas, ancho 1000).",
+      "filtro_no_rechaza": "En el experimento no hay veredicto de 'repetir captura': el filtro de calidad marca las verificaciones afectadas como no evaluables por calidad y el veredicto se emite igual. En un sistema real correspondería pedir una captura nueva (NO_CONCLUYENTE está reservado para eso); aquí no se usa porque las imágenes son fijas y sin veredicto no habría nada que comparar.",
+      "expectativas": "autentico: esperado valido, aceptable valido o revision_manual, nunca invalido. manipulado en el nivel original: la expectativa estricta de su ground truth, nunca valido. manipulado degradado: esperado el veredicto del ground truth, aceptable también revision_manual (puede no haber podido comprobarlo), nunca valido. limite_por_diseno (case_16): valido. control_base: la del ground truth (acceptable_decisions), nunca invalido. El manifiesto recoge lo esperado por diseño, no lo que sale."
+    }
+  },
+  "documents": [
+    {
+      "id": "case_21__original",
+      "base_case": "case_21",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_21__original/front_case21_degraded.jpg",
+      "back": "data/degraded/case_21__original/back_case21_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case21-control_clean/front_case21.jpg",
+        "back": "data/synthetic/case21-control_clean/back_case21.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_21__original/front_case21_degraded.jpg",
+          "sha256": "6af6fdd8af7c2696fc7c98aaf933a70fb7689f1b8370af1e43921c48bc5a3ca1",
+          "bytes": 175677,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 126.84,
+          "focus_filter": 265.1,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_21__original/back_case21_degraded.jpg",
+          "sha256": "dce6f5b2963477ed8ccf4b776084845e9c9b2263873e3418d82753505f4b59ec",
+          "bytes": 149269,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 168.91,
+          "focus_filter": 416.57,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "control_none",
+        "fields_modified": [],
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "expected_failing_verifications": [],
+        "expected_reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "ground_truth": "data/synthetic/case21-control_clean/ground_truth.json"
+      },
+      "expectation": {
+        "role": "autentico",
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "invalido"
+        ]
+      }
+    },
+    {
+      "id": "case_21__blur_s2",
+      "base_case": "case_21",
+      "level": "blur_s2",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_21__blur_s2/front_case21_degraded.jpg",
+      "back": "data/degraded/case_21__blur_s2/back_case21_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case21-control_clean/front_case21.jpg",
+        "back": "data/synthetic/case21-control_clean/back_case21.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_21__blur_s2/front_case21_degraded.jpg",
+          "sha256": "d8c0bbaf4a1600bbc511decf209669e88693b3a4f554139956a24add392f7f19",
+          "bytes": 131049,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 12.41,
+          "focus_filter": 24.7,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_21__blur_s2/back_case21_degraded.jpg",
+          "sha256": "c8769f65bf64e61e0ccd29400653fbf0ec76a5d50cca09bca9f85a4c268bea50",
+          "bytes": 108271,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 13.54,
+          "focus_filter": 36.32,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "control_none",
+        "fields_modified": [],
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "expected_failing_verifications": [],
+        "expected_reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "ground_truth": "data/synthetic/case21-control_clean/ground_truth.json"
+      },
+      "expectation": {
+        "role": "autentico",
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "invalido"
+        ]
+      }
+    },
+    {
+      "id": "case_21__blur_s3",
+      "base_case": "case_21",
+      "level": "blur_s3",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 3,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_21__blur_s3/front_case21_degraded.jpg",
+      "back": "data/degraded/case_21__blur_s3/back_case21_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case21-control_clean/front_case21.jpg",
+        "back": "data/synthetic/case21-control_clean/back_case21.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_21__blur_s3/front_case21_degraded.jpg",
+          "sha256": "b9b61b137821f5797a47b000d95598f7b7c11b9b69b34cae1bd8045d7b02708b",
+          "bytes": 111120,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 4.43,
+          "focus_filter": 7.48,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_21__blur_s3/back_case21_degraded.jpg",
+          "sha256": "1e4acd75de230a01d0f7ce03ef6bd10fdfe24e18d22754013105b1de3438b7e3",
+          "bytes": 92448,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 4.4,
+          "focus_filter": 10.57,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "control_none",
+        "fields_modified": [],
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "expected_failing_verifications": [],
+        "expected_reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "ground_truth": "data/synthetic/case21-control_clean/ground_truth.json"
+      },
+      "expectation": {
+        "role": "autentico",
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "invalido"
+        ]
+      }
+    },
+    {
+      "id": "case_21__jpeg_q20",
+      "base_case": "case_21",
+      "level": "jpeg_q20",
+      "degradation": {
+        "transform": "jpeg",
+        "calidad": 20,
+        "jpeg_guardado": 20,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_21__jpeg_q20/front_case21_degraded.jpg",
+      "back": "data/degraded/case_21__jpeg_q20/back_case21_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case21-control_clean/front_case21.jpg",
+        "back": "data/synthetic/case21-control_clean/back_case21.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_21__jpeg_q20/front_case21_degraded.jpg",
+          "sha256": "8ca5e4e88ab6753240145f93e9820b368d3f4c307a7af71130c1da84654698ea",
+          "bytes": 34540,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 192.01,
+          "focus_filter": 383.4,
+          "jpeg_quality_estimated": 20
+        },
+        "back": {
+          "path": "data/degraded/case_21__jpeg_q20/back_case21_degraded.jpg",
+          "sha256": "c6b5fa08fa9aeb4daf23739512ab6dc32aa64100de52395fabd38b3a7cb353cd",
+          "bytes": 27951,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 222.15,
+          "focus_filter": 558.28,
+          "jpeg_quality_estimated": 20
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "control_none",
+        "fields_modified": [],
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "expected_failing_verifications": [],
+        "expected_reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "ground_truth": "data/synthetic/case21-control_clean/ground_truth.json"
+      },
+      "expectation": {
+        "role": "autentico",
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "invalido"
+        ]
+      }
+    },
+    {
+      "id": "case_21__contrast_20",
+      "base_case": "case_21",
+      "level": "contrast_20",
+      "degradation": {
+        "transform": "contrast",
+        "factor": 0.2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_21__contrast_20/front_case21_degraded.jpg",
+      "back": "data/degraded/case_21__contrast_20/back_case21_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case21-control_clean/front_case21.jpg",
+        "back": "data/synthetic/case21-control_clean/back_case21.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_21__contrast_20/front_case21_degraded.jpg",
+          "sha256": "18d868bcd5de997d0e8f1905afff2cb94ee6752c62eb4d329a2e8ee4049d9a3d",
+          "bytes": 90775,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 7.02,
+          "focus_filter": 13.15,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_21__contrast_20/back_case21_degraded.jpg",
+          "sha256": "5a9ed7afcb9d00a22213596cebfb19775793bd0003527d9422aa07e697efa12b",
+          "bytes": 77952,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 8.62,
+          "focus_filter": 19.51,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "control_none",
+        "fields_modified": [],
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "expected_failing_verifications": [],
+        "expected_reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "ground_truth": "data/synthetic/case21-control_clean/ground_truth.json"
+      },
+      "expectation": {
+        "role": "autentico",
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "invalido"
+        ]
+      }
+    },
+    {
+      "id": "case_13__original",
+      "base_case": "case_13",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_13__original/front_case13_degraded.jpg",
+      "back": "data/degraded/case_13__original/back_case13_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case13-name_mismatch/front_case13.jpg",
+        "back": "data/synthetic/case13-name_mismatch/back_case13.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_13__original/front_case13_degraded.jpg",
+          "sha256": "2e6d73e8da73643f82aa1e81f40b16f9db3587b3fa2d45b37d2e76b1c271b31b",
+          "bytes": 123466,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 466.9,
+          "focus_filter": 696.28,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_13__original/back_case13_degraded.jpg",
+          "sha256": "16a82e7fad828afb013bc66857837720a610a021a425875546064cd93b15ce04",
+          "bytes": 109966,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 168.47,
+          "focus_filter": 415.51,
+          "jpeg_quality_estimated": 90
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "given_name_mismatch",
+        "fields_modified": [
+          "name"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NAME"
+        ],
+        "expected_reason_codes": [
+          "MRZ_NAME_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case13-name_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_13__blur_s2",
+      "base_case": "case_13",
+      "level": "blur_s2",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_13__blur_s2/front_case13_degraded.jpg",
+      "back": "data/degraded/case_13__blur_s2/back_case13_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case13-name_mismatch/front_case13.jpg",
+        "back": "data/synthetic/case13-name_mismatch/back_case13.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_13__blur_s2/front_case13_degraded.jpg",
+          "sha256": "aeb53544d02451cadf8cd86cdadec43bccc3de1533c239959b9dc1c68924bf45",
+          "bytes": 134700,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 12.01,
+          "focus_filter": 23.47,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_13__blur_s2/back_case13_degraded.jpg",
+          "sha256": "4999c69f5ef71191f0042a87a6276772165ca6449b124b071206a723dfe62272",
+          "bytes": 108656,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 13.54,
+          "focus_filter": 36.33,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "given_name_mismatch",
+        "fields_modified": [
+          "name"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NAME"
+        ],
+        "expected_reason_codes": [
+          "MRZ_NAME_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case13-name_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_13__blur_s3",
+      "base_case": "case_13",
+      "level": "blur_s3",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 3,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_13__blur_s3/front_case13_degraded.jpg",
+      "back": "data/degraded/case_13__blur_s3/back_case13_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case13-name_mismatch/front_case13.jpg",
+        "back": "data/synthetic/case13-name_mismatch/back_case13.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_13__blur_s3/front_case13_degraded.jpg",
+          "sha256": "2b861a8a35c17bfe7886219ab8cda27a87e1e986b7aab934720fe82fe513ac22",
+          "bytes": 114528,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 4.27,
+          "focus_filter": 6.95,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_13__blur_s3/back_case13_degraded.jpg",
+          "sha256": "aca8647627493208aa0c226b38fe405c4f6d8d932b048e8153c4149daacd02f7",
+          "bytes": 92502,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 4.39,
+          "focus_filter": 10.57,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "given_name_mismatch",
+        "fields_modified": [
+          "name"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NAME"
+        ],
+        "expected_reason_codes": [
+          "MRZ_NAME_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case13-name_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_13__jpeg_q20",
+      "base_case": "case_13",
+      "level": "jpeg_q20",
+      "degradation": {
+        "transform": "jpeg",
+        "calidad": 20,
+        "jpeg_guardado": 20,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_13__jpeg_q20/front_case13_degraded.jpg",
+      "back": "data/degraded/case_13__jpeg_q20/back_case13_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case13-name_mismatch/front_case13.jpg",
+        "back": "data/synthetic/case13-name_mismatch/back_case13.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_13__jpeg_q20/front_case13_degraded.jpg",
+          "sha256": "e59f20ba686c07f0650327fb6bf28b1c6bfea8936a77958f8080dd876a018716",
+          "bytes": 38530,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 431.46,
+          "focus_filter": 633.58,
+          "jpeg_quality_estimated": 20
+        },
+        "back": {
+          "path": "data/degraded/case_13__jpeg_q20/back_case13_degraded.jpg",
+          "sha256": "23f7c333bf6cd322e3383803721b9f82e36dc87d69f2315918efc7858c584c88",
+          "bytes": 27940,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 222.02,
+          "focus_filter": 557.34,
+          "jpeg_quality_estimated": 20
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "given_name_mismatch",
+        "fields_modified": [
+          "name"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NAME"
+        ],
+        "expected_reason_codes": [
+          "MRZ_NAME_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case13-name_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_13__contrast_20",
+      "base_case": "case_13",
+      "level": "contrast_20",
+      "degradation": {
+        "transform": "contrast",
+        "factor": 0.2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_13__contrast_20/front_case13_degraded.jpg",
+      "back": "data/degraded/case_13__contrast_20/back_case13_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case13-name_mismatch/front_case13.jpg",
+        "back": "data/synthetic/case13-name_mismatch/back_case13.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_13__contrast_20/front_case13_degraded.jpg",
+          "sha256": "96afa404283b06ace589425d7e3bb897a5bdd83dd63cc40eb455d2785a540c6b",
+          "bytes": 101008,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 20.9,
+          "focus_filter": 31.01,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_13__contrast_20/back_case13_degraded.jpg",
+          "sha256": "504e6ab5dad3b69f1a604f233f19ca0ee5f22ba73aa989250fa84274f2ee4e85",
+          "bytes": 77716,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 8.59,
+          "focus_filter": 19.43,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "given_name_mismatch",
+        "fields_modified": [
+          "name"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NAME"
+        ],
+        "expected_reason_codes": [
+          "MRZ_NAME_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case13-name_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_14__original",
+      "base_case": "case_14",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_14__original/front_case14_degraded.jpg",
+      "back": "data/degraded/case_14__original/back_case14_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case14-surname_mismatch/front_case14.jpg",
+        "back": "data/synthetic/case14-surname_mismatch/back_case14.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_14__original/front_case14_degraded.jpg",
+          "sha256": "cc7e70ee4ff04e49f68bc2c14ba40b57dba703737b4a1da140964e4cea442515",
+          "bytes": 101337,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 136.61,
+          "focus_filter": 251.67,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_14__original/back_case14_degraded.jpg",
+          "sha256": "16a82e7fad828afb013bc66857837720a610a021a425875546064cd93b15ce04",
+          "bytes": 109966,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 168.47,
+          "focus_filter": 415.51,
+          "jpeg_quality_estimated": 90
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "surname_mismatch",
+        "fields_modified": [
+          "surnames"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NAME"
+        ],
+        "expected_reason_codes": [
+          "MRZ_NAME_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case14-surname_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_14__blur_s2",
+      "base_case": "case_14",
+      "level": "blur_s2",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_14__blur_s2/front_case14_degraded.jpg",
+      "back": "data/degraded/case_14__blur_s2/back_case14_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case14-surname_mismatch/front_case14.jpg",
+        "back": "data/synthetic/case14-surname_mismatch/back_case14.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_14__blur_s2/front_case14_degraded.jpg",
+          "sha256": "90a10954bc4b8d232b8b741d11bbf4acbe45f313d1ab68a3ed18c5b770be4c25",
+          "bytes": 136550,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 12.91,
+          "focus_filter": 25.88,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_14__blur_s2/back_case14_degraded.jpg",
+          "sha256": "4999c69f5ef71191f0042a87a6276772165ca6449b124b071206a723dfe62272",
+          "bytes": 108656,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 13.54,
+          "focus_filter": 36.33,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "surname_mismatch",
+        "fields_modified": [
+          "surnames"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NAME"
+        ],
+        "expected_reason_codes": [
+          "MRZ_NAME_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case14-surname_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_14__blur_s3",
+      "base_case": "case_14",
+      "level": "blur_s3",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 3,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_14__blur_s3/front_case14_degraded.jpg",
+      "back": "data/degraded/case_14__blur_s3/back_case14_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case14-surname_mismatch/front_case14.jpg",
+        "back": "data/synthetic/case14-surname_mismatch/back_case14.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_14__blur_s3/front_case14_degraded.jpg",
+          "sha256": "815bdca37769200693c07ae7805568a5060d4d141b47e72190601d13a2d25367",
+          "bytes": 116665,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 4.6,
+          "focus_filter": 7.75,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_14__blur_s3/back_case14_degraded.jpg",
+          "sha256": "aca8647627493208aa0c226b38fe405c4f6d8d932b048e8153c4149daacd02f7",
+          "bytes": 92502,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 4.39,
+          "focus_filter": 10.57,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "surname_mismatch",
+        "fields_modified": [
+          "surnames"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NAME"
+        ],
+        "expected_reason_codes": [
+          "MRZ_NAME_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case14-surname_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_14__jpeg_q20",
+      "base_case": "case_14",
+      "level": "jpeg_q20",
+      "degradation": {
+        "transform": "jpeg",
+        "calidad": 20,
+        "jpeg_guardado": 20,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_14__jpeg_q20/front_case14_degraded.jpg",
+      "back": "data/degraded/case_14__jpeg_q20/back_case14_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case14-surname_mismatch/front_case14.jpg",
+        "back": "data/synthetic/case14-surname_mismatch/back_case14.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_14__jpeg_q20/front_case14_degraded.jpg",
+          "sha256": "d5d04b427fbb2b2f93479d0f8dd6065916c445e5cd596f3e2ca80dab14ab4313",
+          "bytes": 36165,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 193.66,
+          "focus_filter": 291.48,
+          "jpeg_quality_estimated": 20
+        },
+        "back": {
+          "path": "data/degraded/case_14__jpeg_q20/back_case14_degraded.jpg",
+          "sha256": "23f7c333bf6cd322e3383803721b9f82e36dc87d69f2315918efc7858c584c88",
+          "bytes": 27940,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 222.02,
+          "focus_filter": 557.34,
+          "jpeg_quality_estimated": 20
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "surname_mismatch",
+        "fields_modified": [
+          "surnames"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NAME"
+        ],
+        "expected_reason_codes": [
+          "MRZ_NAME_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case14-surname_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_14__contrast_20",
+      "base_case": "case_14",
+      "level": "contrast_20",
+      "degradation": {
+        "transform": "contrast",
+        "factor": 0.2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_14__contrast_20/front_case14_degraded.jpg",
+      "back": "data/degraded/case_14__contrast_20/back_case14_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case14-surname_mismatch/front_case14.jpg",
+        "back": "data/synthetic/case14-surname_mismatch/back_case14.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_14__contrast_20/front_case14_degraded.jpg",
+          "sha256": "77f6c09acda2021d15acad6f6af09f2be38ee15e3959e0920fa2375e50b2e211",
+          "bytes": 91013,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 7.04,
+          "focus_filter": 12.12,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_14__contrast_20/back_case14_degraded.jpg",
+          "sha256": "504e6ab5dad3b69f1a604f233f19ca0ee5f22ba73aa989250fa84274f2ee4e85",
+          "bytes": 77716,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 8.59,
+          "focus_filter": 19.43,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "surname_mismatch",
+        "fields_modified": [
+          "surnames"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NAME"
+        ],
+        "expected_reason_codes": [
+          "MRZ_NAME_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case14-surname_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_17__original",
+      "base_case": "case_17",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_17__original/front_case17_degraded.jpg",
+      "back": "data/degraded/case_17__original/back_case17_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case17-sex_mismatch/front_case17.jpg",
+        "back": "data/synthetic/case17-sex_mismatch/back_case17.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_17__original/front_case17_degraded.jpg",
+          "sha256": "12a2971eec5ee101f5f4e2bd5c9bddaaa867d3608ee8484be7e04fde7b2dd4d4",
+          "bytes": 101168,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 140.67,
+          "focus_filter": 258.15,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_17__original/back_case17_degraded.jpg",
+          "sha256": "16a82e7fad828afb013bc66857837720a610a021a425875546064cd93b15ce04",
+          "bytes": 109966,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 168.47,
+          "focus_filter": 415.51,
+          "jpeg_quality_estimated": 90
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "sex_mismatch",
+        "fields_modified": [
+          "sex"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_SEX"
+        ],
+        "expected_reason_codes": [],
+        "ground_truth": "data/synthetic/case17-sex_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_17__blur_s2",
+      "base_case": "case_17",
+      "level": "blur_s2",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_17__blur_s2/front_case17_degraded.jpg",
+      "back": "data/degraded/case_17__blur_s2/back_case17_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case17-sex_mismatch/front_case17.jpg",
+        "back": "data/synthetic/case17-sex_mismatch/back_case17.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_17__blur_s2/front_case17_degraded.jpg",
+          "sha256": "e40eec3dcb6317cccadbec6ce814a6921926b6c2ebbc6277f698b72ddd9a1a83",
+          "bytes": 136453,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 13.01,
+          "focus_filter": 25.75,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_17__blur_s2/back_case17_degraded.jpg",
+          "sha256": "4999c69f5ef71191f0042a87a6276772165ca6449b124b071206a723dfe62272",
+          "bytes": 108656,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 13.54,
+          "focus_filter": 36.33,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "sex_mismatch",
+        "fields_modified": [
+          "sex"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_SEX"
+        ],
+        "expected_reason_codes": [],
+        "ground_truth": "data/synthetic/case17-sex_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_17__blur_s3",
+      "base_case": "case_17",
+      "level": "blur_s3",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 3,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_17__blur_s3/front_case17_degraded.jpg",
+      "back": "data/degraded/case_17__blur_s3/back_case17_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case17-sex_mismatch/front_case17.jpg",
+        "back": "data/synthetic/case17-sex_mismatch/back_case17.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_17__blur_s3/front_case17_degraded.jpg",
+          "sha256": "e41213701be86236815d96f436f03c313d564b526f8d09ec62f438819b784e4a",
+          "bytes": 116575,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 4.61,
+          "focus_filter": 7.72,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_17__blur_s3/back_case17_degraded.jpg",
+          "sha256": "aca8647627493208aa0c226b38fe405c4f6d8d932b048e8153c4149daacd02f7",
+          "bytes": 92502,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 4.39,
+          "focus_filter": 10.57,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "sex_mismatch",
+        "fields_modified": [
+          "sex"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_SEX"
+        ],
+        "expected_reason_codes": [],
+        "ground_truth": "data/synthetic/case17-sex_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_17__jpeg_q20",
+      "base_case": "case_17",
+      "level": "jpeg_q20",
+      "degradation": {
+        "transform": "jpeg",
+        "calidad": 20,
+        "jpeg_guardado": 20,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_17__jpeg_q20/front_case17_degraded.jpg",
+      "back": "data/degraded/case_17__jpeg_q20/back_case17_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case17-sex_mismatch/front_case17.jpg",
+        "back": "data/synthetic/case17-sex_mismatch/back_case17.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_17__jpeg_q20/front_case17_degraded.jpg",
+          "sha256": "d271f32b0cc36f9f8aeb742e83f3de138d0848ba76bc215b240b2bd24e4244c2",
+          "bytes": 36145,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 198.44,
+          "focus_filter": 296.76,
+          "jpeg_quality_estimated": 20
+        },
+        "back": {
+          "path": "data/degraded/case_17__jpeg_q20/back_case17_degraded.jpg",
+          "sha256": "23f7c333bf6cd322e3383803721b9f82e36dc87d69f2315918efc7858c584c88",
+          "bytes": 27940,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 222.02,
+          "focus_filter": 557.34,
+          "jpeg_quality_estimated": 20
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "sex_mismatch",
+        "fields_modified": [
+          "sex"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_SEX"
+        ],
+        "expected_reason_codes": [],
+        "ground_truth": "data/synthetic/case17-sex_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_17__contrast_20",
+      "base_case": "case_17",
+      "level": "contrast_20",
+      "degradation": {
+        "transform": "contrast",
+        "factor": 0.2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_17__contrast_20/front_case17_degraded.jpg",
+      "back": "data/degraded/case_17__contrast_20/back_case17_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case17-sex_mismatch/front_case17.jpg",
+        "back": "data/synthetic/case17-sex_mismatch/back_case17.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_17__contrast_20/front_case17_degraded.jpg",
+          "sha256": "07dbd9098aa43c31323e67d70ae288619344c5768002d3b4ed1884b5f6128a13",
+          "bytes": 90650,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 7.23,
+          "focus_filter": 12.44,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_17__contrast_20/back_case17_degraded.jpg",
+          "sha256": "504e6ab5dad3b69f1a604f233f19ca0ee5f22ba73aa989250fa84274f2ee4e85",
+          "bytes": 77716,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 8.59,
+          "focus_filter": 19.43,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "sex_mismatch",
+        "fields_modified": [
+          "sex"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_SEX"
+        ],
+        "expected_reason_codes": [],
+        "ground_truth": "data/synthetic/case17-sex_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_15__original",
+      "base_case": "case_15",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_15__original/front_case15_degraded.jpg",
+      "back": "data/degraded/case_15__original/back_case15_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case15-soporte_mismatch/front_case15.jpg",
+        "back": "data/synthetic/case15-soporte_mismatch/back_case15.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_15__original/front_case15_degraded.jpg",
+          "sha256": "c62e88a3ecb9da8d9340e2dee063c5e28e508914dc2b5356eab63a33e0161aeb",
+          "bytes": 118671,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 376.28,
+          "focus_filter": 577.96,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_15__original/back_case15_degraded.jpg",
+          "sha256": "16a82e7fad828afb013bc66857837720a610a021a425875546064cd93b15ce04",
+          "bytes": 109966,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 168.47,
+          "focus_filter": 415.51,
+          "jpeg_quality_estimated": 90
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "support_number_mismatch",
+        "fields_modified": [
+          "support_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_SUPPORT"
+        ],
+        "expected_reason_codes": [
+          "CROSS_SUPPORT_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case15-soporte_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_15__blur_s2",
+      "base_case": "case_15",
+      "level": "blur_s2",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_15__blur_s2/front_case15_degraded.jpg",
+      "back": "data/degraded/case_15__blur_s2/back_case15_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case15-soporte_mismatch/front_case15.jpg",
+        "back": "data/synthetic/case15-soporte_mismatch/back_case15.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_15__blur_s2/front_case15_degraded.jpg",
+          "sha256": "7f8e8203b5fcbeef59ddcee8b70583d49bd74d397002df42a534b1d536bd5717",
+          "bytes": 134574,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 11.94,
+          "focus_filter": 23.25,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_15__blur_s2/back_case15_degraded.jpg",
+          "sha256": "4999c69f5ef71191f0042a87a6276772165ca6449b124b071206a723dfe62272",
+          "bytes": 108656,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 13.54,
+          "focus_filter": 36.33,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "support_number_mismatch",
+        "fields_modified": [
+          "support_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_SUPPORT"
+        ],
+        "expected_reason_codes": [
+          "CROSS_SUPPORT_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case15-soporte_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_15__blur_s3",
+      "base_case": "case_15",
+      "level": "blur_s3",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 3,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_15__blur_s3/front_case15_degraded.jpg",
+      "back": "data/degraded/case_15__blur_s3/back_case15_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case15-soporte_mismatch/front_case15.jpg",
+        "back": "data/synthetic/case15-soporte_mismatch/back_case15.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_15__blur_s3/front_case15_degraded.jpg",
+          "sha256": "4d65a4fbb74ff82d935ce1b72d4ec189433adeb24621252a52bd6b73f9e8fc5d",
+          "bytes": 114260,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 4.25,
+          "focus_filter": 6.91,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_15__blur_s3/back_case15_degraded.jpg",
+          "sha256": "aca8647627493208aa0c226b38fe405c4f6d8d932b048e8153c4149daacd02f7",
+          "bytes": 92502,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 4.39,
+          "focus_filter": 10.57,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "support_number_mismatch",
+        "fields_modified": [
+          "support_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_SUPPORT"
+        ],
+        "expected_reason_codes": [
+          "CROSS_SUPPORT_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case15-soporte_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_15__jpeg_q20",
+      "base_case": "case_15",
+      "level": "jpeg_q20",
+      "degradation": {
+        "transform": "jpeg",
+        "calidad": 20,
+        "jpeg_guardado": 20,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_15__jpeg_q20/front_case15_degraded.jpg",
+      "back": "data/degraded/case_15__jpeg_q20/back_case15_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case15-soporte_mismatch/front_case15.jpg",
+        "back": "data/synthetic/case15-soporte_mismatch/back_case15.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_15__jpeg_q20/front_case15_degraded.jpg",
+          "sha256": "ef26dfe04ecf344c71b2dd6e99b4232c01b88457b1c4039d4c7b1a66c3a45c7e",
+          "bytes": 38240,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 384.45,
+          "focus_filter": 555.23,
+          "jpeg_quality_estimated": 20
+        },
+        "back": {
+          "path": "data/degraded/case_15__jpeg_q20/back_case15_degraded.jpg",
+          "sha256": "23f7c333bf6cd322e3383803721b9f82e36dc87d69f2315918efc7858c584c88",
+          "bytes": 27940,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 222.02,
+          "focus_filter": 557.34,
+          "jpeg_quality_estimated": 20
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "support_number_mismatch",
+        "fields_modified": [
+          "support_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_SUPPORT"
+        ],
+        "expected_reason_codes": [
+          "CROSS_SUPPORT_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case15-soporte_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_15__contrast_20",
+      "base_case": "case_15",
+      "level": "contrast_20",
+      "degradation": {
+        "transform": "contrast",
+        "factor": 0.2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_15__contrast_20/front_case15_degraded.jpg",
+      "back": "data/degraded/case_15__contrast_20/back_case15_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case15-soporte_mismatch/front_case15.jpg",
+        "back": "data/synthetic/case15-soporte_mismatch/back_case15.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_15__contrast_20/front_case15_degraded.jpg",
+          "sha256": "1cef0d6f5a1b555bac6d29bce240fbabd96da7e565939b2c577672ebdeeb20a4",
+          "bytes": 99657,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 17.31,
+          "focus_filter": 25.79,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_15__contrast_20/back_case15_degraded.jpg",
+          "sha256": "504e6ab5dad3b69f1a604f233f19ca0ee5f22ba73aa989250fa84274f2ee4e85",
+          "bytes": 77716,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 8.59,
+          "focus_filter": 19.43,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "support_number_mismatch",
+        "fields_modified": [
+          "support_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_SUPPORT"
+        ],
+        "expected_reason_codes": [
+          "CROSS_SUPPORT_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case15-soporte_mismatch/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_11__original",
+      "base_case": "case_11",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_11__original/front_case11_degraded.jpg",
+      "back": "data/degraded/case_11__original/back_case11_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case11-birthdate_front_back_different/front_case11.jpg",
+        "back": "data/synthetic/case11-birthdate_front_back_different/back_case11.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_11__original/front_case11_degraded.jpg",
+          "sha256": "74db6605892d9213bef0d958bc1101ae43f0f57fab353888757cfdbd00c114a7",
+          "bytes": 101971,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 136.09,
+          "focus_filter": 245.44,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_11__original/back_case11_degraded.jpg",
+          "sha256": "16a82e7fad828afb013bc66857837720a610a021a425875546064cd93b15ce04",
+          "bytes": 109966,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 168.47,
+          "focus_filter": 415.51,
+          "jpeg_quality_estimated": 90
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "birth_date_front_back_mismatch",
+        "fields_modified": [
+          "birth_date"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_BIRTHDATE"
+        ],
+        "expected_reason_codes": [],
+        "ground_truth": "data/synthetic/case11-birthdate_front_back_different/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_11__blur_s2",
+      "base_case": "case_11",
+      "level": "blur_s2",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_11__blur_s2/front_case11_degraded.jpg",
+      "back": "data/degraded/case_11__blur_s2/back_case11_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case11-birthdate_front_back_different/front_case11.jpg",
+        "back": "data/synthetic/case11-birthdate_front_back_different/back_case11.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_11__blur_s2/front_case11_degraded.jpg",
+          "sha256": "b0536326cee5386bfa621f94a4fc46791d984e5158196050847d8b7416145e9a",
+          "bytes": 136519,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 12.87,
+          "focus_filter": 25.31,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_11__blur_s2/back_case11_degraded.jpg",
+          "sha256": "4999c69f5ef71191f0042a87a6276772165ca6449b124b071206a723dfe62272",
+          "bytes": 108656,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 13.54,
+          "focus_filter": 36.33,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "birth_date_front_back_mismatch",
+        "fields_modified": [
+          "birth_date"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_BIRTHDATE"
+        ],
+        "expected_reason_codes": [],
+        "ground_truth": "data/synthetic/case11-birthdate_front_back_different/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_11__blur_s3",
+      "base_case": "case_11",
+      "level": "blur_s3",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 3,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_11__blur_s3/front_case11_degraded.jpg",
+      "back": "data/degraded/case_11__blur_s3/back_case11_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case11-birthdate_front_back_different/front_case11.jpg",
+        "back": "data/synthetic/case11-birthdate_front_back_different/back_case11.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_11__blur_s3/front_case11_degraded.jpg",
+          "sha256": "4d252cdda8ae24036294166b69c99d33e2dfdfc734e50beb5fb559b4eaf87360",
+          "bytes": 116637,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 4.59,
+          "focus_filter": 7.65,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_11__blur_s3/back_case11_degraded.jpg",
+          "sha256": "aca8647627493208aa0c226b38fe405c4f6d8d932b048e8153c4149daacd02f7",
+          "bytes": 92502,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 4.39,
+          "focus_filter": 10.57,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "birth_date_front_back_mismatch",
+        "fields_modified": [
+          "birth_date"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_BIRTHDATE"
+        ],
+        "expected_reason_codes": [],
+        "ground_truth": "data/synthetic/case11-birthdate_front_back_different/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_11__jpeg_q20",
+      "base_case": "case_11",
+      "level": "jpeg_q20",
+      "degradation": {
+        "transform": "jpeg",
+        "calidad": 20,
+        "jpeg_guardado": 20,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_11__jpeg_q20/front_case11_degraded.jpg",
+      "back": "data/degraded/case_11__jpeg_q20/back_case11_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case11-birthdate_front_back_different/front_case11.jpg",
+        "back": "data/synthetic/case11-birthdate_front_back_different/back_case11.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_11__jpeg_q20/front_case11_degraded.jpg",
+          "sha256": "c5016ca087ea71f2d54d4f4c9dc8dfc5729e4fafc71f5db61f086f8809246042",
+          "bytes": 36169,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 193.65,
+          "focus_filter": 285.89,
+          "jpeg_quality_estimated": 20
+        },
+        "back": {
+          "path": "data/degraded/case_11__jpeg_q20/back_case11_degraded.jpg",
+          "sha256": "23f7c333bf6cd322e3383803721b9f82e36dc87d69f2315918efc7858c584c88",
+          "bytes": 27940,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 222.02,
+          "focus_filter": 557.34,
+          "jpeg_quality_estimated": 20
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "birth_date_front_back_mismatch",
+        "fields_modified": [
+          "birth_date"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_BIRTHDATE"
+        ],
+        "expected_reason_codes": [],
+        "ground_truth": "data/synthetic/case11-birthdate_front_back_different/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_11__contrast_20",
+      "base_case": "case_11",
+      "level": "contrast_20",
+      "degradation": {
+        "transform": "contrast",
+        "factor": 0.2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_11__contrast_20/front_case11_degraded.jpg",
+      "back": "data/degraded/case_11__contrast_20/back_case11_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case11-birthdate_front_back_different/front_case11.jpg",
+        "back": "data/synthetic/case11-birthdate_front_back_different/back_case11.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_11__contrast_20/front_case11_degraded.jpg",
+          "sha256": "24c7c0e41076cfc859532e018c95be2cb9e21ded0a1e53ae17f35ed4de4acbed",
+          "bytes": 91563,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 7.03,
+          "focus_filter": 11.89,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_11__contrast_20/back_case11_degraded.jpg",
+          "sha256": "504e6ab5dad3b69f1a604f233f19ca0ee5f22ba73aa989250fa84274f2ee4e85",
+          "bytes": 77716,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 8.59,
+          "focus_filter": 19.43,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "birth_date_front_back_mismatch",
+        "fields_modified": [
+          "birth_date"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_BIRTHDATE"
+        ],
+        "expected_reason_codes": [],
+        "ground_truth": "data/synthetic/case11-birthdate_front_back_different/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_18b__original",
+      "base_case": "case_18b",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_18b__original/front_case18b_degraded.jpg",
+      "back": "data/degraded/case_18b__original/back_case18b_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case18-nif_dual_occurrence/front_case18b.jpg",
+        "back": "data/synthetic/case18-nif_dual_occurrence/back_case18.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_18b__original/front_case18b_degraded.jpg",
+          "sha256": "4225740283a49ff96f7536e9c0aafed246dfe56702be62c029bceb42cfa8864c",
+          "bytes": 126963,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 543.71,
+          "focus_filter": 768.95,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_18b__original/back_case18b_degraded.jpg",
+          "sha256": "90ea765605f2a814ab4ef5b671a4e6f8d0df13a0c9f5b8ba50a3dbdd0b2dc92a",
+          "bytes": 115419,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 444.27,
+          "focus_filter": 1454.63,
+          "jpeg_quality_estimated": 90
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "nif_intra_front_inconsistency",
+        "fields_modified": [
+          "document_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "FRONT_NIF_CONSISTENCY"
+        ],
+        "expected_reason_codes": [
+          "FRONT_NIF_INCONSISTENT"
+        ],
+        "ground_truth": "data/synthetic/case18-nif_dual_occurrence/ground_truth.json",
+        "variant_id": "18b",
+        "altered_appearance": "principal"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_18b__blur_s2",
+      "base_case": "case_18b",
+      "level": "blur_s2",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_18b__blur_s2/front_case18b_degraded.jpg",
+      "back": "data/degraded/case_18b__blur_s2/back_case18b_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case18-nif_dual_occurrence/front_case18b.jpg",
+        "back": "data/synthetic/case18-nif_dual_occurrence/back_case18.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_18b__blur_s2/front_case18b_degraded.jpg",
+          "sha256": "71378475c04a1bf00283a75db70951380045bc01e93579236a83a1bb320ab3c4",
+          "bytes": 134362,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 12.01,
+          "focus_filter": 23.61,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_18b__blur_s2/back_case18b_degraded.jpg",
+          "sha256": "aa9db9e66b93677662bae7716057b6233ca68844a880f235eed79a180b19363f",
+          "bytes": 106841,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 14.9,
+          "focus_filter": 41.32,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "nif_intra_front_inconsistency",
+        "fields_modified": [
+          "document_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "FRONT_NIF_CONSISTENCY"
+        ],
+        "expected_reason_codes": [
+          "FRONT_NIF_INCONSISTENT"
+        ],
+        "ground_truth": "data/synthetic/case18-nif_dual_occurrence/ground_truth.json",
+        "variant_id": "18b",
+        "altered_appearance": "principal"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_18b__blur_s3",
+      "base_case": "case_18b",
+      "level": "blur_s3",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 3,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_18b__blur_s3/front_case18b_degraded.jpg",
+      "back": "data/degraded/case_18b__blur_s3/back_case18b_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case18-nif_dual_occurrence/front_case18b.jpg",
+        "back": "data/synthetic/case18-nif_dual_occurrence/back_case18.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_18b__blur_s3/front_case18b_degraded.jpg",
+          "sha256": "9d4cafec370adeaebc427f13ed5ef9032840b16fc01f554375d24acacbfa0683",
+          "bytes": 114151,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 4.24,
+          "focus_filter": 6.87,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_18b__blur_s3/back_case18b_degraded.jpg",
+          "sha256": "5d0d909472d10e8564b3b13736bf91eb0b06fff49f3c263f707447e58539ae2d",
+          "bytes": 90465,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 4.42,
+          "focus_filter": 10.65,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "nif_intra_front_inconsistency",
+        "fields_modified": [
+          "document_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "FRONT_NIF_CONSISTENCY"
+        ],
+        "expected_reason_codes": [
+          "FRONT_NIF_INCONSISTENT"
+        ],
+        "ground_truth": "data/synthetic/case18-nif_dual_occurrence/ground_truth.json",
+        "variant_id": "18b",
+        "altered_appearance": "principal"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_18b__jpeg_q20",
+      "base_case": "case_18b",
+      "level": "jpeg_q20",
+      "degradation": {
+        "transform": "jpeg",
+        "calidad": 20,
+        "jpeg_guardado": 20,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_18b__jpeg_q20/front_case18b_degraded.jpg",
+      "back": "data/degraded/case_18b__jpeg_q20/back_case18b_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case18-nif_dual_occurrence/front_case18b.jpg",
+        "back": "data/synthetic/case18-nif_dual_occurrence/back_case18.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_18b__jpeg_q20/front_case18b_degraded.jpg",
+          "sha256": "3393954430b861f9c24b604e5a71146da1d965016dadc2343c27d86d3b46d0ab",
+          "bytes": 38745,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 477.76,
+          "focus_filter": 681.04,
+          "jpeg_quality_estimated": 20
+        },
+        "back": {
+          "path": "data/degraded/case_18b__jpeg_q20/back_case18b_degraded.jpg",
+          "sha256": "35eccb9c42378085f8218f27e397ae892d06897ed2a32ed499cbdb966f1f1a43",
+          "bytes": 28974,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 406.18,
+          "focus_filter": 1233.04,
+          "jpeg_quality_estimated": 20
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "nif_intra_front_inconsistency",
+        "fields_modified": [
+          "document_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "FRONT_NIF_CONSISTENCY"
+        ],
+        "expected_reason_codes": [
+          "FRONT_NIF_INCONSISTENT"
+        ],
+        "ground_truth": "data/synthetic/case18-nif_dual_occurrence/ground_truth.json",
+        "variant_id": "18b",
+        "altered_appearance": "principal"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_18b__contrast_20",
+      "base_case": "case_18b",
+      "level": "contrast_20",
+      "degradation": {
+        "transform": "contrast",
+        "factor": 0.2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_18b__contrast_20/front_case18b_degraded.jpg",
+      "back": "data/degraded/case_18b__contrast_20/back_case18b_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case18-nif_dual_occurrence/front_case18b.jpg",
+        "back": "data/synthetic/case18-nif_dual_occurrence/back_case18.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_18b__contrast_20/front_case18b_degraded.jpg",
+          "sha256": "af9267e8a6ecf77fb7d43b7c898ddc188cce8c2cf3f581a9958b677a4d7a8eab",
+          "bytes": 102662,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 24.26,
+          "focus_filter": 34.18,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_18b__contrast_20/back_case18b_degraded.jpg",
+          "sha256": "fbec6fce8c121db00a450c152279463ad36f4af68cfbee695fcbaef075738b30",
+          "bytes": 79476,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 18.5,
+          "focus_filter": 56.52,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "nif_intra_front_inconsistency",
+        "fields_modified": [
+          "document_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "FRONT_NIF_CONSISTENCY"
+        ],
+        "expected_reason_codes": [
+          "FRONT_NIF_INCONSISTENT"
+        ],
+        "ground_truth": "data/synthetic/case18-nif_dual_occurrence/ground_truth.json",
+        "variant_id": "18b",
+        "altered_appearance": "principal"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_19a__original",
+      "base_case": "case_19a",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_19a__original/front_case19a_degraded.jpg",
+      "back": "data/degraded/case_19a__original/back_case19a_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case19-expiry_dual_occurrence/front_case19a.jpg",
+        "back": "data/synthetic/case19-expiry_dual_occurrence/back_case19.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_19a__original/front_case19a_degraded.jpg",
+          "sha256": "70edcce84a0f513195ac2d7791aa6b2ad9b75a82bfefd3313593a7ecdc8b7d2a",
+          "bytes": 101882,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 137.94,
+          "focus_filter": 250.03,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_19a__original/back_case19a_degraded.jpg",
+          "sha256": "16a82e7fad828afb013bc66857837720a610a021a425875546064cd93b15ce04",
+          "bytes": 109966,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 168.47,
+          "focus_filter": 415.51,
+          "jpeg_quality_estimated": 90
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "expiry_dual_occurrence_mismatch",
+        "fields_modified": [
+          "expiry_date"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "FRONT_EXPIRY_CONSISTENCY"
+        ],
+        "expected_reason_codes": [
+          "FRONT_EXPIRY_INCONSISTENT"
+        ],
+        "ground_truth": "data/synthetic/case19-expiry_dual_occurrence/ground_truth.json",
+        "variant_id": "19a",
+        "altered_appearance": "etiqueta_validez"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_19a__blur_s2",
+      "base_case": "case_19a",
+      "level": "blur_s2",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_19a__blur_s2/front_case19a_degraded.jpg",
+      "back": "data/degraded/case_19a__blur_s2/back_case19a_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case19-expiry_dual_occurrence/front_case19a.jpg",
+        "back": "data/synthetic/case19-expiry_dual_occurrence/back_case19.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_19a__blur_s2/front_case19a_degraded.jpg",
+          "sha256": "bde3287acfff077c2b274a6a1d58dd264a1a830eb527a9f055a71c96611ec682",
+          "bytes": 136893,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 13.08,
+          "focus_filter": 25.91,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_19a__blur_s2/back_case19a_degraded.jpg",
+          "sha256": "4999c69f5ef71191f0042a87a6276772165ca6449b124b071206a723dfe62272",
+          "bytes": 108656,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 13.54,
+          "focus_filter": 36.33,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "expiry_dual_occurrence_mismatch",
+        "fields_modified": [
+          "expiry_date"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "FRONT_EXPIRY_CONSISTENCY"
+        ],
+        "expected_reason_codes": [
+          "FRONT_EXPIRY_INCONSISTENT"
+        ],
+        "ground_truth": "data/synthetic/case19-expiry_dual_occurrence/ground_truth.json",
+        "variant_id": "19a",
+        "altered_appearance": "etiqueta_validez"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_19a__blur_s3",
+      "base_case": "case_19a",
+      "level": "blur_s3",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 3,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_19a__blur_s3/front_case19a_degraded.jpg",
+      "back": "data/degraded/case_19a__blur_s3/back_case19a_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case19-expiry_dual_occurrence/front_case19a.jpg",
+        "back": "data/synthetic/case19-expiry_dual_occurrence/back_case19.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_19a__blur_s3/front_case19a_degraded.jpg",
+          "sha256": "4552b93caf88f73c99ed3149dd8d9e4c28c1a7a9e34133ff2c407c074e6d16a9",
+          "bytes": 116821,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 4.62,
+          "focus_filter": 7.73,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_19a__blur_s3/back_case19a_degraded.jpg",
+          "sha256": "aca8647627493208aa0c226b38fe405c4f6d8d932b048e8153c4149daacd02f7",
+          "bytes": 92502,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 4.39,
+          "focus_filter": 10.57,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "expiry_dual_occurrence_mismatch",
+        "fields_modified": [
+          "expiry_date"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "FRONT_EXPIRY_CONSISTENCY"
+        ],
+        "expected_reason_codes": [
+          "FRONT_EXPIRY_INCONSISTENT"
+        ],
+        "ground_truth": "data/synthetic/case19-expiry_dual_occurrence/ground_truth.json",
+        "variant_id": "19a",
+        "altered_appearance": "etiqueta_validez"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_19a__jpeg_q20",
+      "base_case": "case_19a",
+      "level": "jpeg_q20",
+      "degradation": {
+        "transform": "jpeg",
+        "calidad": 20,
+        "jpeg_guardado": 20,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_19a__jpeg_q20/front_case19a_degraded.jpg",
+      "back": "data/degraded/case_19a__jpeg_q20/back_case19a_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case19-expiry_dual_occurrence/front_case19a.jpg",
+        "back": "data/synthetic/case19-expiry_dual_occurrence/back_case19.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_19a__jpeg_q20/front_case19a_degraded.jpg",
+          "sha256": "d762764a56247c8efe3cfc1d93b9b16b4c91b575926d4d24802419702f1e1d0d",
+          "bytes": 36296,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 195.78,
+          "focus_filter": 289.54,
+          "jpeg_quality_estimated": 20
+        },
+        "back": {
+          "path": "data/degraded/case_19a__jpeg_q20/back_case19a_degraded.jpg",
+          "sha256": "23f7c333bf6cd322e3383803721b9f82e36dc87d69f2315918efc7858c584c88",
+          "bytes": 27940,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 222.02,
+          "focus_filter": 557.34,
+          "jpeg_quality_estimated": 20
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "expiry_dual_occurrence_mismatch",
+        "fields_modified": [
+          "expiry_date"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "FRONT_EXPIRY_CONSISTENCY"
+        ],
+        "expected_reason_codes": [
+          "FRONT_EXPIRY_INCONSISTENT"
+        ],
+        "ground_truth": "data/synthetic/case19-expiry_dual_occurrence/ground_truth.json",
+        "variant_id": "19a",
+        "altered_appearance": "etiqueta_validez"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_19a__contrast_20",
+      "base_case": "case_19a",
+      "level": "contrast_20",
+      "degradation": {
+        "transform": "contrast",
+        "factor": 0.2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_19a__contrast_20/front_case19a_degraded.jpg",
+      "back": "data/degraded/case_19a__contrast_20/back_case19a_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case19-expiry_dual_occurrence/front_case19a.jpg",
+        "back": "data/synthetic/case19-expiry_dual_occurrence/back_case19.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_19a__contrast_20/front_case19a_degraded.jpg",
+          "sha256": "640594900e87e16917dd05ea00953e18b287d85f3f5006c1f69c7ed3f5027240",
+          "bytes": 91653,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 7.12,
+          "focus_filter": 12.09,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_19a__contrast_20/back_case19a_degraded.jpg",
+          "sha256": "504e6ab5dad3b69f1a604f233f19ca0ee5f22ba73aa989250fa84274f2ee4e85",
+          "bytes": 77716,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 8.59,
+          "focus_filter": 19.43,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "expiry_dual_occurrence_mismatch",
+        "fields_modified": [
+          "expiry_date"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "FRONT_EXPIRY_CONSISTENCY"
+        ],
+        "expected_reason_codes": [
+          "FRONT_EXPIRY_INCONSISTENT"
+        ],
+        "ground_truth": "data/synthetic/case19-expiry_dual_occurrence/ground_truth.json",
+        "variant_id": "19a",
+        "altered_appearance": "etiqueta_validez"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_12__original",
+      "base_case": "case_12",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_12__original/front_case12_degraded.jpg",
+      "back": "data/degraded/case_12__original/back_case12_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case12-nif_mismatch_back_front/front_case12.jpg",
+        "back": "data/synthetic/case12-nif_mismatch_back_front/back_case12.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_12__original/front_case12_degraded.jpg",
+          "sha256": "4b4a3e2757dbb6afa2b1249efa8c20536cee11e145afdc6173c276586b3d2167",
+          "bytes": 125920,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 556.89,
+          "focus_filter": 803.81,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_12__original/back_case12_degraded.jpg",
+          "sha256": "16a82e7fad828afb013bc66857837720a610a021a425875546064cd93b15ce04",
+          "bytes": 109966,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 168.47,
+          "focus_filter": 415.51,
+          "jpeg_quality_estimated": 90
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "nif_front_back_mismatch",
+        "fields_modified": [
+          "document_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NIF"
+        ],
+        "expected_reason_codes": [
+          "CROSS_DOCNUM_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case12-nif_mismatch_back_front/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_12__blur_s2",
+      "base_case": "case_12",
+      "level": "blur_s2",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_12__blur_s2/front_case12_degraded.jpg",
+      "back": "data/degraded/case_12__blur_s2/back_case12_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case12-nif_mismatch_back_front/front_case12.jpg",
+        "back": "data/synthetic/case12-nif_mismatch_back_front/back_case12.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_12__blur_s2/front_case12_degraded.jpg",
+          "sha256": "936c83712af1ab1cd095ed17582f3be09bb7c45c881261ea19bf7bb14c8fab63",
+          "bytes": 135463,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 12.44,
+          "focus_filter": 24.35,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_12__blur_s2/back_case12_degraded.jpg",
+          "sha256": "4999c69f5ef71191f0042a87a6276772165ca6449b124b071206a723dfe62272",
+          "bytes": 108656,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 13.54,
+          "focus_filter": 36.33,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "nif_front_back_mismatch",
+        "fields_modified": [
+          "document_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NIF"
+        ],
+        "expected_reason_codes": [
+          "CROSS_DOCNUM_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case12-nif_mismatch_back_front/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_12__blur_s3",
+      "base_case": "case_12",
+      "level": "blur_s3",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 3,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_12__blur_s3/front_case12_degraded.jpg",
+      "back": "data/degraded/case_12__blur_s3/back_case12_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case12-nif_mismatch_back_front/front_case12.jpg",
+        "back": "data/synthetic/case12-nif_mismatch_back_front/back_case12.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_12__blur_s3/front_case12_degraded.jpg",
+          "sha256": "370190ba7916087d467257ef2e1a12c522d042f5c8ed867e629845b3af23d099",
+          "bytes": 114799,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 4.34,
+          "focus_filter": 7.1,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_12__blur_s3/back_case12_degraded.jpg",
+          "sha256": "aca8647627493208aa0c226b38fe405c4f6d8d932b048e8153c4149daacd02f7",
+          "bytes": 92502,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 4.39,
+          "focus_filter": 10.57,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "nif_front_back_mismatch",
+        "fields_modified": [
+          "document_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NIF"
+        ],
+        "expected_reason_codes": [
+          "CROSS_DOCNUM_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case12-nif_mismatch_back_front/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_12__jpeg_q20",
+      "base_case": "case_12",
+      "level": "jpeg_q20",
+      "degradation": {
+        "transform": "jpeg",
+        "calidad": 20,
+        "jpeg_guardado": 20,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_12__jpeg_q20/front_case12_degraded.jpg",
+      "back": "data/degraded/case_12__jpeg_q20/back_case12_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case12-nif_mismatch_back_front/front_case12.jpg",
+        "back": "data/synthetic/case12-nif_mismatch_back_front/back_case12.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_12__jpeg_q20/front_case12_degraded.jpg",
+          "sha256": "2963d84ca9ceb6946cdd92c3a853014385c3dbeea4088d4c2bebba26e1ee4666",
+          "bytes": 39135,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 498.81,
+          "focus_filter": 725.1,
+          "jpeg_quality_estimated": 20
+        },
+        "back": {
+          "path": "data/degraded/case_12__jpeg_q20/back_case12_degraded.jpg",
+          "sha256": "23f7c333bf6cd322e3383803721b9f82e36dc87d69f2315918efc7858c584c88",
+          "bytes": 27940,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 222.02,
+          "focus_filter": 557.34,
+          "jpeg_quality_estimated": 20
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "nif_front_back_mismatch",
+        "fields_modified": [
+          "document_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NIF"
+        ],
+        "expected_reason_codes": [
+          "CROSS_DOCNUM_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case12-nif_mismatch_back_front/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_12__contrast_20",
+      "base_case": "case_12",
+      "level": "contrast_20",
+      "degradation": {
+        "transform": "contrast",
+        "factor": 0.2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_12__contrast_20/front_case12_degraded.jpg",
+      "back": "data/degraded/case_12__contrast_20/back_case12_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case12-nif_mismatch_back_front/front_case12.jpg",
+        "back": "data/synthetic/case12-nif_mismatch_back_front/back_case12.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_12__contrast_20/front_case12_degraded.jpg",
+          "sha256": "2d89666b78ec5ac770b5f466f9ca2ec5e97ffd20be6d33f4de1f1e4fe91c160f",
+          "bytes": 103088,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 24.73,
+          "focus_filter": 35.5,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_12__contrast_20/back_case12_degraded.jpg",
+          "sha256": "504e6ab5dad3b69f1a604f233f19ca0ee5f22ba73aa989250fa84274f2ee4e85",
+          "bytes": 77716,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 8.59,
+          "focus_filter": 19.43,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "nif_front_back_mismatch",
+        "fields_modified": [
+          "document_number"
+        ],
+        "expected_decision": "invalido",
+        "expected_failing_verifications": [
+          "CROSS_NIF"
+        ],
+        "expected_reason_codes": [
+          "CROSS_DOCNUM_MISMATCH"
+        ],
+        "ground_truth": "data/synthetic/case12-nif_mismatch_back_front/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "invalido",
+        "acceptable_decisions": [
+          "invalido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_07__original",
+      "base_case": "case_07",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_07__original/front_case7_degraded.jpg",
+      "back": "data/degraded/case_07__original/back_case7_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case07-mrz_composite_check/front_case7.jpg",
+        "back": "data/synthetic/case07-mrz_composite_check/back_case7.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_07__original/front_case7_degraded.jpg",
+          "sha256": "6a7e8d7409df9960dbbf80e763e1a2b098a07240dd4066ab41de3a6775eb2abd",
+          "bytes": 130303,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 126.24,
+          "focus_filter": 264.2,
+          "jpeg_quality_estimated": 90
+        },
+        "back": {
+          "path": "data/degraded/case_07__original/back_case7_degraded.jpg",
+          "sha256": "5b56dfebbb97480fe4e0b4e0914e501fe59dd42562cc998a6e20178506491416",
+          "bytes": 115862,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 445.16,
+          "focus_filter": 1460.3,
+          "jpeg_quality_estimated": 90
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "mrz_check_digit_composite",
+        "fields_modified": [
+          "composite"
+        ],
+        "expected_decision": "revision_manual",
+        "expected_failing_verifications": [
+          "MRZ_ICAO"
+        ],
+        "expected_reason_codes": [
+          "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+        ],
+        "expected_failing_check_digits": [
+          "composite"
+        ],
+        "ground_truth": "data/synthetic/case07-mrz_composite_check/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "revision_manual",
+        "acceptable_decisions": [
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_07__blur_s2",
+      "base_case": "case_07",
+      "level": "blur_s2",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_07__blur_s2/front_case7_degraded.jpg",
+      "back": "data/degraded/case_07__blur_s2/back_case7_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case07-mrz_composite_check/front_case7.jpg",
+        "back": "data/synthetic/case07-mrz_composite_check/back_case7.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_07__blur_s2/front_case7_degraded.jpg",
+          "sha256": "c45b0c70cc1717a0a547347b6fe680131b7194d3b35fa1c8f6db848e6d4b76aa",
+          "bytes": 132189,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 12.41,
+          "focus_filter": 24.72,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_07__blur_s2/back_case7_degraded.jpg",
+          "sha256": "db75d63be4c73a74671d990493945beb1040528d0b2da2e49ab55c1d07f255bb",
+          "bytes": 107045,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 15.07,
+          "focus_filter": 41.83,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "mrz_check_digit_composite",
+        "fields_modified": [
+          "composite"
+        ],
+        "expected_decision": "revision_manual",
+        "expected_failing_verifications": [
+          "MRZ_ICAO"
+        ],
+        "expected_reason_codes": [
+          "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+        ],
+        "expected_failing_check_digits": [
+          "composite"
+        ],
+        "ground_truth": "data/synthetic/case07-mrz_composite_check/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "revision_manual",
+        "acceptable_decisions": [
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_07__blur_s3",
+      "base_case": "case_07",
+      "level": "blur_s3",
+      "degradation": {
+        "transform": "blur",
+        "sigma": 3,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_07__blur_s3/front_case7_degraded.jpg",
+      "back": "data/degraded/case_07__blur_s3/back_case7_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case07-mrz_composite_check/front_case7.jpg",
+        "back": "data/synthetic/case07-mrz_composite_check/back_case7.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_07__blur_s3/front_case7_degraded.jpg",
+          "sha256": "e6938a5c8e5399d35491ffe14de19a42ed34f3cc86807f59933cd170e7a2f09c",
+          "bytes": 111484,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 4.45,
+          "focus_filter": 7.5,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_07__blur_s3/back_case7_degraded.jpg",
+          "sha256": "1f664d97e329165a364c3f22a95306cad2cf77e9bda946ded7002759dd9f84b1",
+          "bytes": 90568,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 4.46,
+          "focus_filter": 10.81,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "mrz_check_digit_composite",
+        "fields_modified": [
+          "composite"
+        ],
+        "expected_decision": "revision_manual",
+        "expected_failing_verifications": [
+          "MRZ_ICAO"
+        ],
+        "expected_reason_codes": [
+          "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+        ],
+        "expected_failing_check_digits": [
+          "composite"
+        ],
+        "ground_truth": "data/synthetic/case07-mrz_composite_check/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "revision_manual",
+        "acceptable_decisions": [
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_07__jpeg_q20",
+      "base_case": "case_07",
+      "level": "jpeg_q20",
+      "degradation": {
+        "transform": "jpeg",
+        "calidad": 20,
+        "jpeg_guardado": 20,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_07__jpeg_q20/front_case7_degraded.jpg",
+      "back": "data/degraded/case_07__jpeg_q20/back_case7_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case07-mrz_composite_check/front_case7.jpg",
+        "back": "data/synthetic/case07-mrz_composite_check/back_case7.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_07__jpeg_q20/front_case7_degraded.jpg",
+          "sha256": "0822a0b12ecb201c3e89ad2356d124f11e2da0bf986e7eb2e23cdc94d2370d2c",
+          "bytes": 34648,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 191.82,
+          "focus_filter": 383.24,
+          "jpeg_quality_estimated": 20
+        },
+        "back": {
+          "path": "data/degraded/case_07__jpeg_q20/back_case7_degraded.jpg",
+          "sha256": "f78d99244b979bad8f10239d2d4e542ca7e4fe685d27437f8863bdc5cc47076a",
+          "bytes": 29094,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 409.16,
+          "focus_filter": 1244.06,
+          "jpeg_quality_estimated": 20
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "mrz_check_digit_composite",
+        "fields_modified": [
+          "composite"
+        ],
+        "expected_decision": "revision_manual",
+        "expected_failing_verifications": [
+          "MRZ_ICAO"
+        ],
+        "expected_reason_codes": [
+          "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+        ],
+        "expected_failing_check_digits": [
+          "composite"
+        ],
+        "ground_truth": "data/synthetic/case07-mrz_composite_check/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "revision_manual",
+        "acceptable_decisions": [
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_07__contrast_20",
+      "base_case": "case_07",
+      "level": "contrast_20",
+      "degradation": {
+        "transform": "contrast",
+        "factor": 0.2,
+        "jpeg_guardado": 95,
+        "reguardado": true
+      },
+      "front": "data/degraded/case_07__contrast_20/front_case7_degraded.jpg",
+      "back": "data/degraded/case_07__contrast_20/back_case7_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case07-mrz_composite_check/front_case7.jpg",
+        "back": "data/synthetic/case07-mrz_composite_check/back_case7.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_07__contrast_20/front_case7_degraded.jpg",
+          "sha256": "bb2af7595dbb58116ef646e9a45e7bea6c61ae78e47a93349f8058c988acf040",
+          "bytes": 91029,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 6.98,
+          "focus_filter": 13.08,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_07__contrast_20/back_case7_degraded.jpg",
+          "sha256": "2a2b3b058d6e2800ea4a49a9cf5ae19c1246dd95e703429ecfbb5e0388d9884e",
+          "bytes": 79751,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 18.51,
+          "focus_filter": 56.71,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "mrz_check_digit_composite",
+        "fields_modified": [
+          "composite"
+        ],
+        "expected_decision": "revision_manual",
+        "expected_failing_verifications": [
+          "MRZ_ICAO"
+        ],
+        "expected_reason_codes": [
+          "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+        ],
+        "expected_failing_check_digits": [
+          "composite"
+        ],
+        "ground_truth": "data/synthetic/case07-mrz_composite_check/ground_truth.json"
+      },
+      "expectation": {
+        "role": "manipulado",
+        "expected_decision": "revision_manual",
+        "acceptable_decisions": [
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "valido"
+        ]
+      }
+    },
+    {
+      "id": "case_16__original",
+      "base_case": "case_16",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_16__original/front_case16_degraded.jpg",
+      "back": "data/degraded/case_16__original/back_case16_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case16-coherent_nif/front_case16.jpg",
+        "back": "data/synthetic/case16-coherent_nif/back_case16.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_16__original/front_case16_degraded.jpg",
+          "sha256": "f38895ee2235338d6ee8e55641f19cf92e2af81185db1de7bdabbf3d9f1b573f",
+          "bytes": 135595,
+          "size": [
+            1024,
+            651
+          ],
+          "laplacian_var": 728.38,
+          "focus_filter": 944.17,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_16__original/back_case16_degraded.jpg",
+          "sha256": "90ea765605f2a814ab4ef5b671a4e6f8d0df13a0c9f5b8ba50a3dbdd0b2dc92a",
+          "bytes": 115419,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 444.27,
+          "focus_filter": 1454.63,
+          "jpeg_quality_estimated": 90
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "coherent_identity_swap",
+        "fields_modified": [
+          "nif_anverso_principal",
+          "nif_anverso_lateral",
+          "nif_mrz",
+          "mrz_check_digits"
+        ],
+        "expected_decision": "valido",
+        "expected_failing_verifications": [],
+        "expected_reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "ground_truth": "data/synthetic/case16-coherent_nif/ground_truth.json"
+      },
+      "expectation": {
+        "role": "limite_por_diseno",
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido"
+        ],
+        "forbidden_decisions": []
+      }
+    },
+    {
+      "id": "case_22__original",
+      "base_case": "case_22",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_22__original/front_case22_degraded.jpg",
+      "back": "data/degraded/case_22__original/back_case22_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case22-control_jpeg/front_case22.jpg",
+        "back": "data/synthetic/case22-control_jpeg/back_case22.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_22__original/front_case22_degraded.jpg",
+          "sha256": "d914a02684b33baea9bca52051fd21e51bdd144330b863fe06198007cf67a56b",
+          "bytes": 56825,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 148.82,
+          "focus_filter": 304.09,
+          "jpeg_quality_estimated": 50
+        },
+        "back": {
+          "path": "data/degraded/case_22__original/back_case22_degraded.jpg",
+          "sha256": "e427610fab285f3804c8020f94f4e0cf7bc5b1c05981e76fca003236b51ccdfe",
+          "bytes": 46376,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 189.56,
+          "focus_filter": 468.89,
+          "jpeg_quality_estimated": 50
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "control_jpeg_compression",
+        "fields_modified": [],
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "expected_failing_verifications": [],
+        "expected_reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "ground_truth": "data/synthetic/case22-control_jpeg/ground_truth.json"
+      },
+      "expectation": {
+        "role": "control_base",
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "invalido"
+        ]
+      }
+    },
+    {
+      "id": "case_23__original",
+      "base_case": "case_23",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_23__original/front_case23_degraded.jpg",
+      "back": "data/degraded/case_23__original/back_case23_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case23-control_blur/front_case23.jpg",
+        "back": "data/synthetic/case23-control_blur/back_case23.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_23__original/front_case23_degraded.jpg",
+          "sha256": "62e225fac7f6091f5b578abab37a8c60fd2c6aba719960c92ffe09c1f51cebe9",
+          "bytes": 163202,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 53.69,
+          "focus_filter": 115.57,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_23__original/back_case23_degraded.jpg",
+          "sha256": "5514143f643764f99776bab4b4095ee4cf01efcb7d85f570928a87ce6b93c5f1",
+          "bytes": 138656,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 65.5,
+          "focus_filter": 171.11,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "control_blur",
+        "fields_modified": [],
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "expected_failing_verifications": [],
+        "expected_reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "ground_truth": "data/synthetic/case23-control_blur/ground_truth.json"
+      },
+      "expectation": {
+        "role": "control_base",
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "invalido"
+        ]
+      }
+    },
+    {
+      "id": "case_24__original",
+      "base_case": "case_24",
+      "level": "original",
+      "degradation": {
+        "transform": "none",
+        "reguardado": false
+      },
+      "front": "data/degraded/case_24__original/front_case24_degraded.jpg",
+      "back": "data/degraded/case_24__original/back_case24_degraded.jpg",
+      "source": {
+        "front": "data/synthetic/case24-control_low_contrast/front_case24.jpg",
+        "back": "data/synthetic/case24-control_low_contrast/back_case24.jpg"
+      },
+      "images": {
+        "front": {
+          "path": "data/degraded/case_24__original/front_case24_degraded.jpg",
+          "sha256": "8004a8de24b103bc24d6a5edc49aac5048c385cb4368678bd3c3467f43b90899",
+          "bytes": 145070,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 46.35,
+          "focus_filter": 95.72,
+          "jpeg_quality_estimated": 95
+        },
+        "back": {
+          "path": "data/degraded/case_24__original/back_case24_degraded.jpg",
+          "sha256": "114713ee048af016fbbdb6fa5bd5557d15ba12a84b8a9804dec783a61504b804",
+          "bytes": 122672,
+          "size": [
+            1000,
+            636
+          ],
+          "laplacian_var": 61.5,
+          "focus_filter": 149.88,
+          "jpeg_quality_estimated": 95
+        }
+      },
+      "ground_truth": {
+        "manipulation_type": "control_low_contrast",
+        "fields_modified": [],
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "expected_failing_verifications": [],
+        "expected_reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "ground_truth": "data/synthetic/case24-control_low_contrast/ground_truth.json"
+      },
+      "expectation": {
+        "role": "control_base",
+        "expected_decision": "valido",
+        "acceptable_decisions": [
+          "valido",
+          "revision_manual"
+        ],
+        "forbidden_decisions": [
+          "invalido"
+        ]
+      }
+    }
+  ]
+}
