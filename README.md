@@ -138,9 +138,9 @@ conjunto público de documentos de identidad de prueba con datos inventados, y u
 sintético para cada uno, con una MRZ coherente con lo anotado, dibujado sobre el reverso
 del espécimen 2.0. Sirve para ver cómo se comporta con otro modelo de DNI un extractor
 pensado para el 4.0. Como los NIF de MIDV son inventados, casi ninguno pasa el módulo 23
-(solo 5 de los 100) y lo esperado es inválido. Una muestra de 20 se usa también para
-comprobar los umbrales del filtro de calidad, y los 100 anversos, para el detector de
-versión del DNI.
+(solo 5 de los 100) y lo esperado es inválido. MIDV-2020 no se redistribuye: ni sus
+imágenes ni lo anotado de cada documento están en el repositorio (ver
+[Los datos](#los-datos)).
 
 ## Reproducir los resultados
 
@@ -188,9 +188,9 @@ Con `DVA_LLM_MODO=grabar` se guardan las respuestas nuevas en `DVA_LLM_GRABACION
 **Comprobación del código del veredicto.** Cada evaluación guarda en su cabecera qué
 ficheros del código que decide difieren de la etiqueta `baseline-A`, comparando el árbol
 sintáctico sin docstrings ni comentarios (`scripts/system_evaluation/decision_code.py`).
-Hoy salen dos, `src/normalization/text_cleaner.py` y `src/pipeline/document_pipeline.py`,
-por funciones que se añadieron o se hicieron públicas al ordenar el código, sin cambiar
-cómo se decide el veredicto.
+Hoy salen algunos ficheros, pero por cambios menores al ordenar el código, como funciones
+que se hicieron públicas o un nombre interno que se quitó, que no tocan cómo se decide el
+veredicto.
 
 ## Los datos
 
@@ -204,10 +204,16 @@ cómo se decide el veredicto.
   hash de cada imagen.
 - `data/templates/`: las plantillas del reverso, sin MRZ, y su calibración, para dibujar
   MRZ sintéticas.
-- **MIDV-2020** no se redistribuye. Para los scripts que lo usan hay que poner sus
-  anversos del DNI en `data/synthetic/MIDV2020/esp_id/`, con las anotaciones en
+- **MIDV-2020** no se redistribuye. Se descarga de la
+  [página oficial](https://l3i-share.univ-lr.fr/MIDV2020/midv2020.html) del laboratorio L3i
+  de la Universidad de La Rochelle, después de rellenar un formulario y aceptar su licencia,
+  y cualquier uso obliga a citar a Bulatov et al., «MIDV-2020: A Comprehensive Benchmark
+  Dataset for Identity Document Analysis», *Computer Optics* 46(2), 2022. Por eso no están
+  en el repositorio ni sus imágenes ni los resultados documento a documento, que llevan lo
+  anotado de cada uno. Para usarlo hay que poner los 100 documentos del DNI español
+  (`esp_id`) en `data/synthetic/MIDV2020/esp_id/`, con su fichero de anotaciones en
   `data/synthetic/MIDV2020/esp_id.json`, y generar los reversos (ver
-  [scripts/README.md](scripts/README.md)).
+  [scripts/README.md](scripts/README.md#los-reversos-de-midv-2020)).
 
 ## Tests
 
