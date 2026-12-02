@@ -4,3 +4,9 @@ data/synthetic/MIDV2020/
 # Las imágenes degradadas se regeneran; solo se versiona el manifest
 data/degraded/*
 !data/degraded/manifest.json
+
+# Configuración local de Claude Code (launch.json de la web)
+.claude/
+
+# Python
+__pycache__/
