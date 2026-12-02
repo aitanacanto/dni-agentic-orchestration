@@ -1,9 +1,11 @@
-"""Regenera la plantilla limpia del reverso: borra la zona MRZ del espécimen con inpainting.
+"""Regenera la plantilla limpia del reverso de una versión: borra la zona MRZ del
+espécimen con inpainting.
 
-Sobrescribe data/templates/back_template_clean.png, sobre la que se dibujan las MRZ.
+Sobrescribe la plantilla de esa versión (ver BACKS en renderer.py), sobre la que se
+dibujan las MRZ. Si la versión aún no tiene calibración, la crea antes con el OCR.
 
 Uso:
-    python scripts/data_generation/mrz_generator/template.py
+    python scripts/data_generation/mrz_generator/template.py --version 4.0
 """
 from __future__ import annotations
 
@@ -16,6 +18,8 @@ import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
 from scripts.data_generation.mrz_generator.renderer import (  # noqa: E402
+    BACKS,
+    CALIBRATION_PATH,
     SPECIMEN_BACK,
     TEMPLATE_PATH,
     calibrate,
@@ -27,6 +31,7 @@ INPAINT_FLAGS = {"telea": cv2.INPAINT_TELEA, "ns": cv2.INPAINT_NS}
 def make_clean_template(
     src_path: str = SPECIMEN_BACK,
     dst_path: str = TEMPLATE_PATH,
+    calibration_path: str = CALIBRATION_PATH,
     mrz_bbox: tuple | None = None,   # (x_min, y_min, x_max, y_max)
     margin: int = 10,
     method: str = "telea",
@@ -38,7 +43,7 @@ def make_clean_template(
     h, w = img.shape[:2]
 
     if mrz_bbox is None:
-        mrz_bbox = tuple(calibrate()["mrz_bbox"])
+        mrz_bbox = tuple(calibrate(src_path, calibration_path)["mrz_bbox"])
 
     x0 = max(0, int(mrz_bbox[0]) - margin)
     y0 = max(0, int(mrz_bbox[1]) - margin)
@@ -61,7 +66,8 @@ def make_clean_template(
 
 if __name__ == "__main__":
     import argparse
-    # Solo para que --help no sobrescriba la plantilla.
-    argparse.ArgumentParser(description="Regenera la plantilla limpia del reverso "
-                            "(sobrescribe data/templates/back_template_clean.png).").parse_args()
-    make_clean_template()
+    parser = argparse.ArgumentParser(description="Regenera la plantilla limpia del reverso "
+                                     "de una versión (sobrescribe la de BACKS).")
+    parser.add_argument("--version", choices=sorted(BACKS), default="4.0")
+    back = BACKS[parser.parse_args().version]
+    make_clean_template(back["specimen"], back["template"], back["calibration"])

@@ -1,0 +1,57 @@
+{
+  "x0": 83.0,
+  "y_line1": 447.5,
+  "y_line2": 498.0,
+  "y_line3": 549.5,
+  "char_width": 29.7,
+  "char_height": 45.0,
+  "text_color": [
+    114,
+    126,
+    141
+  ],
+  "mrz_bbox": [
+    83.0,
+    425.0,
+    977.0,
+    572.0
+  ],
+  "image_size": [
+    1003,
+    642
+  ],
+  "source_image": "data/raw/2.0/back.png",
+  "ocr_engine": "paddleocr",
+  "rows_debug": [
+    {
+      "text": "IDESPAAA023112165004204V<<<<<<",
+      "bbox": [
+        84.0,
+        425.0,
+        975.0,
+        470.0
+      ],
+      "char_width_est": 29.7
+    },
+    {
+      "text": "5001105M1804179ESP<<<<<<<<<<<2",
+      "bbox": [
+        85.0,
+        476.0,
+        973.0,
+        520.0
+      ],
+      "char_width_est": 29.6
+    },
+    {
+      "text": "ESPANOL<ESPANOL<<JUAN<<<<<<<<<",
+      "bbox": [
+        83.0,
+        527.0,
+        977.0,
+        572.0
+      ],
+      "char_width_est": 29.8
+    }
+  ]
+}

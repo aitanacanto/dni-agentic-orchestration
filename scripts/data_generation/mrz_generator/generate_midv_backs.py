@@ -4,11 +4,9 @@ anotado en cada anverso.
 Escribe en data/synthetic/MIDV2020/esp_id_backs/<NN>/ el back.jpg y su ground_truth.json.
 El pipeline sobre los 100 pares lo ejecuta scripts/component_evaluation/run_midv_batch.py.
 
-Los anversos de MIDV son DNI 2.0, pero la plantilla del reverso sale de
-data/raw/3.0/back.png, un DNI 3.0: los pares son quimeras 2.0/3.0. No afecta a la MRZ
-(TD1 es igual en las dos generaciones) ni a las verificaciones cruzadas, que solo leen la
-MRZ, pero sí a cualquier lectura del reverso basada en su maqueta. El sufijo _30 de
-TEMPLATE_30 y CALIBRATION_30 describe la plantilla, no el par.
+Los anversos de MIDV son DNI electrónico de 2006-2015 (el 2.0), y la plantilla sale del
+reverso del espécimen de ese mismo modelo (data/raw/2.0/back.png). Antes se usaba el
+reverso del 3.0 y los pares eran quimeras 2.0/3.0.
 
 Uso:
     python scripts/data_generation/mrz_generator/generate_midv_backs.py
@@ -25,13 +23,15 @@ from scripts.data_generation.mrz_generator.mrz_builder import build_mrz_td1  # n
 from scripts.data_generation.mrz_generator.parse_midv_annotations import (  # noqa: E402
     load_esp_id_annotations,
 )
-from scripts.data_generation.mrz_generator.renderer import render_mrz_on_template  # noqa: E402
+from scripts.data_generation.mrz_generator.renderer import (  # noqa: E402
+    BACKS,
+    FONT_PATH,
+    render_mrz_on_template,
+)
 
 FRONT_DIR = Path("data/synthetic/MIDV2020/esp_id")
 BACKS_DIR = Path("data/synthetic/MIDV2020/esp_id_backs")
-TEMPLATE_30 = "data/templates/back_template_clean_30.png"
-CALIBRATION_30 = "data/templates/mrz_calibration_30.json"
-FONT_PATH = "assets/fonts/OCRB.ttf"
+BACK = BACKS["2.0"]
 
 
 def generate_all_backs(backs_dir: Path = BACKS_DIR) -> dict[str, Path]:
@@ -59,8 +59,8 @@ def generate_all_backs(backs_dir: Path = BACKS_DIR) -> dict[str, Path]:
 
         render_mrz_on_template(
             lines,
-            template_path=TEMPLATE_30,
-            calibration_path=CALIBRATION_30,
+            template_path=BACK["template"],
+            calibration_path=BACK["calibration"],
             font_path=FONT_PATH,
             out_path=str(out_path),
         )
@@ -73,7 +73,7 @@ def generate_all_backs(backs_dir: Path = BACKS_DIR) -> dict[str, Path]:
             "fields": fields,
             "mrz_lines": lines,
             "mrz_meta": meta,
-            "tool_used": "mrz_generator (anverso 2.0 + plantilla reverso 3.0)",
+            "tool_used": "mrz_generator (anverso 2.0 + plantilla reverso 2.0)",
         }
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "ground_truth.json").write_text(

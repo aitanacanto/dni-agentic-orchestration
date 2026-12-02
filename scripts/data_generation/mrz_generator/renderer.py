@@ -6,8 +6,11 @@
 - render_mrz_on_template(): dibuja cada carácter en x0 + i * paso con la fuente OCR-B,
   desenfoca 0,5 px solo la zona MRZ y guarda en JPEG de calidad 90.
 
-Lanzado como script, recalibra y sobrescribe la calibración:
-    python scripts/data_generation/mrz_generator/renderer.py
+Hay una plantilla y una calibración por versión del reverso (BACKS): la del 4.0 para los
+casos de data/synthetic y la del 2.0 para los reversos de MIDV-2020.
+
+Lanzado como script, recalibra y sobrescribe la calibración de una versión:
+    python scripts/data_generation/mrz_generator/renderer.py --version 4.0
 """
 from __future__ import annotations
 
@@ -24,9 +27,18 @@ import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter, ImageFont  # noqa: E402
 
-SPECIMEN_BACK = "data/raw/4.0/back.jpg"
-CALIBRATION_PATH = "data/templates/mrz_calibration.json"
-TEMPLATE_PATH = "data/templates/back_template_clean.png"
+# Reverso del espécimen de cada versión, con su calibración y su plantilla limpia.
+BACKS = {
+    "4.0": {"specimen": "data/raw/4.0/back.jpg",
+            "calibration": "data/templates/mrz_calibration.json",
+            "template": "data/templates/back_template_clean.png"},
+    "2.0": {"specimen": "data/raw/2.0/back.png",
+            "calibration": "data/templates/mrz_calibration_20.json",
+            "template": "data/templates/back_template_clean_20.png"},
+}
+SPECIMEN_BACK = BACKS["4.0"]["specimen"]
+CALIBRATION_PATH = BACKS["4.0"]["calibration"]
+TEMPLATE_PATH = BACKS["4.0"]["template"]
 FONT_PATH = "assets/fonts/OCRB.ttf"
 
 _MRZ_CHARSET = re.compile(r"[A-Z0-9<]+")
@@ -235,7 +247,9 @@ def render_mrz_on_template(
 
 if __name__ == "__main__":
     import argparse
-    argparse.ArgumentParser(description="Recalibra la zona MRZ del reverso y sobrescribe "
-                            "data/templates/mrz_calibration.json.").parse_args()
-    calib = calibrate(force=True)
+    parser = argparse.ArgumentParser(description="Recalibra la zona MRZ del reverso de una "
+                                     "versión y sobrescribe su calibración.")
+    parser.add_argument("--version", choices=sorted(BACKS), default="4.0")
+    back = BACKS[parser.parse_args().version]
+    calib = calibrate(back["specimen"], back["calibration"], force=True)
     print(json.dumps(calib, ensure_ascii=False, indent=2))
