@@ -8,6 +8,9 @@ Una carpeta por conjunto y, dentro, una por sistema:
 - `54/<sistema>/`: los 54 degradados de `data/degraded/manifest.json`
   (`scripts/system_evaluation/evaluate_degraded_set.py`), con `degraded_results.csv` y
   `degraded_results.json`.
+- `midv/`: el informe agregado del sistema A sobre los 100 pares de MIDV-2020
+  (`scripts/component_evaluation/run_midv_batch.py`). El CSV y el JSON no se versionan,
+  porque llevan lo anotado de cada documento y MIDV-2020 no se redistribuye.
 - `grabaciones/E_27/` y `grabaciones/E_54/`: las respuestas del LLM que E lee en modo
   `repetir`. No son resultados, sino la entrada de E; un JSON por documento, identificado
   por el hash de sus imágenes.

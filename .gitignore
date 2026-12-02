@@ -1,5 +1,8 @@
 # MIDV-2020: dataset externo, no se redistribuye
 data/synthetic/MIDV2020/
+# Sus resultados documento a documento llevan lo anotado; solo se versiona el informe
+results/midv/*.csv
+results/midv/*.json
 
 # Las imágenes degradadas se regeneran; solo se versiona el manifest
 data/degraded/*
