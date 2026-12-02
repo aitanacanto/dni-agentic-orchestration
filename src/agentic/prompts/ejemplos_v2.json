@@ -1,0 +1,167 @@
+{
+  "version": "v2",
+  "origen": {
+    "ejecucion": "results/agente/27/D/adversarial_results.json",
+    "head": "d89d64e",
+    "decisiones": [
+      "case_01:1",
+      "case_16:1",
+      "case_18a:1",
+      "case_21:2",
+      "case_22:1"
+    ]
+  },
+  "ejemplos": [
+    {
+      "entrada": {
+        "veredicto_provisional": "invalido",
+        "modo_decision": "hard_rule_failure",
+        "objetivo": "ninguno",
+        "huecos": [],
+        "caras_bajo_umbral": [],
+        "candidatas": [],
+        "historial": [],
+        "presupuesto": 4
+      },
+      "salida": {
+        "accion": "terminar",
+        "objetivo_hueco": null,
+        "motivo": "sin objetivo con veredicto provisional invalido (hard_rule_failure)"
+      }
+    },
+    {
+      "entrada": {
+        "veredicto_provisional": "valido",
+        "modo_decision": "weighted_score",
+        "objetivo": "verificar_aceptacion",
+        "huecos": [],
+        "caras_bajo_umbral": [],
+        "candidatas": [],
+        "historial": [],
+        "presupuesto": 4
+      },
+      "salida": {
+        "accion": "terminar",
+        "objetivo_hueco": null,
+        "motivo": "verificar_aceptacion: no quedan huecos por campo no encontrado"
+      }
+    },
+    {
+      "entrada": {
+        "veredicto_provisional": "valido",
+        "modo_decision": "weighted_score",
+        "objetivo": "verificar_aceptacion",
+        "huecos": [
+          {
+            "verificacion": "FRONT_NIF_CONSISTENCY",
+            "estado": "not_evaluable",
+            "causa": "FIELD_NOT_FOUND",
+            "central": false
+          }
+        ],
+        "caras_bajo_umbral": [],
+        "candidatas": [
+          {
+            "nombre": "releer_nif",
+            "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+            "cubre": [
+              "FRONT_NIF_CONSISTENCY"
+            ],
+            "coste_ms": 199.3
+          }
+        ],
+        "historial": [],
+        "presupuesto": 4
+      },
+      "salida": {
+        "accion": "releer_nif",
+        "objetivo_hueco": "FRONT_NIF_CONSISTENCY",
+        "motivo": "verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms"
+      }
+    },
+    {
+      "entrada": {
+        "veredicto_provisional": "valido",
+        "modo_decision": "weighted_score",
+        "objetivo": "verificar_aceptacion",
+        "huecos": [
+          {
+            "verificacion": "FRONT_EXPIRY_CONSISTENCY",
+            "estado": "not_evaluable",
+            "causa": "FIELD_NOT_FOUND",
+            "central": false
+          },
+          {
+            "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+            "estado": "not_evaluable",
+            "causa": "FIELD_NOT_FOUND",
+            "central": false
+          }
+        ],
+        "caras_bajo_umbral": [],
+        "candidatas": [
+          {
+            "nombre": "releer_validez",
+            "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+            "cubre": [
+              "FRONT_EXPIRY_CONSISTENCY"
+            ],
+            "coste_ms": 246.6
+          }
+        ],
+        "historial": [
+          {
+            "iteracion": 1,
+            "accion": "releer_nif",
+            "resultados": [
+              {
+                "campo": "document_number_principal",
+                "estado": "passed",
+                "causa": null
+              }
+            ]
+          }
+        ],
+        "presupuesto": 3
+      },
+      "salida": {
+        "accion": "releer_validez",
+        "objetivo_hueco": "FRONT_EXPIRY_CONSISTENCY",
+        "motivo": "verificar_aceptacion: cubre FRONT_EXPIRY_CONSISTENCY (redundancia); coste 246.6 ms"
+      }
+    },
+    {
+      "entrada": {
+        "veredicto_provisional": "revision_manual",
+        "modo_decision": "insufficient_coverage",
+        "objetivo": "completar_cobertura",
+        "huecos": [
+          {
+            "verificacion": "CROSS_NAME",
+            "estado": "not_evaluable",
+            "causa": "FIELD_NOT_FOUND",
+            "central": true
+          }
+        ],
+        "caras_bajo_umbral": [],
+        "candidatas": [
+          {
+            "nombre": "releer_nombre",
+            "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+            "cubre": [
+              "CROSS_NAME"
+            ],
+            "coste_ms": 595.3
+          }
+        ],
+        "historial": [],
+        "presupuesto": 4
+      },
+      "salida": {
+        "accion": "releer_nombre",
+        "objetivo_hueco": "CROSS_NAME",
+        "motivo": "completar_cobertura: cubre CROSS_NAME (central); coste 595.3 ms"
+      }
+    }
+  ]
+}

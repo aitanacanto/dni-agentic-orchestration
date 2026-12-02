@@ -33,7 +33,7 @@ class DocumentPipeline:
         if back_image_path:
             back_result = self.process_single(back_image_path, side="back")
         else:
-            back_result = _empty_back_result()
+            back_result = empty_back_result()
         front_fields, back_fields = front_result["fields"], back_result["fields"]
         merged_fields = self.merge_fields(front_fields, back_fields)
 
@@ -56,7 +56,7 @@ class DocumentPipeline:
             merged_fields,
             mrz,
             front_result.get("clean_text", ""),
-            front_ocr_confidence=_mean_confidence(front_words),
+            front_ocr_confidence=mean_confidence(front_words),
             front_words=front_words,
         )
         validation_result: ValidationResult = self.decision_model.decide_full(
@@ -374,12 +374,12 @@ class DocumentPipeline:
         return f"{yyyy}-{mm}-{dd}"
 
 
-def _empty_back_result() -> dict:
+def empty_back_result() -> dict:
     """Resultado de un reverso que no se ha subido."""
     return {"image_path": None, "raw_text": None, "clean_text": None, "fields": {}}
 
 
-def _mean_confidence(words: list[dict]) -> float:
+def mean_confidence(words: list[dict]) -> float:
     """Confianza media de las palabras del OCR."""
     confidences = [w["confidence"] for w in words if w.get("confidence")]
     return sum(confidences) / len(confidences) if confidences else 0.0
