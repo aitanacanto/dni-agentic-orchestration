@@ -89,8 +89,9 @@ _SAME_LINE_IOU = 0.5  # dos detecciones así de solapadas son la misma línea le
 # los valores 27-35. Sin esto, el nombre del espécimen se relee como "SRE CARMEN".
 MIN_VALUE_HEIGHT_REF = 18
 
-# Elegidos con el barrido de scripts/evaluate_reread.py: nombre y apellidos, el recorte tal
-# cual, porque ampliar solo añade lecturas erróneas; el sexo, ampliado x3.
+# Elegidos con el barrido de scripts/component_evaluation/evaluate_reread.py: nombre y
+# apellidos, el recorte tal cual, porque ampliar solo añade lecturas erróneas; el sexo,
+# ampliado x3.
 FIELD_PARAMS: dict[str, RereadParams] = {
     "given_name": RereadParams(upscale=1.0),
     "surnames": RereadParams(upscale=1.0),

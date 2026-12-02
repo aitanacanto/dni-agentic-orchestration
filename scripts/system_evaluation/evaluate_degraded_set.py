@@ -3,7 +3,7 @@
 Comprueba que las imágenes son las del manifest, ejecuta el sistema sobre cada
 documento y escribe en --out-dir degraded_results.csv y degraded_results.json, con
 las métricas del experimento. Cada sistema, su carpeta:
-    python scripts/evaluate_degraded_set.py --system A --out-dir results/<carpeta>
+    python scripts/system_evaluation/evaluate_degraded_set.py --system A --out-dir results/<carpeta>
 Con --resummarize se recalculan las métricas de una ejecución guardada.
 
 Sistemas: A, el pipeline directo; A_grafo, el grafo sin apoyo (reproduce A); B, filtro
@@ -27,9 +27,13 @@ from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.decision_code import decision_code_meta, git  # noqa: E402
+from scripts.system_evaluation.decision_code import (  # noqa: E402
+    BASELINE_TAG,
+    decision_code_meta,
+    git,
+)
 
 warnings.filterwarnings("ignore")
 os.environ.setdefault("PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT", "False")  # antes de importar paddle
@@ -37,9 +41,6 @@ os.environ.setdefault("PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT", "False")  # antes de
 MANIFEST = Path("data/degraded/manifest.json")
 CSV_NAME = "degraded_results.csv"
 JSON_NAME = "degraded_results.json"
-
-# El código del veredicto, común a todos los sistemas, no debe diferir de esta etiqueta.
-BASELINE_TAG = "baseline-A"
 
 # Grupos de causas de "sin comprobar" (métrica 3); el resto va a "otras".
 CAUSE_GROUPS = {
@@ -527,7 +528,7 @@ def main() -> None:
     bad = check_images(docs)
     if bad:
         sys.exit(f"{len(bad)} imágenes faltan o no coinciden con el manifiesto (p.ej. {bad[0]}). "
-                 "Regenera con: python scripts/generate_degraded_set.py")
+                 "Regenera con: python scripts/data_generation/generate_degraded_set.py")
 
     # Todos los sistemas comparten el código del veredicto: el aviso vale para todos.
     decision_code = decision_code_meta(BASELINE_TAG)

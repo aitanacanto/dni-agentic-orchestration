@@ -10,7 +10,10 @@ import ast
 import subprocess
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
+REPO = Path(__file__).resolve().parents[2]
+
+# Etiqueta del sistema base: el código del veredicto de cualquier ejecución se compara con ella.
+BASELINE_TAG = "baseline-A"
 
 # Código que verifica y decide, común a todas las configuraciones. La orquestación y las
 # funciones de apoyo quedan fuera: para ellas la garantía es comparar sus ejecuciones.

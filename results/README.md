@@ -2,10 +2,12 @@
 
 Una carpeta por conjunto y, dentro, una por sistema:
 
-- `27/<sistema>/`: los 27 documentos adversariales (`scripts/evaluate_adversarial_cases.py`),
-  con `adversarial_summary.csv` y `adversarial_results.json`.
+- `27/<sistema>/`: los 27 documentos adversariales
+  (`scripts/system_evaluation/evaluate_adversarial_cases.py`), con `adversarial_summary.csv`
+  y `adversarial_results.json`.
 - `54/<sistema>/`: los 54 degradados de `data/degraded/manifest.json`
-  (`scripts/evaluate_degraded_set.py`), con `degraded_results.csv` y `degraded_results.json`.
+  (`scripts/system_evaluation/evaluate_degraded_set.py`), con `degraded_results.csv` y
+  `degraded_results.json`.
 - `grabaciones/E_27/` y `grabaciones/E_54/`: las respuestas del LLM que E lee en modo
   `repetir`. No son resultados, sino la entrada de E; un JSON por documento, identificado
   por el hash de sus imágenes.
@@ -27,7 +29,7 @@ E se repitió con la grabación y el prompt v2:
 
 ```
 DVA_LLM_MODO=repetir DVA_LLM_GRABACION=results/grabaciones/E_54 DVA_LLM_PROMPT=v2 \
-python scripts/evaluate_degraded_set.py --system E --out-dir results/54/E
+python scripts/system_evaluation/evaluate_degraded_set.py --system E --out-dir results/54/E
 ```
 
 

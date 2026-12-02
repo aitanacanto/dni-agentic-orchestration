@@ -5,6 +5,9 @@ data/synthetic/MIDV2020/
 data/degraded/*
 !data/degraded/manifest.json
 
+# Imágenes y cachés intermedias de los scripts, regenerables
+experiments/
+
 # Configuración local de Claude Code (launch.json de la web)
 .claude/
 

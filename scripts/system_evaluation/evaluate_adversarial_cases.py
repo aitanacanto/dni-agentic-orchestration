@@ -7,7 +7,7 @@ ground_truth.json, que solo se lee) y escribe en --out-dir:
 
 Sistemas (--system): A es el sistema base (DocumentPipeline.run); A_grafo, B, C, B4,
 D_min, D y E van por el grafo (ver evaluate_degraded_set.py). Cada sistema, su carpeta:
-    python scripts/evaluate_adversarial_cases.py --system A --out-dir results/<carpeta>
+    python scripts/system_evaluation/evaluate_adversarial_cases.py --system A --out-dir results/<carpeta>
 """
 from __future__ import annotations
 
@@ -19,11 +19,13 @@ from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.decision_code import decision_code_meta, git  # noqa: E402
-
-BASELINE_TAG = "baseline-A"
+from scripts.system_evaluation.decision_code import (  # noqa: E402
+    BASELINE_TAG,
+    decision_code_meta,
+    git,
+)
 
 SYNTHETIC_DIR = Path("data/synthetic")
 CSV_NAME = "adversarial_summary.csv"
@@ -81,7 +83,7 @@ def _variant_label(case_id: str, variant_id: str) -> str:
 
 def run_evaluation(system: str = "A") -> tuple[list[dict], dict]:
     """Evalúa los 27 documentos con el sistema indicado. Devuelve las filas y los resultados."""
-    runner = _make_runner(system)
+    runner = make_runner(system)
     rows: list[dict] = []
     results: dict = {"meta": _meta(system, runner), "cases": {}}
 
@@ -109,7 +111,7 @@ def run_evaluation(system: str = "A") -> tuple[list[dict], dict]:
     return rows, results
 
 
-def _make_runner(system: str):
+def make_runner(system: str):
     """El pipeline para A y el grafo para el resto."""
     from src.pipeline.document_pipeline import DocumentPipeline
 
@@ -131,7 +133,7 @@ def _meta(system: str, runner) -> dict:
         "ocr_engine": None,
     }
     if system in GRAPH_MODES:
-        from scripts.evaluate_degraded_set import agent_meta
+        from scripts.system_evaluation.evaluate_degraded_set import agent_meta
         meta.update(agent_meta(runner))
     return meta
 
