@@ -32,4 +32,5 @@ DVA_LLM_MODO=repetir DVA_LLM_GRABACION=results/grabaciones/E_54 DVA_LLM_PROMPT=v
 python scripts/system_evaluation/evaluate_degraded_set.py --system E --out-dir results/54/E
 ```
 
+Cómo se lanzan las demás está en el [README principal](../README.md#reproducir-los-resultados).
 
