@@ -1,30 +1,16 @@
 """Comprueba que el generador reproduce la MRZ del espécimen y que cada corrupción falla
 exactamente el dígito atacado.
-
-Uso:
-    pytest scripts/data_generation/mrz_generator/test_fidelity.py -v
 """
 from __future__ import annotations
 
-from scripts.data_generation.mrz_generator.mrz_builder import build_mrz_td1
-from src.mrz.td1_parser import _verify_check_digits
-
-# MRZ real del espécimen (Carmen Española Española), 30 caracteres por línea.
-REF_LINE1 = "IDESPCAA000000499999999R<<<<<<"
-REF_LINE2 = "8001014F3106028ESP<<<<<<<<<<<1"
-REF_LINE3 = "ESPANOLA<ESPANOLA<<CARMEN<<<<<"
-
-CARMEN = dict(
-    support_number="CAA000000",
-    nif="99999999R",
-    birth_date="800101",
-    sex="F",
-    expiry_date="310602",
-    nationality="ESP",
-    surname1="ESPANOLA",
-    surname2="ESPANOLA",
-    given_name="CARMEN",
+from scripts.data_generation.mrz_generator.mrz_builder import (
+    CARMEN,
+    REF_LINE1,
+    REF_LINE2,
+    REF_LINE3,
+    build_mrz_td1,
 )
+from src.mrz.td1_parser import _verify_check_digits
 
 
 def test_specimen_exact_reproduction():

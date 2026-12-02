@@ -17,6 +17,23 @@ from src.mrz.td1_parser import icao_check
 
 LINE_LEN = 30
 
+# Datos y MRZ real del espécimen del DNI 4.0 (Carmen Española Española): la referencia
+# que el generador tiene que reproducir carácter a carácter.
+CARMEN = dict(
+    support_number="CAA000000",
+    nif="99999999R",
+    birth_date="800101",
+    sex="F",
+    expiry_date="310602",
+    nationality="ESP",
+    surname1="ESPANOLA",
+    surname2="ESPANOLA",
+    given_name="CARMEN",
+)
+REF_LINE1 = "IDESPCAA000000499999999R<<<<<<"
+REF_LINE2 = "8001014F3106028ESP<<<<<<<<<<<1"
+REF_LINE3 = "ESPANOLA<ESPANOLA<<CARMEN<<<<<"
+
 CORRUPT_KEYS = {
     "doc_number_check",  # control del soporte (L1, índice 14)
     "birth_check",       # control de nacimiento (L2, índice 6)

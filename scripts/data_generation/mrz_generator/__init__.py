@@ -5,5 +5,6 @@
 - mrz_builder.py: las tres líneas TD1 con sus dígitos de control.
 - generate_cases.py: los reversos de los casos 04 a 08.
 - parse_midv_annotations.py y generate_midv_backs.py: los 100 reversos de MIDV-2020.
-- test_fidelity.py: el generador reproduce la MRZ del espécimen.
+
+Su test está en tests/unit/evaluation_scripts/test_mrz_generator.py.
 """

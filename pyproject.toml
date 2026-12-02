@@ -1,0 +1,15 @@
+# Configuración de pytest y ruff. Las dependencias están en requirements.txt.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: pasan el OCR por imágenes reales; lentos (pytest -m 'not integration' los salta)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E501"]

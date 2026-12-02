@@ -20,14 +20,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from scripts.data_generation.mrz_generator.mrz_builder import build_mrz_td1  # noqa: E402
-from scripts.data_generation.mrz_generator.renderer import render_mrz_on_template  # noqa: E402
-from scripts.data_generation.mrz_generator.test_fidelity import (  # noqa: E402
+from scripts.data_generation.mrz_generator.mrz_builder import (  # noqa: E402
     CARMEN,
     REF_LINE1,
     REF_LINE2,
     REF_LINE3,
+    build_mrz_td1,
 )
+from scripts.data_generation.mrz_generator.renderer import render_mrz_on_template  # noqa: E402
 
 SYNTHETIC_DIR = Path("data/synthetic")
 FRONT_SPECIMEN = "data/raw/4.0/front.jpg"
