@@ -1,0 +1,166 @@
+{
+  "documento": "7e12976c6b0bd880",
+  "imagenes": [
+    "data/synthetic/case21-control_clean/front.jpg",
+    "data/synthetic/case21-control_clean/back.jpg"
+  ],
+  "decisiones": {
+    "7b91447b5795f96cde65b9d2527b08a4e9fd10ae4725d4c7ce488811b2463783": {
+      "0": {
+        "salida": "{\"accion\":\"releer_nif\",\"objetivo_hueco\":\"FRONT_NIF_CONSISTENCY\",\"motivo\":\"verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms\"}",
+        "error": null,
+        "llm_ms": 112477.141,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_NIF_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            },
+            {
+              "verificacion": "FRONT_EXPIRY_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            },
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "caras_bajo_umbral": [],
+          "candidatas": [
+            {
+              "nombre": "releer_validez",
+              "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+              "cubre": [
+                "FRONT_EXPIRY_CONSISTENCY"
+              ],
+              "coste_ms": 246.6
+            },
+            {
+              "nombre": "releer_nif",
+              "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+              "cubre": [
+                "FRONT_NIF_CONSISTENCY"
+              ],
+              "coste_ms": 199.3
+            }
+          ],
+          "historial": [],
+          "presupuesto": 4
+        }
+      }
+    },
+    "5ae3edcfb83775864e8a970496191779ff54fde14f444e90f48bd6efedb7f0db": {
+      "0": {
+        "salida": "{\"accion\":\"releer_validez\",\"objetivo_hueco\":\"FRONT_EXPIRY_CONSISTENCY\",\"motivo\":\"verificar_aceptacion: cubre FRONT_EXPIRY_CONSISTENCY (redundancia); coste 246.6 ms\"}",
+        "error": null,
+        "llm_ms": 25620.462,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_EXPIRY_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            },
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "caras_bajo_umbral": [],
+          "candidatas": [
+            {
+              "nombre": "releer_validez",
+              "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+              "cubre": [
+                "FRONT_EXPIRY_CONSISTENCY"
+              ],
+              "coste_ms": 246.6
+            }
+          ],
+          "historial": [
+            {
+              "iteracion": 1,
+              "accion": "releer_nif",
+              "resultados": [
+                {
+                  "campo": "document_number_principal",
+                  "estado": "passed",
+                  "causa": null
+                }
+              ]
+            }
+          ],
+          "presupuesto": 3
+        }
+      }
+    },
+    "0be909e55254fda431afc98aca11e78291991733598eb4e22a65c2e3a2b5cc81": {
+      "0": {
+        "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"verificar_aceptacion: hueco central FRONT_SUPPORT_CONSISTENCY no cubierto por ninguna candidata disponible\"}",
+        "error": null,
+        "llm_ms": 17136.078,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "caras_bajo_umbral": [],
+          "candidatas": [],
+          "historial": [
+            {
+              "iteracion": 1,
+              "accion": "releer_nif",
+              "resultados": [
+                {
+                  "campo": "document_number_principal",
+                  "estado": "passed",
+                  "causa": null
+                }
+              ]
+            },
+            {
+              "iteracion": 2,
+              "accion": "releer_validez",
+              "resultados": [
+                {
+                  "campo": "expiry_date",
+                  "estado": "passed",
+                  "causa": null
+                }
+              ]
+            }
+          ],
+          "presupuesto": 2
+        }
+      }
+    }
+  }
+}

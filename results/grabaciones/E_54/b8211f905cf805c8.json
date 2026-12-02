@@ -1,0 +1,270 @@
+{
+  "documento": "b8211f905cf805c8",
+  "imagenes": [
+    "data/degraded/case_17__blur_s2/front.jpg",
+    "data/degraded/case_17__blur_s2/back.jpg"
+  ],
+  "decisiones": {
+    "50b5979801d5826013d9154ca706d92252810c6ba31377aa73abef6dc082dd25": {
+      "0": {
+        "salida": "{\"accion\":\"releer_nombre\",\"objetivo_hueco\":\"CROSS_NAME\",\"motivo\":\"completar_cobertura: cubre CROSS_NAME (central); coste 595.3 ms\"}",
+        "error": null,
+        "llm_ms": 24671.914,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "revision_manual",
+          "modo_decision": "insufficient_coverage",
+          "objetivo": "completar_cobertura",
+          "huecos": [
+            {
+              "verificacion": "CROSS_NAME",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": true
+            },
+            {
+              "verificacion": "CROSS_SEX",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": true
+            }
+          ],
+          "caras_bajo_umbral": [],
+          "candidatas": [
+            {
+              "nombre": "releer_nombre",
+              "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+              "cubre": [
+                "CROSS_NAME"
+              ],
+              "coste_ms": 595.3
+            },
+            {
+              "nombre": "releer_sexo",
+              "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+              "cubre": [
+                "CROSS_SEX"
+              ],
+              "coste_ms": 150.9
+            }
+          ],
+          "historial": [],
+          "presupuesto": 4
+        }
+      }
+    },
+    "47830087b911eedea8720123005f7e44d790d7cf1341a5ab56c3193240d1bbd7": {
+      "0": {
+        "salida": "{\"accion\":\"releer_sexo\",\"objetivo_hueco\":\"CROSS_SEX\",\"motivo\":\"completar_cobertura: cubre CROSS_SEX (central); coste 150.9 ms\"}",
+        "error": null,
+        "llm_ms": 19938.254,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "revision_manual",
+          "modo_decision": "insufficient_coverage",
+          "objetivo": "completar_cobertura",
+          "huecos": [
+            {
+              "verificacion": "CROSS_SEX",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": true
+            }
+          ],
+          "caras_bajo_umbral": [],
+          "candidatas": [
+            {
+              "nombre": "releer_sexo",
+              "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+              "cubre": [
+                "CROSS_SEX"
+              ],
+              "coste_ms": 150.9
+            }
+          ],
+          "historial": [
+            {
+              "iteracion": 1,
+              "accion": "releer_nombre",
+              "resultados": [
+                {
+                  "campo": "given_name",
+                  "estado": "passed",
+                  "causa": null
+                },
+                {
+                  "campo": "surnames",
+                  "estado": "passed",
+                  "causa": null
+                }
+              ]
+            }
+          ],
+          "presupuesto": 3
+        }
+      }
+    },
+    "4ec217a509dcf111c322b5b57b210dbd5e7598819c1bd053ec291e3123515c7a": {
+      "0": {
+        "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) sin candidatos disponibles\"}",
+        "error": null,
+        "llm_ms": 13764.692,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "caras_bajo_umbral": [],
+          "candidatas": [],
+          "historial": [
+            {
+              "iteracion": 1,
+              "accion": "releer_nombre",
+              "resultados": [
+                {
+                  "campo": "given_name",
+                  "estado": "passed",
+                  "causa": null
+                },
+                {
+                  "campo": "surnames",
+                  "estado": "passed",
+                  "causa": null
+                }
+              ]
+            },
+            {
+              "iteracion": 2,
+              "accion": "releer_sexo",
+              "resultados": [
+                {
+                  "campo": "sex",
+                  "estado": "passed",
+                  "causa": null
+                }
+              ]
+            }
+          ],
+          "presupuesto": 2
+        }
+      }
+    },
+    "da1b545d4d3dd481fd44afbebad9dbbdcbf25cf37311befe97856668a8f5c32c": {
+      "0": {
+        "salida": "{\"accion\":\"releer_nombre\",\"objetivo_hueco\":\"CROSS_NAME\",\"motivo\":\"completar_cobertura: cubre CROSS_NAME (central); coste 595.3 ms\"}",
+        "error": null,
+        "llm_ms": 124286.981,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "revision_manual",
+          "modo_decision": "insufficient_coverage",
+          "objetivo": "completar_cobertura",
+          "huecos": [
+            {
+              "verificacion": "CROSS_NAME",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": true
+            },
+            {
+              "verificacion": "CROSS_SUPPORT",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": true
+            },
+            {
+              "verificacion": "CROSS_SEX",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": true
+            }
+          ],
+          "caras_bajo_umbral": [],
+          "candidatas": [
+            {
+              "nombre": "releer_nombre",
+              "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+              "cubre": [
+                "CROSS_NAME"
+              ],
+              "coste_ms": 595.3
+            },
+            {
+              "nombre": "releer_sexo",
+              "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+              "cubre": [
+                "CROSS_SEX"
+              ],
+              "coste_ms": 150.9
+            }
+          ],
+          "historial": [],
+          "presupuesto": 4
+        }
+      }
+    },
+    "fa4b58cebcf24d034fb269fcbdff008051980494ff6f10bd1296175b175be4f7": {
+      "0": {
+        "salida": "{\"accion\":\"releer_sexo\",\"objetivo_hueco\":\"CROSS_SEX\",\"motivo\":\"completar_cobertura: cubre CROSS_SEX (central); coste 150.9 ms\"}",
+        "error": null,
+        "llm_ms": 21221.414,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "revision_manual",
+          "modo_decision": "insufficient_coverage",
+          "objetivo": "completar_cobertura",
+          "huecos": [
+            {
+              "verificacion": "CROSS_SUPPORT",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": true
+            },
+            {
+              "verificacion": "CROSS_SEX",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": true
+            }
+          ],
+          "caras_bajo_umbral": [],
+          "candidatas": [
+            {
+              "nombre": "releer_sexo",
+              "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+              "cubre": [
+                "CROSS_SEX"
+              ],
+              "coste_ms": 150.9
+            }
+          ],
+          "historial": [
+            {
+              "iteracion": 1,
+              "accion": "releer_nombre",
+              "resultados": [
+                {
+                  "campo": "given_name",
+                  "estado": "passed",
+                  "causa": null
+                },
+                {
+                  "campo": "surnames",
+                  "estado": "passed",
+                  "causa": null
+                }
+              ]
+            }
+          ],
+          "presupuesto": 3
+        }
+      }
+    }
+  }
+}

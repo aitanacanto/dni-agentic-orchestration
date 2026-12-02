@@ -1,0 +1,28 @@
+{
+  "documento": "6c6565083d1c9f11",
+  "imagenes": [
+    "data/synthetic/case16-coherent_nif/case16_front.jpg",
+    "data/synthetic/case16-coherent_nif/back.jpg"
+  ],
+  "decisiones": {
+    "0f31c641d5a95c14f400409e83adfc7a9e000056ed240bdcd40eebe1882f68ff": {
+      "0": {
+        "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"verificar_aceptacion: sin candidatas disponibles para ejecutar\"}",
+        "error": null,
+        "llm_ms": 94237.801,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [],
+          "caras_bajo_umbral": [],
+          "candidatas": [],
+          "historial": [],
+          "presupuesto": 4
+        }
+      }
+    }
+  }
+}

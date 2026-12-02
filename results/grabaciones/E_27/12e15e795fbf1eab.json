@@ -1,0 +1,75 @@
+{
+  "documento": "12e15e795fbf1eab",
+  "imagenes": [
+    "data/synthetic/case18-nif_dual_occurrence/case18a_front.jpg",
+    "data/synthetic/case18-nif_dual_occurrence/back.jpg"
+  ],
+  "decisiones": {
+    "66e7a1acb8bd12c901555b7cc2bb6c9eebabe63c653585d45f18627cb2f1bbc3": {
+      "0": {
+        "salida": "{\"accion\":\"releer_nif\",\"objetivo_hueco\":\"FRONT_NIF_CONSISTENCY\",\"motivo\":\"verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms\"}",
+        "error": null,
+        "llm_ms": 17689.737,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_NIF_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "caras_bajo_umbral": [],
+          "candidatas": [
+            {
+              "nombre": "releer_nif",
+              "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+              "cubre": [
+                "FRONT_NIF_CONSISTENCY"
+              ],
+              "coste_ms": 199.3
+            }
+          ],
+          "historial": [],
+          "presupuesto": 4
+        }
+      }
+    },
+    "adbeb1887e555335a74fcf37ce23b69ce918085b660a24f4bcb0032a1de6a76c": {
+      "0": {
+        "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) sin candidatos disponibles\"}",
+        "error": null,
+        "llm_ms": 10868.994,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "caras_bajo_umbral": [],
+          "candidatas": [],
+          "historial": [
+            {
+              "iteracion": 1,
+              "accion": "releer_nif",
+              "resultados": [
+                {
+                  "campo": "document_number_principal",
+                  "estado": "passed",
+                  "causa": null
+                }
+              ]
+            }
+          ],
+          "presupuesto": 3
+        }
+      }
+    }
+  }
+}

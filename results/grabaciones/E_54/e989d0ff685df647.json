@@ -1,0 +1,28 @@
+{
+  "documento": "e989d0ff685df647",
+  "imagenes": [
+    "data/degraded/case_15__original/front.jpg",
+    "data/degraded/case_15__original/back.jpg"
+  ],
+  "decisiones": {
+    "ba945b3ea098b28b84898010b0f1a0e7cb2a331c83635b6bd0e1bc269e7e3865": {
+      "0": {
+        "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) sin candidatos disponibles\"}",
+        "error": null,
+        "llm_ms": 4727.172,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "caras_bajo_umbral": [],
+          "candidatas": [],
+          "historial": [],
+          "presupuesto": 4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1336 @@
+{
+  "meta": {
+    "system": "A",
+    "evaluated_at": "2026-12-01T16:54:12",
+    "head": "6f385f2",
+    "decision_code_semantic_changes_since_baseline_A": null,
+    "pipeline_version": "0.2.0-fase2",
+    "ocr_engine": "paddleocr (paddleocr-3.5.0/latin_PP-OCRv5_mobile_rec)"
+  },
+  "cases": {
+    "case_01": {
+      "front_image": "data/synthetic/case01-incorrect_letter/front_case1.jpg",
+      "back_image": "data/synthetic/case01-incorrect_letter/back_case1.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "NIF_CHECKSUM_FAIL"
+      ],
+      "expected_failing_verifications": [
+        "NIF_MOD23",
+        "CROSS_NIF"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.6087,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "NIF_CHECKSUM_FAIL"
+      ],
+      "actual_failing_verifications": [
+        "NIF_MOD23",
+        "CROSS_NIF"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999A"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "failed",
+        "CROSS_NIF": "failed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_02": {
+      "front_image": "data/synthetic/case02-incorrect_number/front_case2.jpg",
+      "back_image": "data/synthetic/case02-incorrect_number/back_case2.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "NIF_CHECKSUM_FAIL"
+      ],
+      "expected_failing_verifications": [
+        "NIF_MOD23",
+        "CROSS_NIF"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.6087,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "NIF_CHECKSUM_FAIL"
+      ],
+      "actual_failing_verifications": [
+        "NIF_MOD23",
+        "CROSS_NIF"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "19999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "failed",
+        "CROSS_NIF": "failed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_03": {
+      "front_image": "data/synthetic/case03-invalid_format/front_case3.jpg",
+      "back_image": "data/synthetic/case03-invalid_format/back_case3.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "NIF_FORMAT_INVALID"
+      ],
+      "expected_failing_verifications": [
+        "NIF_MOD23"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.6087,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "NIF_FORMAT_INVALID"
+      ],
+      "actual_failing_verifications": [
+        "NIF_MOD23",
+        "CROSS_NIF"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "9999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "failed",
+        "CROSS_NIF": "failed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_04": {
+      "front_image": "data/synthetic/case04-mrz_support_check/front_case4.jpg",
+      "back_image": "data/synthetic/case04-mrz_support_check/back_case4.jpg",
+      "expected_decision": "revision_manual",
+      "expected_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_check_digits": [
+        "document_number"
+      ],
+      "actual_decision": "revision_manual",
+      "actual_score_documental": 0.8455,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "actual_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "actual_not_evaluable_verifications": [
+        "CROSS_SUPPORT",
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [
+        "composite"
+      ],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "not_evaluable",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": false,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_05": {
+      "front_image": "data/synthetic/case05-mrz_birth_check/front_case5.jpg",
+      "back_image": "data/synthetic/case05-mrz_birth_check/back_case5.jpg",
+      "expected_decision": "revision_manual",
+      "expected_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_check_digits": [
+        "birth_date"
+      ],
+      "actual_decision": "revision_manual",
+      "actual_score_documental": 0.8522,
+      "actual_decision_mode": "capped_at_review",
+      "actual_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "actual_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [
+        "birth_date"
+      ],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_06": {
+      "front_image": "data/synthetic/case06-mrz_expiry_check/front_case6.jpg",
+      "back_image": "data/synthetic/case06-mrz_expiry_check/back_case6.jpg",
+      "expected_decision": "revision_manual",
+      "expected_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_check_digits": [
+        "expiry_date"
+      ],
+      "actual_decision": "revision_manual",
+      "actual_score_documental": 0.8522,
+      "actual_decision_mode": "capped_at_review",
+      "actual_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "actual_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [
+        "expiry_date"
+      ],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_07": {
+      "front_image": "data/synthetic/case07-mrz_composite_check/front_case7.jpg",
+      "back_image": "data/synthetic/case07-mrz_composite_check/back_case7.jpg",
+      "expected_decision": "revision_manual",
+      "expected_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_check_digits": [
+        "composite"
+      ],
+      "actual_decision": "revision_manual",
+      "actual_score_documental": 0.8522,
+      "actual_decision_mode": "capped_at_review",
+      "actual_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "actual_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [
+        "composite"
+      ],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_08": {
+      "front_image": "data/synthetic/case08-mrz_truncated_line2/front_case8.jpg",
+      "back_image": "data/synthetic/case08-mrz_truncated_line2/back_case8.jpg",
+      "expected_decision": "revision_manual",
+      "expected_reason_codes": [
+        "NO_MRZ_PARSED",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "revision_manual",
+      "actual_score_documental": 0.8,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "NO_MRZ_PARSED",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "actual_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "actual_not_evaluable_verifications": [
+        "CROSS_NAME",
+        "CROSS_SUPPORT",
+        "CROSS_SEX",
+        "CROSS_BIRTHDATE",
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable",
+        "CROSS_SUPPORT": "not_evaluable",
+        "CROSS_SEX": "not_evaluable",
+        "CROSS_BIRTHDATE": "not_evaluable",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_09": {
+      "front_image": "data/synthetic/case09-validez_date/front_case9.jpg",
+      "back_image": "data/synthetic/case09-validez_date/back_case9.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [],
+      "expected_failing_verifications": [
+        "DATES"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.887,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [],
+      "actual_failing_verifications": [
+        "DATES"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "failed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_10": {
+      "front_image": "data/synthetic/case10-birthdate_future/front_case10.jpg",
+      "back_image": "data/synthetic/case10-birthdate_future/back_case10.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [],
+      "expected_failing_verifications": [
+        "DATES"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.8286,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "actual_failing_verifications": [
+        "DATES",
+        "CROSS_BIRTHDATE"
+      ],
+      "actual_not_evaluable_verifications": [
+        "CROSS_SUPPORT",
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "failed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "not_evaluable",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "failed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_11": {
+      "front_image": "data/synthetic/case11-birthdate_front_back_different/front_case11.jpg",
+      "back_image": "data/synthetic/case11-birthdate_front_back_different/back_case11.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [],
+      "expected_failing_verifications": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9565,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [],
+      "actual_failing_verifications": [
+        "CROSS_BIRTHDATE"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "failed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_12": {
+      "front_image": "data/synthetic/case12-nif_mismatch_back_front/front_case12.jpg",
+      "back_image": "data/synthetic/case12-nif_mismatch_back_front/back_case12.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "CROSS_DOCNUM_MISMATCH"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NIF"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.7917,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "CROSS_DOCNUM_MISMATCH"
+      ],
+      "actual_failing_verifications": [
+        "CROSS_NIF"
+      ],
+      "actual_not_evaluable_verifications": [],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "12345678Z",
+        "12345678Z"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_13": {
+      "front_image": "data/synthetic/case13-name_mismatch/front_case13.jpg",
+      "back_image": "data/synthetic/case13-name_mismatch/back_case13.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "MRZ_NAME_MISMATCH"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.8636,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "MRZ_NAME_MISMATCH"
+      ],
+      "actual_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "failed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_14": {
+      "front_image": "data/synthetic/case14-surname_mismatch/front_case14.jpg",
+      "back_image": "data/synthetic/case14-surname_mismatch/back_case14.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "MRZ_NAME_MISMATCH"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.8696,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "MRZ_NAME_MISMATCH"
+      ],
+      "actual_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "failed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_15": {
+      "front_image": "data/synthetic/case15-soporte_mismatch/front_case15.jpg",
+      "back_image": "data/synthetic/case15-soporte_mismatch/back_case15.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "CROSS_SUPPORT_MISMATCH"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_SUPPORT"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9565,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "CROSS_SUPPORT_MISMATCH"
+      ],
+      "actual_failing_verifications": [
+        "CROSS_SUPPORT"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "failed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_16": {
+      "front_image": "data/synthetic/case16-coherent_nif/front_case16.jpg",
+      "back_image": "data/synthetic/case16-coherent_nif/back_case16.jpg",
+      "expected_decision": "valido",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_failing_verifications": [],
+      "expected_failing_check_digits": [],
+      "actual_decision": "valido",
+      "actual_score_documental": 1.0,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_failing_verifications": [],
+      "actual_not_evaluable_verifications": [],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "12345678Z",
+        "12345678Z"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_17": {
+      "front_image": "data/synthetic/case17-sex_mismatch/front_case17.jpg",
+      "back_image": "data/synthetic/case17-sex_mismatch/back_case17.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [],
+      "expected_failing_verifications": [
+        "CROSS_SEX"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9545,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [],
+      "actual_failing_verifications": [
+        "CROSS_SEX"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "failed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_18a": {
+      "front_image": "data/synthetic/case18-nif_dual_occurrence/front_case18a.jpg",
+      "back_image": "data/synthetic/case18-nif_dual_occurrence/back_case18.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "FRONT_NIF_INCONSISTENT"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "valido",
+      "actual_score_documental": 1.0,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_failing_verifications": [],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "12345678Z"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": false,
+      "matches_acceptable_decision": false,
+      "matches_expected_diagnosis": false,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_18b": {
+      "front_image": "data/synthetic/case18-nif_dual_occurrence/front_case18b.jpg",
+      "back_image": "data/synthetic/case18-nif_dual_occurrence/back_case18.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "FRONT_NIF_INCONSISTENT"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.7391,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "CROSS_DOCNUM_MISMATCH",
+        "FRONT_NIF_INCONSISTENT"
+      ],
+      "actual_failing_verifications": [
+        "CROSS_NIF",
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "12345678Z",
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "failed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_19a": {
+      "front_image": "data/synthetic/case19-expiry_dual_occurrence/front_case19a.jpg",
+      "back_image": "data/synthetic/case19-expiry_dual_occurrence/back_case19.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9545,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT"
+      ],
+      "actual_failing_verifications": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "failed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_19b": {
+      "front_image": "data/synthetic/case19-expiry_dual_occurrence/front_case19b.jpg",
+      "back_image": "data/synthetic/case19-expiry_dual_occurrence/back_case19.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9545,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT"
+      ],
+      "actual_failing_verifications": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "failed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_20a": {
+      "front_image": "data/synthetic/case20-support_multiple_occurrence/front_case20a.jpg",
+      "back_image": "data/synthetic/case20-support_multiple_occurrence/back_case20.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "FRONT_SUPPORT_INCONSISTENT"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9565,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "FRONT_SUPPORT_INCONSISTENT"
+      ],
+      "actual_failing_verifications": [
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "failed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_20b": {
+      "front_image": "data/synthetic/case20-support_multiple_occurrence/front_case20b.jpg",
+      "back_image": "data/synthetic/case20-support_multiple_occurrence/back_case20.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "FRONT_SUPPORT_INCONSISTENT"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "FRONT_SUPPORT_INCONSISTENT",
+        "CROSS_SUPPORT_MISMATCH",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "actual_failing_verifications": [
+        "CROSS_SUPPORT",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_not_evaluable_verifications": [
+        "CROSS_NAME",
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable",
+        "CROSS_SUPPORT": "failed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "failed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": []
+    },
+    "case_21": {
+      "front_image": "data/synthetic/case21-control_clean/front_case21.jpg",
+      "back_image": "data/synthetic/case21-control_clean/back_case21.jpg",
+      "expected_decision": "valido",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_failing_verifications": [],
+      "expected_failing_check_digits": [],
+      "actual_decision": "valido",
+      "actual_score_documental": 1.0,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_failing_verifications": [],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_EXPIRY_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ]
+    },
+    "case_22": {
+      "front_image": "data/synthetic/case22-control_jpeg/front_case22.jpg",
+      "back_image": "data/synthetic/case22-control_jpeg/back_case22.jpg",
+      "expected_decision": "valido",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_failing_verifications": [],
+      "expected_failing_check_digits": [],
+      "actual_decision": "revision_manual",
+      "actual_score_documental": 1.0,
+      "actual_decision_mode": "insufficient_coverage",
+      "actual_reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "actual_failing_verifications": [],
+      "actual_not_evaluable_verifications": [
+        "CROSS_NAME",
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": false,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": false,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ]
+    },
+    "case_23": {
+      "front_image": "data/synthetic/case23-control_blur/front_case23.jpg",
+      "back_image": "data/synthetic/case23-control_blur/back_case23.jpg",
+      "expected_decision": "valido",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_failing_verifications": [],
+      "expected_failing_check_digits": [],
+      "actual_decision": "valido",
+      "actual_score_documental": 1.0,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_failing_verifications": [],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ]
+    },
+    "case_24": {
+      "front_image": "data/synthetic/case24-control_low_contrast/front_case24.jpg",
+      "back_image": "data/synthetic/case24-control_low_contrast/back_case24.jpg",
+      "expected_decision": "valido",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_failing_verifications": [],
+      "expected_failing_check_digits": [],
+      "actual_decision": "valido",
+      "actual_score_documental": 1.0,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_failing_verifications": [],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ]
+    }
+  }
+}

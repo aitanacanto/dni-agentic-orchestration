@@ -1,0 +1,94 @@
+{
+  "documento": "f4c507943f5e08ee",
+  "imagenes": [
+    "data/degraded/case_13__blur_s2/front.jpg",
+    "data/degraded/case_13__blur_s2/back.jpg"
+  ],
+  "decisiones": {
+    "50b5979801d5826013d9154ca706d92252810c6ba31377aa73abef6dc082dd25": {
+      "0": {
+        "salida": "{\"accion\":\"releer_nombre\",\"objetivo_hueco\":\"CROSS_NAME\",\"motivo\":\"completar_cobertura: cubre CROSS_NAME (central); coste 595.3 ms\"}",
+        "error": null,
+        "llm_ms": 22502.364,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "revision_manual",
+          "modo_decision": "insufficient_coverage",
+          "objetivo": "completar_cobertura",
+          "huecos": [
+            {
+              "verificacion": "CROSS_NAME",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": true
+            },
+            {
+              "verificacion": "CROSS_SEX",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": true
+            }
+          ],
+          "caras_bajo_umbral": [],
+          "candidatas": [
+            {
+              "nombre": "releer_nombre",
+              "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+              "cubre": [
+                "CROSS_NAME"
+              ],
+              "coste_ms": 595.3
+            },
+            {
+              "nombre": "releer_sexo",
+              "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+              "cubre": [
+                "CROSS_SEX"
+              ],
+              "coste_ms": 150.9
+            }
+          ],
+          "historial": [],
+          "presupuesto": 4
+        }
+      }
+    },
+    "b9e9bab861b414c980f1dd558ea99f2883361b4730d1acaa1da77e773e548d5e": {
+      "0": {
+        "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) sin candidatos disponibles\"}",
+        "error": null,
+        "llm_ms": 11440.329,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "caras_bajo_umbral": [],
+          "candidatas": [],
+          "historial": [
+            {
+              "iteracion": 1,
+              "accion": "releer_nombre",
+              "resultados": [
+                {
+                  "campo": "given_name",
+                  "estado": "passed",
+                  "causa": null
+                },
+                {
+                  "campo": "surnames",
+                  "estado": "passed",
+                  "causa": null
+                }
+              ]
+            }
+          ],
+          "presupuesto": 3
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "documento": "c579b386c717f591",
+  "imagenes": [
+    "data/degraded/case_14__contrast_20/front.jpg",
+    "data/degraded/case_14__contrast_20/back.jpg"
+  ],
+  "decisiones": {
+    "8eac4c0c317d1f926f58b0b2f57651ef94274083dacad0f232137688742bd0ae": {
+      "0": {
+        "salida": "{\"accion\":\"releer_nombre\",\"objetivo_hueco\":\"CROSS_NAME\",\"motivo\":\"completar_cobertura: cubre CROSS_NAME (central); presupuesto 4\"}",
+        "error": null,
+        "llm_ms": 13655.794,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "revision_manual",
+          "modo_decision": "insufficient_coverage",
+          "objetivo": "completar_cobertura",
+          "huecos": [
+            {
+              "verificacion": "CROSS_NAME",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": true
+            }
+          ],
+          "caras_bajo_umbral": [],
+          "candidatas": [
+            {
+              "nombre": "releer_nombre",
+              "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+              "cubre": [
+                "CROSS_NAME"
+              ],
+              "coste_ms": 595.3
+            }
+          ],
+          "historial": [],
+          "presupuesto": 4
+        }
+      }
+    },
+    "b9e9bab861b414c980f1dd558ea99f2883361b4730d1acaa1da77e773e548d5e": {
+      "0": {
+        "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) sin candidatos disponibles\"}",
+        "error": null,
+        "llm_ms": 11693.007,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "76c9573ad43f5508c9157063f608188e15cf9dd0c84ed51bbceb3eeeed953c74",
+        "entrada": {
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "caras_bajo_umbral": [],
+          "candidatas": [],
+          "historial": [
+            {
+              "iteracion": 1,
+              "accion": "releer_nombre",
+              "resultados": [
+                {
+                  "campo": "given_name",
+                  "estado": "passed",
+                  "causa": null
+                },
+                {
+                  "campo": "surnames",
+                  "estado": "passed",
+                  "causa": null
+                }
+              ]
+            }
+          ],
+          "presupuesto": 3
+        }
+      }
+    }
+  }
+}

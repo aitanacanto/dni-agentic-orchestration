@@ -1,0 +1,3268 @@
+{
+  "meta": {
+    "system": "A_grafo",
+    "evaluated_at": "2026-12-02T00:29:24",
+    "head": "545638d",
+    "decision_code_semantic_changes_since_baseline_A": [
+      "src/normalization/text_cleaner.py",
+      "src/pipeline/document_pipeline.py"
+    ],
+    "manifest_sha256": "5dec8ce6e0be62296b88a9c041a926ba80e00117a9b6ed1155dd33ea2786acac",
+    "documents": 54
+  },
+  "resumen": {
+    "documentos": 54,
+    "1_falsos_invalidos": {
+      "n": 2,
+      "de": 8,
+      "documentos": [
+        "case_21__blur_s3",
+        "case_21__jpeg_q20"
+      ]
+    },
+    "2_manipulaciones_escapadas": {
+      "n": 0,
+      "de": 45,
+      "documentos": [],
+      "limite_por_diseno": {
+        "case_16__original": "valido"
+      }
+    },
+    "3_verificaciones_sin_comprobar": {
+      "total": 179,
+      "por_grupo": {
+        "campo_no_encontrado": 167,
+        "dependencia": 4,
+        "origen_no_valido": 7,
+        "otras": 1
+      },
+      "por_causa": {
+        "DEPENDENCY_NOT_EVALUABLE": 4,
+        "FIELD_NOT_FOUND": 167,
+        "INVALID_COMPARISON_SOURCE": 7,
+        "LOW_OCR_CONFIDENCE": 1
+      },
+      "fallidas_no_concluyentes_aparte": {
+        "total": 10,
+        "por_codigo": {
+          "CROSS_NIF_NOT_COMPARABLE": 8,
+          "DATES_MISSING": 1,
+          "NO_MRZ_PARSED": 1
+        }
+      }
+    },
+    "4_detecciones_perdidas_por_degradacion": {
+      "n": 7,
+      "de": 32,
+      "documentos": [
+        "case_13__blur_s2",
+        "case_14__blur_s2",
+        "case_14__contrast_20",
+        "case_17__blur_s2",
+        "case_15__jpeg_q20",
+        "case_19a__blur_s2",
+        "case_12__jpeg_q20"
+      ]
+    },
+    "4b_detecciones_reales_perdidas": {
+      "n": 15,
+      "de": 32,
+      "documentos": [
+        "case_13__blur_s2",
+        "case_13__blur_s3",
+        "case_14__blur_s2",
+        "case_14__blur_s3",
+        "case_14__jpeg_q20",
+        "case_14__contrast_20",
+        "case_17__blur_s2",
+        "case_17__blur_s3",
+        "case_17__jpeg_q20",
+        "case_15__blur_s3",
+        "case_15__jpeg_q20",
+        "case_18b__blur_s3",
+        "case_19a__blur_s2",
+        "case_19a__blur_s3",
+        "case_12__jpeg_q20"
+      ]
+    },
+    "5_tiempo": {
+      "segundos_por_documento_media": 11.3,
+      "segundos_por_documento_mediana": 11.3,
+      "segundos_por_documento_max": 19.2,
+      "segundos_total_documentos": 609.9,
+      "segundos_ejecucion_completa": 609.9
+    },
+    "fuera_de_lo_aceptable": [
+      [
+        "case_21__blur_s3",
+        "invalido",
+        [
+          "valido",
+          "revision_manual"
+        ]
+      ],
+      [
+        "case_21__jpeg_q20",
+        "invalido",
+        [
+          "valido",
+          "revision_manual"
+        ]
+      ],
+      [
+        "case_07__blur_s3",
+        "invalido",
+        [
+          "revision_manual"
+        ]
+      ]
+    ],
+    "invalido_sin_la_verificacion_esperada": [
+      [
+        "case_13__blur_s3",
+        [
+          "CROSS_NAME"
+        ],
+        [
+          "CROSS_BIRTHDATE"
+        ]
+      ],
+      [
+        "case_14__blur_s3",
+        [
+          "CROSS_NAME"
+        ],
+        [
+          "CROSS_BIRTHDATE"
+        ]
+      ],
+      [
+        "case_14__jpeg_q20",
+        [
+          "CROSS_NAME"
+        ],
+        []
+      ],
+      [
+        "case_17__blur_s3",
+        [
+          "CROSS_SEX"
+        ],
+        [
+          "CROSS_BIRTHDATE"
+        ]
+      ],
+      [
+        "case_17__jpeg_q20",
+        [
+          "CROSS_SEX"
+        ],
+        [
+          "FRONT_EXPIRY_CONSISTENCY"
+        ]
+      ],
+      [
+        "case_15__blur_s3",
+        [
+          "CROSS_SUPPORT"
+        ],
+        [
+          "CROSS_BIRTHDATE"
+        ]
+      ],
+      [
+        "case_18b__blur_s3",
+        [
+          "FRONT_NIF_CONSISTENCY"
+        ],
+        [
+          "CROSS_BIRTHDATE"
+        ]
+      ],
+      [
+        "case_19a__blur_s3",
+        [
+          "FRONT_EXPIRY_CONSISTENCY"
+        ],
+        [
+          "CROSS_BIRTHDATE"
+        ]
+      ]
+    ],
+    "6_trabajo_inutil": {
+      "ejecuciones": 0,
+      "utiles": 0,
+      "inutiles": 0,
+      "por_funcion": {},
+      "utiles_por_documento": []
+    },
+    "7_acciones_por_documento": {
+      "media": 0,
+      "max": 0,
+      "total": 0,
+      "por_funcion_media": {}
+    },
+    "8_discrepancias_introducidas": {
+      "n": 0,
+      "casos": []
+    },
+    "9_motivos_sobre_verificaciones_sin_evaluar_por_calidad": {
+      "documentos": 0,
+      "motivos": 0,
+      "casos": []
+    },
+    "decision_cambia_tras_la_relectura": [],
+    "tiempo_por_tipo_de_nodo_ms": {
+      "base": {
+        "media": 11289.3,
+        "total": 609621.8
+      },
+      "apoyo": {
+        "media": 0.0,
+        "total": 0.0
+      },
+      "recalculo": {
+        "media": 0.0,
+        "total": 0.0
+      }
+    },
+    "10_aceptaciones_con_redundancias_sin_comprobar": {
+      "n": 3,
+      "de": 4,
+      "por_verificacion": {
+        "FRONT_EXPIRY_CONSISTENCY": 1,
+        "FRONT_NIF_CONSISTENCY": 3,
+        "FRONT_SUPPORT_CONSISTENCY": 3
+      },
+      "documentos": {
+        "case_21__original": {
+          "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+          "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+          "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+        },
+        "case_23__original": {
+          "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+          "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+        },
+        "case_24__original": {
+          "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+          "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+        }
+      }
+    }
+  },
+  "documentos": [
+    {
+      "id": "case_21__original",
+      "base_case": "case_21",
+      "level": "original",
+      "role": "autentico",
+      "expected_decision": "valido",
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ],
+      "decision": "valido",
+      "decision_mode": "weighted_score",
+      "score": 100,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [],
+      "expected_failing_detected": null,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 12.39,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12380.0,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_21__blur_s2",
+      "base_case": "case_21",
+      "level": "blur_s2",
+      "role": "autentico",
+      "expected_decision": "valido",
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "insufficient_coverage",
+      "score": 100,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [],
+      "expected_failing_detected": null,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 10.47,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 10462.0,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_21__blur_s3",
+      "base_case": "case_21",
+      "level": "blur_s3",
+      "role": "autentico",
+      "expected_decision": "valido",
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 94,
+      "within_acceptable": false,
+      "forbidden": true,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_verifications": [],
+      "expected_failing_detected": null,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 7.55,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 7542.7,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_21__jpeg_q20",
+      "base_case": "case_21",
+      "level": "jpeg_q20",
+      "role": "autentico",
+      "expected_decision": "valido",
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 67,
+      "within_acceptable": false,
+      "forbidden": true,
+      "reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_verifications": [],
+      "expected_failing_detected": null,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed_nc:CROSS_NIF_NOT_COMPARABLE",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:INVALID_COMPARISON_SOURCE",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "failed:FRONT_EXPIRY_INCONSISTENT",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "INVALID_COMPARISON_SOURCE",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [
+        "CROSS_NIF"
+      ],
+      "seconds": 11.12,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 11119.5,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_21__contrast_20",
+      "base_case": "case_21",
+      "level": "contrast_20",
+      "role": "autentico",
+      "expected_decision": "valido",
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "insufficient_coverage",
+      "score": 100,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [],
+      "expected_failing_detected": null,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 10.6,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 10595.8,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_13__original",
+      "base_case": "case_13",
+      "level": "original",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 86,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "MRZ_NAME_MISMATCH"
+      ],
+      "hard_failed": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "failed:MRZ_NAME_MISMATCH",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:LOW_OCR_CONFIDENCE"
+      },
+      "unchecked": {
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "LOW_OCR_CONFIDENCE"
+      },
+      "failed_inconclusive": [],
+      "seconds": 13.67,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 13663.0,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_13__blur_s2",
+      "base_case": "case_13",
+      "level": "blur_s2",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "insufficient_coverage",
+      "score": 100,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 11.31,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 11302.5,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_13__blur_s3",
+      "base_case": "case_13",
+      "level": "blur_s3",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 94,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 7.2,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 7200.4,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_13__jpeg_q20",
+      "base_case": "case_13",
+      "level": "jpeg_q20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 64,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "MRZ_NAME_MISMATCH",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed_nc:CROSS_NIF_NOT_COMPARABLE",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "failed:MRZ_NAME_MISMATCH",
+        "CROSS_SUPPORT": "not_evaluable:INVALID_COMPARISON_SOURCE",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "unchecked": {
+        "CROSS_SUPPORT": "INVALID_COMPARISON_SOURCE",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [
+        "CROSS_NIF"
+      ],
+      "seconds": 11.17,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 11163.7,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_13__contrast_20",
+      "base_case": "case_13",
+      "level": "contrast_20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 87,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "MRZ_NAME_MISMATCH"
+      ],
+      "hard_failed": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "failed:MRZ_NAME_MISMATCH",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 12.8,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12796.3,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_14__original",
+      "base_case": "case_14",
+      "level": "original",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 87,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "MRZ_NAME_MISMATCH"
+      ],
+      "hard_failed": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "failed:MRZ_NAME_MISMATCH",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "unchecked": {
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 13.47,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 13462.7,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_14__blur_s2",
+      "base_case": "case_14",
+      "level": "blur_s2",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "insufficient_coverage",
+      "score": 100,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 10.78,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 10777.1,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_14__blur_s3",
+      "base_case": "case_14",
+      "level": "blur_s3",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 94,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 7.19,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 7190.5,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_14__jpeg_q20",
+      "base_case": "case_14",
+      "level": "jpeg_q20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "weighted_score",
+      "score": 31,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "MISSING_REQUIRED_FIELDS",
+        "NO_MRZ_PARSED",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed_nc:CROSS_NIF_NOT_COMPARABLE",
+        "MRZ_ICAO": "failed_nc:NO_MRZ_PARSED",
+        "DATES": "failed_nc:DATES_MISSING",
+        "CROSS_NAME": "not_evaluable:DEPENDENCY_NOT_EVALUABLE",
+        "CROSS_SUPPORT": "not_evaluable:DEPENDENCY_NOT_EVALUABLE",
+        "CROSS_SEX": "not_evaluable:DEPENDENCY_NOT_EVALUABLE",
+        "CROSS_BIRTHDATE": "not_evaluable:DEPENDENCY_NOT_EVALUABLE",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "DEPENDENCY_NOT_EVALUABLE",
+        "CROSS_SUPPORT": "DEPENDENCY_NOT_EVALUABLE",
+        "CROSS_SEX": "DEPENDENCY_NOT_EVALUABLE",
+        "CROSS_BIRTHDATE": "DEPENDENCY_NOT_EVALUABLE",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [
+        "CROSS_NIF",
+        "MRZ_ICAO",
+        "DATES"
+      ],
+      "seconds": 11.4,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 11400.5,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_14__contrast_20",
+      "base_case": "case_14",
+      "level": "contrast_20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "insufficient_coverage",
+      "score": 100,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 11.82,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 11812.9,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_17__original",
+      "base_case": "case_17",
+      "level": "original",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 95,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [],
+      "hard_failed": [
+        "CROSS_SEX"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_SEX"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "failed:CROSS_SEX_MISMATCH",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 12.67,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12660.9,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_17__blur_s2",
+      "base_case": "case_17",
+      "level": "blur_s2",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "insufficient_coverage",
+      "score": 100,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [
+        "CROSS_SEX"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 10.84,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 10833.8,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_17__blur_s3",
+      "base_case": "case_17",
+      "level": "blur_s3",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 94,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_SEX"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 7.65,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 7647.1,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_17__jpeg_q20",
+      "base_case": "case_17",
+      "level": "jpeg_q20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 65,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_SEX"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed_nc:CROSS_NIF_NOT_COMPARABLE",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:INVALID_COMPARISON_SOURCE",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "failed:FRONT_EXPIRY_INCONSISTENT",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "INVALID_COMPARISON_SOURCE",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [
+        "CROSS_NIF"
+      ],
+      "seconds": 11.11,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 11104.3,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_17__contrast_20",
+      "base_case": "case_17",
+      "level": "contrast_20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 95,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_SEX"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_SEX"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "failed:CROSS_SEX_MISMATCH",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 10.74,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 10737.4,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_15__original",
+      "base_case": "case_15",
+      "level": "original",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 96,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "CROSS_SUPPORT_MISMATCH"
+      ],
+      "hard_failed": [
+        "CROSS_SUPPORT"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_SUPPORT"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "failed:CROSS_SUPPORT_MISMATCH",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "unchecked": {
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 12.59,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12587.5,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_15__blur_s2",
+      "base_case": "case_15",
+      "level": "blur_s2",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 94,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "CROSS_SUPPORT_MISMATCH",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_SUPPORT"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_SUPPORT"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "failed:CROSS_SUPPORT_MISMATCH",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 11.36,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 11354.0,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_15__blur_s3",
+      "base_case": "case_15",
+      "level": "blur_s3",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 94,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_SUPPORT"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 7.29,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 7285.9,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_15__jpeg_q20",
+      "base_case": "case_15",
+      "level": "jpeg_q20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "weighted_score",
+      "score": 60,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [
+        "CROSS_SUPPORT"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed_nc:CROSS_NIF_NOT_COMPARABLE",
+        "MRZ_ICAO": "failed:MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "not_evaluable:INVALID_COMPARISON_SOURCE",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "unchecked": {
+        "CROSS_SUPPORT": "INVALID_COMPARISON_SOURCE",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [
+        "CROSS_NIF"
+      ],
+      "seconds": 10.92,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 10912.3,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_15__contrast_20",
+      "base_case": "case_15",
+      "level": "contrast_20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 95,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "CROSS_SUPPORT_MISMATCH",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_SUPPORT"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_SUPPORT"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "failed:CROSS_SUPPORT_MISMATCH",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 12.64,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12635.0,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_11__original",
+      "base_case": "case_11",
+      "level": "original",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 96,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [],
+      "hard_failed": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "unchecked": {
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 12.99,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12984.9,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_11__blur_s2",
+      "base_case": "case_11",
+      "level": "blur_s2",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 94,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 11.32,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 11317.8,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_11__blur_s3",
+      "base_case": "case_11",
+      "level": "blur_s3",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 94,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 7.41,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 7404.0,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_11__jpeg_q20",
+      "base_case": "case_11",
+      "level": "jpeg_q20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 59,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_BIRTHDATE",
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed_nc:CROSS_NIF_NOT_COMPARABLE",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:INVALID_COMPARISON_SOURCE",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "failed:FRONT_EXPIRY_INCONSISTENT",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "INVALID_COMPARISON_SOURCE",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [
+        "CROSS_NIF"
+      ],
+      "seconds": 11.51,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 11509.7,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_11__contrast_20",
+      "base_case": "case_11",
+      "level": "contrast_20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 95,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 11.1,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 11091.2,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_18b__original",
+      "base_case": "case_18b",
+      "level": "original",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 74,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "CROSS_DOCNUM_MISMATCH",
+        "FRONT_NIF_INCONSISTENT"
+      ],
+      "hard_failed": [
+        "CROSS_NIF",
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed:CROSS_DOCNUM_MISMATCH",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "failed:FRONT_NIF_INCONSISTENT",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 13.8,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 13793.2,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_18b__blur_s2",
+      "base_case": "case_18b",
+      "level": "blur_s2",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 65,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "CROSS_DOCNUM_MISMATCH",
+        "FRONT_NIF_INCONSISTENT",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_NIF",
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed:CROSS_DOCNUM_MISMATCH",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "failed:FRONT_NIF_INCONSISTENT",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 13.75,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 13742.0,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_18b__blur_s3",
+      "base_case": "case_18b",
+      "level": "blur_s3",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 94,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 10.87,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 10862.3,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_18b__jpeg_q20",
+      "base_case": "case_18b",
+      "level": "jpeg_q20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 74,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "CROSS_DOCNUM_MISMATCH",
+        "FRONT_NIF_INCONSISTENT"
+      ],
+      "hard_failed": [
+        "CROSS_NIF",
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed:CROSS_DOCNUM_MISMATCH",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "failed:FRONT_NIF_INCONSISTENT",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 13.78,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 13773.1,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_18b__contrast_20",
+      "base_case": "case_18b",
+      "level": "contrast_20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 74,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "CROSS_DOCNUM_MISMATCH",
+        "FRONT_NIF_INCONSISTENT"
+      ],
+      "hard_failed": [
+        "CROSS_NIF",
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed:CROSS_DOCNUM_MISMATCH",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "failed:FRONT_NIF_INCONSISTENT",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 14.01,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 14006.7,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_19a__original",
+      "base_case": "case_19a",
+      "level": "original",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 95,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT"
+      ],
+      "hard_failed": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "failed:FRONT_EXPIRY_INCONSISTENT",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 19.22,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 19208.8,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_19a__blur_s2",
+      "base_case": "case_19a",
+      "level": "blur_s2",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "insufficient_coverage",
+      "score": 100,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 12.65,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12644.1,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_19a__blur_s3",
+      "base_case": "case_19a",
+      "level": "blur_s3",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 94,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_detected": false,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 7.46,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 7451.8,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_19a__jpeg_q20",
+      "base_case": "case_19a",
+      "level": "jpeg_q20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 67,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed_nc:CROSS_NIF_NOT_COMPARABLE",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:INVALID_COMPARISON_SOURCE",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "failed:FRONT_EXPIRY_INCONSISTENT",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "INVALID_COMPARISON_SOURCE",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [
+        "CROSS_NIF"
+      ],
+      "seconds": 10.96,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 10955.7,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_19a__contrast_20",
+      "base_case": "case_19a",
+      "level": "contrast_20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 95,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "failed:FRONT_EXPIRY_INCONSISTENT",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 11.78,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 11773.4,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_12__original",
+      "base_case": "case_12",
+      "level": "original",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 79,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "CROSS_DOCNUM_MISMATCH"
+      ],
+      "hard_failed": [
+        "CROSS_NIF"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NIF"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed:CROSS_DOCNUM_MISMATCH",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "unchecked": {},
+      "failed_inconclusive": [],
+      "seconds": 12.69,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12681.0,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_12__blur_s2",
+      "base_case": "case_12",
+      "level": "blur_s2",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 72,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "CROSS_DOCNUM_MISMATCH",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_NIF"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NIF"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed:CROSS_DOCNUM_MISMATCH",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 11.66,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 11652.5,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_12__blur_s3",
+      "base_case": "case_12",
+      "level": "blur_s3",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 62,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "CROSS_DOCNUM_MISMATCH",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_NIF",
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NIF"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed:CROSS_DOCNUM_MISMATCH",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 7.6,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 7596.2,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_12__jpeg_q20",
+      "base_case": "case_12",
+      "level": "jpeg_q20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "weighted_score",
+      "score": 63,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [
+        "CROSS_NIF"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed_nc:CROSS_NIF_NOT_COMPARABLE",
+        "MRZ_ICAO": "failed:MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "not_evaluable:INVALID_COMPARISON_SOURCE",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "unchecked": {
+        "CROSS_SUPPORT": "INVALID_COMPARISON_SOURCE"
+      },
+      "failed_inconclusive": [
+        "CROSS_NIF"
+      ],
+      "seconds": 11.16,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 11152.7,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_12__contrast_20",
+      "base_case": "case_12",
+      "level": "contrast_20",
+      "role": "manipulado",
+      "expected_decision": "invalido",
+      "acceptable_decisions": [
+        "invalido",
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 78,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "CROSS_DOCNUM_MISMATCH"
+      ],
+      "hard_failed": [
+        "CROSS_NIF"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NIF"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed:CROSS_DOCNUM_MISMATCH",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 12.13,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12128.8,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_07__original",
+      "base_case": "case_07",
+      "level": "original",
+      "role": "manipulado",
+      "expected_decision": "revision_manual",
+      "acceptable_decisions": [
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "capped_at_review",
+      "score": 85,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed:MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "unchecked": {
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 12.2,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12197.4,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_07__blur_s2",
+      "base_case": "case_07",
+      "level": "blur_s2",
+      "role": "manipulado",
+      "expected_decision": "revision_manual",
+      "acceptable_decisions": [
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "weighted_score",
+      "score": 81,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed:MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 10.06,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 10054.8,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_07__blur_s3",
+      "base_case": "case_07",
+      "level": "blur_s3",
+      "role": "manipulado",
+      "expected_decision": "revision_manual",
+      "acceptable_decisions": [
+        "revision_manual"
+      ],
+      "decision": "invalido",
+      "decision_mode": "hard_rule_failure",
+      "score": 73,
+      "within_acceptable": false,
+      "forbidden": false,
+      "reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed:MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "failed:CROSS_BIRTHDATE_MISMATCH",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 7.86,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 7856.1,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_07__jpeg_q20",
+      "base_case": "case_07",
+      "level": "jpeg_q20",
+      "role": "manipulado",
+      "expected_decision": "revision_manual",
+      "acceptable_decisions": [
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "weighted_score",
+      "score": 81,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed:MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 10.98,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 10979.1,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_07__contrast_20",
+      "base_case": "case_07",
+      "level": "contrast_20",
+      "role": "manipulado",
+      "expected_decision": "revision_manual",
+      "acceptable_decisions": [
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "weighted_score",
+      "score": 82,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_detected": true,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed:MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "CROSS_SEX": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 10.46,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 10456.0,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_16__original",
+      "base_case": "case_16",
+      "level": "original",
+      "role": "limite_por_diseno",
+      "expected_decision": "valido",
+      "acceptable_decisions": [
+        "valido"
+      ],
+      "decision": "valido",
+      "decision_mode": "weighted_score",
+      "score": 100,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [],
+      "expected_failing_detected": null,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "unchecked": {},
+      "failed_inconclusive": [],
+      "seconds": 12.48,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12478.2,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_22__original",
+      "base_case": "case_22",
+      "level": "original",
+      "role": "control_base",
+      "expected_decision": "valido",
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ],
+      "decision": "revision_manual",
+      "decision_mode": "insufficient_coverage",
+      "score": 100,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [],
+      "expected_failing_detected": null,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable:FIELD_NOT_FOUND",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "CROSS_NAME": "FIELD_NOT_FOUND",
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 12.38,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12372.9,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_23__original",
+      "base_case": "case_23",
+      "level": "original",
+      "role": "control_base",
+      "expected_decision": "valido",
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ],
+      "decision": "valido",
+      "decision_mode": "weighted_score",
+      "score": 100,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [],
+      "expected_failing_detected": null,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 12.82,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12816.8,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    },
+    {
+      "id": "case_24__original",
+      "base_case": "case_24",
+      "level": "original",
+      "role": "control_base",
+      "expected_decision": "valido",
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ],
+      "decision": "valido",
+      "decision_mode": "weighted_score",
+      "score": 100,
+      "within_acceptable": true,
+      "forbidden": false,
+      "reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "hard_failed": [],
+      "expected_failing_verifications": [],
+      "expected_failing_detected": null,
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable:FIELD_NOT_FOUND"
+      },
+      "unchecked": {
+        "FRONT_NIF_CONSISTENCY": "FIELD_NOT_FOUND",
+        "FRONT_SUPPORT_CONSISTENCY": "FIELD_NOT_FOUND"
+      },
+      "failed_inconclusive": [],
+      "seconds": 12.06,
+      "first_decision": null,
+      "quality_below": [],
+      "support_runs": [],
+      "discrepancies": [],
+      "reason_contradictions": [],
+      "ms_by_node_type": {
+        "base": 12052.8,
+        "apoyo": 0.0,
+        "recalculo": 0.0
+      }
+    }
+  ]
+}
