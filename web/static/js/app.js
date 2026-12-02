@@ -1050,9 +1050,8 @@
     const url  = URL.createObjectURL(blob);
     const a    = document.createElement("a");
     a.href     = url;
-    const pipeline = (currentInforme.pipeline_version || "unknown").replace(/[^a-z0-9.]/gi, "_");
-    const date     = new Date().toISOString().slice(0, 10);
-    a.download = `dva_informe_${pipeline}_${date}.json`;
+    const date = new Date().toISOString().slice(0, 10);
+    a.download = `informe_dni_${date}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

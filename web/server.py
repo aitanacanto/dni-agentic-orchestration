@@ -175,7 +175,6 @@ def _build_report(result: dict) -> dict:
         "explicacion_detallada": explicacion_detallada,
         "verificaciones":        verificaciones,
         "datos":                 {"anverso": datos_anverso, "reverso": datos_reverso},
-        "pipeline_version":      vr.pipeline_version,
         "model_versions":        vr.model_versions,
         "reasons":               reasons,
         "mrz_anatomy":           mrz_anatomy,

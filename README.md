@@ -192,9 +192,6 @@ Hoy salen dos, `src/normalization/text_cleaner.py` y `src/pipeline/document_pipe
 por funciones que se añadieron o se hicieron públicas al ordenar el código, sin cambiar
 cómo se decide el veredicto.
 
-`pipeline_version = "0.2.0-fase2"`, que llevan todos los resultados, es un nombre interno
-que viene de la planificación inicial; se deja así para no cambiar la salida.
-
 ## Los datos
 
 - `data/raw/`: los especímenes de cada modelo de DNI, anverso y reverso. El del DNI

@@ -28,7 +28,7 @@ class _FakePipeline:
             decision=Decision.VALIDO, confidence=1.0, evidence=evidence, reasons=[],
             verifications=[Verification(code="NIF_MOD23", name="n", weight=0.2,
                                         is_hard_rule=True, passed=True, message="m")],
-            explanation="", pipeline_version="fake", model_versions={"ocr": "fake"},
+            explanation="", model_versions={"ocr": "fake"},
         )
         return {"validation_result": vr, "front": {"fields": {}}}
 
@@ -112,7 +112,7 @@ def test_acceptable_decisions_only_where_design_allowed_it() -> None:
 
 
 def test_ground_truth_has_no_result_fields() -> None:
-    result_keys = {"evaluated_at", "pipeline_version"}
+    result_keys = {"evaluated_at"}
     for p in ev.SYNTHETIC_DIR.glob("case*/ground_truth.json"):
         gt = json.loads(p.read_text(encoding="utf-8"))
         for block in [gt, *(gt.get("variants") or [])]:

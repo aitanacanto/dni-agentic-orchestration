@@ -127,5 +127,4 @@ class ValidationResult(BaseModel):
     reasons: list[Reason]
     # Resumen de una línea; el texto para personas lo genera src/explanation.
     explanation: str
-    pipeline_version: str
     model_versions: dict[str, str]  # ocr, mrz y llm

@@ -4,7 +4,6 @@ Verificaciones clave:
 - line1_source == "ocr": PP-OCRv5 lee la línea 1 del MRZ del reverso en 30 chars completos.
 - given_names.value == "CARMEN": el extractor del anverso funciona con latin_PP-OCRv5_mobile_rec.
 - model_versions["ocr"] == "paddleocr": el nombre del motor se propaga correctamente.
-- pipeline_version == "0.2.0-fase2".
 """
 from __future__ import annotations
 
@@ -113,7 +112,4 @@ def test_paddleocr_model_versions(paddleocr_result) -> None:
     ocr_ver = vr.model_versions.get("ocr", "")
     assert "paddleocr" in ocr_ver, (
         f"Expected 'paddleocr' in model_versions['ocr'], got {vr.model_versions}"
-    )
-    assert vr.pipeline_version == "0.2.0-fase2", (
-        f"Expected pipeline_version='0.2.0-fase2', got '{vr.pipeline_version}'"
     )

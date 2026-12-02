@@ -95,7 +95,6 @@ def run_evaluation(system: str = "A") -> tuple[list[dict], dict]:
         result = runner.run(front, back)
         vr = result["validation_result"]
         case = _case_result(front, back, gt, result)
-        results["meta"]["pipeline_version"] = vr.pipeline_version
         results["meta"]["ocr_engine"] = vr.model_versions.get("ocr")
         results["cases"][label] = case
 
@@ -129,7 +128,6 @@ def _meta(system: str, runner) -> dict:
         "evaluated_at": datetime.now().isoformat(timespec="seconds"),
         "head": git("rev-parse", "--short", "HEAD"),
         **decision_code_meta(BASELINE_TAG),
-        "pipeline_version": None,
         "ocr_engine": None,
     }
     if system in GRAPH_MODES:

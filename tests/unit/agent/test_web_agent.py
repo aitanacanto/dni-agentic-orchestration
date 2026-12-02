@@ -152,7 +152,7 @@ def test_agent_part_goes_to_the_report(monkeypatch) -> None:
         "expiry_date", "sex", "nationality")}, mrz=None)
     vr = SimpleNamespace(evidence=evidence, decision=server.Decision.VALIDO, score_documental=1.0,
                          decision_mode="weighted_score", verifications=[], reasons=[],
-                         explanation="", pipeline_version="x", model_versions={})
+                         explanation="", model_versions={})
     result = {"validation_result": vr, "merged_fields": {}, "agent_profile": "D",
               "agent_log": [{"iteracion": 1, "accion": "terminar"}],
               "avisos": [{"codigo": "ACEPTADO_SIN_COMPROBAR"}]}

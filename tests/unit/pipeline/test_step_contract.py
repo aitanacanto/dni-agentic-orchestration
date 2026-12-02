@@ -450,7 +450,7 @@ def _fake_result(verifications: list[Verification], *, cross_doc: dict,
     vr = ValidationResult(
         decision=Decision.INVALIDO, confidence=0.0, evidence=ev, verifications=verifications,
         reasons=[Reason(code=c, severity="error", message="") for c in reasons],
-        explanation="", pipeline_version="test", model_versions={"ocr": "fake"},
+        explanation="", model_versions={"ocr": "fake"},
     )
     return {
         "front": {"fields": {"document_number": "99999999R"}, "clean_text": ""},

@@ -24,9 +24,6 @@ Origins = tuple[str | None, str | None]
 class DecisionModel:
     """Del resultado de la lectura y la validación cruzada al veredicto."""
 
-    # Nombre interno antiguo; figura en todos los resultados versionados.
-    PIPELINE_VERSION = "0.2.0-fase2"
-
     VALID_SCORE = 0.85
     REVIEW_SCORE = 0.50
 
@@ -167,7 +164,6 @@ class DecisionModel:
             evidence=evidence if evidence is not None else _empty_evidence(mrz),
             reasons=reasons,
             explanation=explanation,
-            pipeline_version=self.PIPELINE_VERSION,
             model_versions={
                 "ocr": _ocr_label(ocr_engine_name, ocr_engine_version),
                 "mrz": "icao9303",

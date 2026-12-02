@@ -40,7 +40,6 @@ uvicorn==0.34.0
 python-multipart==0.0.28
 
 # Scripts y tests
-prettytable==3.17.0
 psutil==7.0.0
 pytest==8.3.5
 httpx==0.28.1
