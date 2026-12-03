@@ -252,7 +252,8 @@ class FieldExtractor:
         """Fechas impresas DD/MM/AAAA más las de nacimiento y caducidad de la MRZ."""
         text = text.upper()
         dates = PRINTED_DATE_RE.findall(text)
-        mrz_dates = (self.extract_birth_date_from_mrz(text), self.extract_expiry_date_from_mrz(text))
+        mrz_dates = (self.extract_birth_date_from_mrz(text),
+                     self.extract_expiry_date_from_mrz(text))
         for date in mrz_dates:
             if date and date not in dates:
                 dates.append(date)

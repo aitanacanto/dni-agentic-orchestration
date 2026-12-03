@@ -1,3 +1,4 @@
+"""Motor OCR de Tesseract, a través de pytesseract."""
 from __future__ import annotations
 
 from src.ocr.base import BBox, OCREngine, OCRWord
@@ -13,7 +14,7 @@ class TesseractOCREngine(OCREngine):
             import pytesseract  # type: ignore[import]
         except ImportError as exc:
             raise ImportError(
-                "pytesseract no está instalado. Instala con: pip install -e .[ocr-tesseract]"
+                "pytesseract no está instalado. Instala con: pip install -r requirements.txt"
             ) from exc
         self._pytesseract = pytesseract
         self._lang = lang

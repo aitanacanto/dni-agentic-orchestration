@@ -61,7 +61,8 @@ def make_support_nodes(pipeline, mode: str) -> dict:
                 below.append(side)
             steps.append(r)
             log.append({"function": "IMAGE_QUALITY", "target": side, "action": "medir",
-                        "marked": is_below,  # la cara queda bajo el umbral: se marcan sus verificaciones
+                        # la cara queda bajo el umbral: se marcan sus verificaciones
+                        "marked": is_below,
                         "incorporated": False, "discarded": False,
                         "discrepancy": False, "status": r.status.value,
                         "duration_ms": r.duration_ms})
@@ -81,7 +82,8 @@ def make_support_nodes(pipeline, mode: str) -> dict:
         image = None
         for field, action in state["reread_plan"]:
             if action == RECOVER:
-                step, entry = recover_field(field, state["front_path"], words, values[field], ocr_fn)
+                step, entry = recover_field(field, state["front_path"], words, values[field],
+                                            ocr_fn)
                 if entry["value"]:
                     injected[field] = (entry["value"], step.provenance.method)
                 steps.append(step)
@@ -92,7 +94,8 @@ def make_support_nodes(pipeline, mode: str) -> dict:
                     image = cv2.imread(state["front_path"])
                 entry = _reread_and_discard(field, image, words, values[field], ocr_fn)
                 log.append(entry)
-                notes.append(f"{field}: descartada" + (" (DISCREPA)" if entry["discrepancy"] else ""))
+                discrepa = " (DISCREPA)" if entry["discrepancy"] else ""
+                notes.append(f"{field}: descartada" + discrepa)
 
         update = {"reread_done": True, "reread_injected": injected, "support_steps": steps,
                   "steps": steps, "support_log": log}

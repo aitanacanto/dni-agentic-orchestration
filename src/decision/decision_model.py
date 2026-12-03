@@ -624,7 +624,8 @@ class DecisionModel:
             failed = [name for name, ok in (mrz.valid_check_digits or {}).items() if not ok]
             if failed:
                 message = (
-                    f"MRZ con dígitos fallidos: {', '.join(failed)} — score {mrz.valid_score}/100"
+                    f"MRZ con dígitos fallidos: {', '.join(failed)} — "
+                    f"score {mrz.valid_score}/100"
                 )
             else:
                 message = f"MRZ score insuficiente: {mrz.valid_score}/100"

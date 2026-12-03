@@ -12,7 +12,8 @@ todos y después solo por los que falten. Escribe en --out el CSV y, al lado,
 la caché.
 
 Uso:
-    python scripts/component_evaluation/evaluate_version_detector.py --out <carpeta>/version_detection.csv
+    python scripts/component_evaluation/evaluate_version_detector.py \\
+        --out <carpeta>/version_detection.csv
 """
 from __future__ import annotations
 

@@ -145,7 +145,7 @@ def targets(docs: list[dict]) -> dict:
 
 def evaluate(params: RereadParams, docs: list[dict], ocr: dict, truth: dict, tgt: dict,
              fields: list[str], ocr_fn) -> dict:
-    """Relee los campos objetivo (recuperación) y los ya leídos (control) con una configuración."""
+    """Relee con una configuración los campos objetivo (recuperación) y los leídos (control)."""
     from src.extraction.field_extractor import FieldExtractor
     from src.reread.field_reread import FIELD_PARAMS, LABEL_RULES, read_field, reread_field
 
@@ -299,7 +299,8 @@ def main() -> None:
     payload = {
         "meta": {"targets": {f: len(tgt[f]) for f in fields},
                  "incoherencias_con_degraded_A": incoherent,
-                 "configs": {k: (v.model_dump() if v else {f: FIELD_PARAMS[f].model_dump() for f in fields})
+                 "configs": {k: (v.model_dump() if v
+                                 else {f: FIELD_PARAMS[f].model_dump() for f in fields})
                              for k, v in configs.items()}},
         "resumen": summaries, "detalle": results,
     }

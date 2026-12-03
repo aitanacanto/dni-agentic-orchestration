@@ -13,7 +13,8 @@ from tests.unit.pipeline.test_specimen_rules import MRZ_LINE1, MRZ_LINE2
 
 class TestComponent:
     def test_accents_and_enye_match(self) -> None:
-        assert compare_name_component("ESPAÑOLA ESPAÑOLA", "ESPANOLA ESPANOLA")["status"] == "match"
+        result = compare_name_component("ESPAÑOLA ESPAÑOLA", "ESPANOLA ESPANOLA")
+        assert result["status"] == "match"
 
     @pytest.mark.parametrize("front,mrz,status", [
         ("CARMEN", "CARMEN", "match"),
@@ -51,7 +52,8 @@ class TestComponents:
         assert r["status"] == "match"
 
     def test_nothing_to_compare(self) -> None:
-        assert compare_name_components(None, None, "CARMEN", "ESPANOLA")["status"] == "not_comparable"
+        result = compare_name_components(None, None, "CARMEN", "ESPANOLA")
+        assert result["status"] == "not_comparable"
 
 
 class TestEndToEnd:

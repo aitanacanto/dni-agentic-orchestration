@@ -8,7 +8,7 @@ Escribe por consola:
 - veredictos y métricas de los 54 en las cinco configuraciones;
 - veredictos, modos y estados distintos entre C y D_min, C y D, D y B4, D y E;
 - relecturas de campo por documento en C y en D, agrupadas por el veredicto de la
-  primera pasada (lo que preveía el hallazgo 38 propuesto);
+  primera pasada;
 - objetivo inicial del agente y por qué no se alcanza;
 - lo mismo en los 27 adversariales;
 - decisiones de E por número de candidatas, con las que tienen exactamente la
@@ -113,7 +113,8 @@ def metricas54(s):
              f"{s['3_verificaciones_sin_comprobar']['por_grupo']}",
         "4": f"{s['4_detecciones_perdidas_por_degradacion']['n']}/"
              f"{s['4_detecciones_perdidas_por_degradacion']['de']}",
-        "4b": f"{s['4b_detecciones_reales_perdidas']['n']}/{s['4b_detecciones_reales_perdidas']['de']}",
+        "4b": f"{s['4b_detecciones_reales_perdidas']['n']}/"
+              f"{s['4b_detecciones_reales_perdidas']['de']}",
         "5": f"{s['5_tiempo']['segundos_total_documentos']} s",
         "6": f"{s['6_trabajo_inutil']['ejecuciones']} ({s['6_trabajo_inutil']['utiles']} útiles, "
              f"{s['6_trabajo_inutil']['inutiles']} inútiles)",
@@ -133,7 +134,8 @@ def metricas54(s):
         m["10"] = f"{m10['n']}/{m10['de']} {m10['por_verificacion']}"
     if "11_agente" in s:
         a = s["11_agente"]
-        m["11"] = {"acciones": a["acciones_por_documento"], "objetivo_inicial": a["objetivo_inicial"],
+        m["11"] = {"acciones": a["acciones_por_documento"],
+                   "objetivo_inicial": a["objetivo_inicial"],
                    "alcanzado": f"{a['objetivo_alcanzado']['n']}/{a['objetivo_alcanzado']['de']}",
                    "avisos": a["avisos"], "decididas_por": a["decididas_por"]}
     return m
@@ -251,12 +253,15 @@ def main() -> None:
                                 if casos[k][d]["verification_status"].get(v) == "not_evaluable")
         n_sin = sum(any(casos[k][d]["verification_status"].get(v) == "not_evaluable"
                         for v in REDUNDANCIAS_ANVERSO) for d in validos)
-        print(f"{k}: veredicto {sum(f['matches_expected_decision'] == 'True' for f in filas.values())}"
+        aciertos = sum(f["matches_expected_decision"] == "True" for f in filas.values())
+        diagnosticos = sum(f["matches_expected_diagnosis"] == "True" for f in filas.values())
+        print(f"{k}: veredicto {aciertos}"
               f"/{len(filas)}, diagnóstico "
-              f"{sum(f['matches_expected_diagnosis'] == 'True' for f in filas.values())}/{len(filas)}, "
+              f"{diagnosticos}/{len(filas)}, "
               f"acciones de apoyo {dict(acciones)}, fallos de veredicto "
               f"{[d for d, f in filas.items() if f['matches_expected_decision'] != 'True']}, "
-              f"válidos con redundancias sin comprobar {n_sin}/{len(validos)} {dict(sin_comprobar)}")
+              f"válidos con redundancias sin comprobar {n_sin}/{len(validos)} "
+              f"{dict(sin_comprobar)}")
     imprimir_diferencias(casos)
     decisiones_e(casos["D"], casos["E"], 27)
 

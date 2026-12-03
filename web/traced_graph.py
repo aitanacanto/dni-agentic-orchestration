@@ -117,12 +117,19 @@ def _ocr_summary(words: list) -> str:
     if not words:
         return "Sin palabras leídas"
     stats = ocr_stats(words)
-    return f"{stats['n_words']} palabras, confianza media {stats['avg_confidence']:.3f}".replace(".", ",")
+    text = f"{stats['n_words']} palabras, confianza media {stats['avg_confidence']:.3f}"
+    return text.replace(".", ",")
 
 
 def _upper_first(text: str) -> str:
     """Mayúscula inicial sin tocar el resto (capitalize() dejaría «Nif»)."""
     return text[:1].upper() + text[1:]
+
+
+def _reading_label(reading: dict) -> str:
+    """Cómo acabó una relectura: leída o la causa por la que no."""
+    key = reading["status"] if reading["status"] == "passed" else reading.get("cause")
+    return _READING_LABELS.get(key, reading.get("cause") or reading["status"])
 
 
 def _tool_title(name: str) -> str:
@@ -161,7 +168,7 @@ def _agent_summary(node: str, state: dict) -> str | None:
             return "Sin campos que leer"
         return "; ".join(
             f"{_upper_first(_FIELD_LABELS.get(r['target'], r['target']))}: "
-            f"{_READING_LABELS.get(r['status'] if r['status'] == 'passed' else r.get('cause'), r.get('cause') or r['status'])}"
+            f"{_reading_label(r)}"
             for r in readings)
     return None
 
@@ -202,7 +209,9 @@ def _summary(node: str, note: str, state: dict) -> str:
     if node == "quality":
         return note.replace("passed", "por encima del umbral").capitalize()
     if node == "document_version":
-        return f"Versión del documento: DNI {note}" if note and note != "unknown" else "Versión no determinada"
+        if note and note != "unknown":
+            return f"Versión del documento: DNI {note}"
+        return "Versión no determinada"
     if node == "assemble":
         return "Informe montado"
     agent = _agent_summary(node, state)

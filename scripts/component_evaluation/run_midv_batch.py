@@ -295,7 +295,8 @@ def write_report(rows: list[dict], elapsed_total: float, path: Path,
         lines.append(f"| {c} | {n} |")
     lines.append("")
     lines.append(f"INVÁLIDOs cuyo diagnóstico incluye `NIF_CHECKSUM_FAIL`: "
-                 f"**{sum(1 for r in inval if 'NIF_CHECKSUM_FAIL' in r['reasons_codes'])}/{len(inval)}**.")
+                 f"**{sum(1 for r in inval if 'NIF_CHECKSUM_FAIL' in r['reasons_codes'])}"
+                 f"/{len(inval)}**.")
     lines.append(f"INVÁLIDOs explicables *solo* por NIF (sin otros mismatch de reason): "
                  f"**{len(only_nif)}/{len(inval)}** ({_pct(len(only_nif), len(inval))}).\n")
 

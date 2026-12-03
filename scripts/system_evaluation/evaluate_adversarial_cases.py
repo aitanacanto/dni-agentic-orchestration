@@ -7,7 +7,7 @@ ground_truth.json, que solo se lee) y escribe en --out-dir:
 
 Sistemas (--system): A es el sistema base (DocumentPipeline.run); A_grafo, B, C, B4,
 D_min, D y E van por el grafo (ver evaluate_degraded_set.py). Cada sistema, su carpeta:
-    python scripts/system_evaluation/evaluate_adversarial_cases.py --system A --out-dir results/<carpeta>
+    python scripts/system_evaluation/evaluate_adversarial_cases.py --system A --out-dir <carpeta>
 """
 from __future__ import annotations
 

@@ -71,7 +71,7 @@ def build_graph(pipeline, mode: str = "off", perfil: planner.Perfil | None = Non
 
 
 def default_planner(mode: str) -> Planificador | None:
-    """El planificador de reglas en agent_rules y el LLM de las variables de entorno en agent_llm."""
+    """El planificador de reglas en agent_rules; en agent_llm, el LLM según el entorno."""
     if mode == "agent_rules":
         return planner.siguiente_accion
     if mode == "agent_llm":
@@ -198,7 +198,7 @@ class GraphRunner:
         return self.output(final)
 
     def initial_state(self, front_image_path: str, back_image_path: str | None = None) -> dict:
-        """Estado de entrada del grafo; en el agente avisa al planificador de qué documento empieza."""
+        """Estado de entrada del grafo; en el agente avisa al planificador del documento nuevo."""
         initial = {"front_path": front_image_path, "back_path": back_image_path,
                    "mode": self.mode,
                    "steps": [], "support_steps": [], "support_log": [], "trace": []}

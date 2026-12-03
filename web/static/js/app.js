@@ -575,7 +575,7 @@
     if (verdictExpl) {
       // La plantilla de explicación (src/explanation) sustituye a la línea del
       // módulo de decisión cuando viene; es el mismo texto que genera
-      // scripts/generate_explanations.py.
+      // scripts/component_evaluation/generate_explanations.py.
       const explicacion = informe.explicacion_detallada || informe.explicacion;
       if (explicacion) {
         verdictExpl.textContent = explicacion;

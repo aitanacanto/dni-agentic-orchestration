@@ -64,7 +64,8 @@ def compare(ref: Path, run: Path) -> dict:
     return {"documentos": len(docs), "decisiones_comparables": total, "coinciden": same,
             "documentos_con_la_misma_secuencia": sum(d["secuencias"][0] == d["secuencias"][1]
                                                      for d in docs.values()),
-            "distintos": {k: v for k, v in docs.items() if v["secuencias"][0] != v["secuencias"][1]}}
+            "distintos": {k: v for k, v in docs.items()
+                          if v["secuencias"][0] != v["secuencias"][1]}}
 
 
 def main() -> None:

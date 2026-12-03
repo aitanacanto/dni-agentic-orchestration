@@ -219,4 +219,10 @@ def test_planner_from_environment(monkeypatch, tmp_path) -> None:
     monkeypatch.setenv("DVA_LLM_PROMPT", "v1")
     p = L.desde_entorno()
     assert (p.modo, p.cliente, p.prompt.version) == ("repetir", None, "v1")
-    assert p.descripcion()["grabacion"] == tmp_path.as_posix()
+    # Fuera del repositorio solo queda el nombre de la carpeta, sin rutas de la máquina.
+    assert p.descripcion()["grabacion"] == tmp_path.name
+
+
+def test_recording_path_in_the_header_is_relative_to_the_repo() -> None:
+    carpeta = L.REPO / "results" / "grabaciones" / "E_54"
+    assert L._ruta_relativa(carpeta) == "results/grabaciones/E_54"

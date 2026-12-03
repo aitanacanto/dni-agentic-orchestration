@@ -27,8 +27,8 @@ compresión con los de JPEG); MIDV solo se usa para comprobarlos. Un nivel queda
 marcado si alguna de sus caras queda por debajo.
 
 Uso:
-    python scripts/component_evaluation/evaluate_image_quality.py run --out-dir results/<carpeta>
-    python scripts/component_evaluation/evaluate_image_quality.py calibrate --out-dir results/<carpeta>
+    python scripts/component_evaluation/evaluate_image_quality.py run --out-dir <carpeta>
+    python scripts/component_evaluation/evaluate_image_quality.py calibrate --out-dir <carpeta>
 """
 from __future__ import annotations
 
@@ -180,7 +180,8 @@ def run(out_dir: Path, datasets: list[str], midv_docs: list[str]) -> None:
     if runs_path.exists():
         with runs_path.open(encoding="utf-8") as f:
             done = {_key(json.loads(line)) for line in f if line.strip()}
-    pending = [j for j in jobs if (j[0], j[1], j[2]["transformacion"], j[2]["intensidad"]) not in done]
+    pending = [j for j in jobs
+               if (j[0], j[1], j[2]["transformacion"], j[2]["intensidad"]) not in done]
     print(f"Niveles: {len(jobs)} en total, {len(done)} ya guardados, {len(pending)} pendientes.")
     if not pending:
         return
@@ -204,7 +205,8 @@ def run(out_dir: Path, datasets: list[str], midv_docs: list[str]) -> None:
             elapsed = time.perf_counter() - t_start
             eta = elapsed / i * (len(pending) - i) / 60
             print(f"  [{i:3d}/{len(pending)}] {ds:9s} {doc:9s} {lv['intensidad']:12s} -> "
-                  f"{row['veredicto']:16s} fallos_det=[{';'.join(row.get('fallos_determinantes', []))}]"
+                  f"{row['veredicto']:16s} "
+                  f"fallos_det=[{';'.join(row.get('fallos_determinantes', []))}]"
                   f"  ({row.get('segundos_pipeline', 0):.0f}s, quedan ~{eta:.0f} min)", flush=True)
     print(f"\nEjecuciones: {runs_path}\nImágenes: {img_root}")
 

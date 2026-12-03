@@ -144,6 +144,7 @@ def _first_pass(vr, steps: list) -> dict:
     return {
         "decision": vr.decision.value,
         "decision_mode": vr.decision_mode,
-        "statuses": {s.step_id.value: (s.status.value, s.reason_code.value if s.reason_code else None)
+        "statuses": {s.step_id.value: (s.status.value,
+                                       s.reason_code.value if s.reason_code else None)
                      for s in steps},
     }

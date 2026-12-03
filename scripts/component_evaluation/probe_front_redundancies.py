@@ -27,7 +27,7 @@ El resumen da el coste medio por relectura, que es la cifra que la herramienta
 del agente declara como coste medido.
 
 Uso:
-    python scripts/component_evaluation/probe_front_redundancies.py --out-dir results/<carpeta nueva>
+    python scripts/component_evaluation/probe_front_redundancies.py --out-dir <carpeta nueva>
 """
 from __future__ import annotations
 

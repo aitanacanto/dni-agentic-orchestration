@@ -38,7 +38,7 @@ CAMPO_VERIFICACION: dict[str, str] = {
 # Orden fijo del catálogo: último desempate del planificador de reglas.
 ORDEN_FIJO: tuple[str, ...] = ("releer_nombre", "releer_sexo", "releer_validez", "releer_nif")
 
-PENDIENTE_DE_MEDIR = "sin medir: scripts/probe_front_redundancies.py"
+PENDIENTE_DE_MEDIR = "sin medir: scripts/component_evaluation/probe_front_redundancies.py"
 
 
 @dataclass(frozen=True)
@@ -59,7 +59,7 @@ class Herramienta:
     verificaciones: tuple[str, ...]   # huecos que puede cubrir
     cara: str                         # front | back: de qué imagen lee
     coste_ms: float | None            # None: sin medir
-    coste_origen: str                 # resultado versionado del que sale la cifra
+    coste_origen: str                 # medición de la que sale la cifra
     dato_vacio: Callable[[dict], bool]
     leer: Callable[[dict], Ejecucion]
 
@@ -79,8 +79,7 @@ class Herramienta:
 def catalogo(ocr_fn: OcrFn) -> dict[str, Herramienta]:
     """Las herramientas del agente, ligadas al OCR del recorte, en ORDEN_FIJO."""
     herramientas = [
-        # Nombre y apellidos juntos: recuperar solo uno deja una comparación parcial
-        # (hallazgo 16).
+        # Nombre y apellidos juntos: recuperar solo uno deja una comparación parcial.
         Herramienta(
             nombre="releer_nombre",
             descripcion="Relee nombre y apellidos del anverso en su banda recortada, "
@@ -88,8 +87,8 @@ def catalogo(ocr_fn: OcrFn) -> dict[str, Herramienta]:
             verificaciones=("CROSS_NAME",),
             cara="front",
             coste_ms=595.3,  # given_name (226,8 ms) más surnames (368,5 ms)
-            coste_origen="results/experimento/C: media de las relecturas 'recuperar' "
-                         "de given_name y surnames (17 cada una)",
+            coste_origen="sistema C en los 54 degradados: media de las relecturas "
+                         "'recuperar' de given_name y surnames (17 cada una)",
             dato_vacio=_nombre_vacio,
             leer=lambda estado: _recuperar(estado, ("given_name", "surnames"), ocr_fn),
         ),
@@ -99,8 +98,8 @@ def catalogo(ocr_fn: OcrFn) -> dict[str, Herramienta]:
             verificaciones=("CROSS_SEX",),
             cara="front",
             coste_ms=150.9,
-            coste_origen="results/experimento/C: media de las 13 relecturas 'recuperar' "
-                         "de sex",
+            coste_origen="sistema C en los 54 degradados: media de las 13 relecturas "
+                         "'recuperar' de sex",
             dato_vacio=_sexo_vacio,
             leer=lambda estado: _recuperar(estado, ("sex",), ocr_fn),
         ),
@@ -111,8 +110,8 @@ def catalogo(ocr_fn: OcrFn) -> dict[str, Herramienta]:
             verificaciones=("FRONT_EXPIRY_CONSISTENCY",),
             cara="front",
             coste_ms=246.6,
-            coste_origen="results/agente/sonda: media de las 81 relecturas de expiry_date "
-                         "(coste_ms_media)",
+            coste_origen="probe_front_redundancies.py en los 81 documentos: media de las "
+                         "relecturas de expiry_date (coste_ms_media)",
             dato_vacio=_validez_vacia,
             leer=lambda estado: releer_validez(estado, ocr_fn),
         ),
@@ -123,8 +122,8 @@ def catalogo(ocr_fn: OcrFn) -> dict[str, Herramienta]:
             verificaciones=("FRONT_NIF_CONSISTENCY",),
             cara="front",
             coste_ms=199.3,
-            coste_origen="results/agente/sonda: media de las 81 relecturas de "
-                         "document_number_principal (coste_ms_media)",
+            coste_origen="probe_front_redundancies.py en los 81 documentos: media de las "
+                         "relecturas de document_number_principal (coste_ms_media)",
             dato_vacio=_nif_vacio,
             leer=lambda estado: releer_nif(estado, ocr_fn),
         ),

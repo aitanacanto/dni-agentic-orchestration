@@ -122,7 +122,8 @@ class Explicacion:
         else:
             bloques.append("No ha fallado ninguna comprobación.")
         if self.sin_comprobar:
-            bloques.append(_bloque(f"Sin comprobar ({len(self.sin_comprobar)}):", self.sin_comprobar))
+            bloques.append(_bloque(f"Sin comprobar ({len(self.sin_comprobar)}):",
+                                   self.sin_comprobar))
         else:
             bloques.append("Todas las comprobaciones se han podido evaluar.")
         if self.apoyo:
@@ -540,7 +541,8 @@ def _quien_decidio(e: dict) -> str:
         return (f" Lo eligió el modelo de lenguaje. Opinión del modelo, no evidencia: "
                 f"«{e['motivo']}».")
     if e["decidido_por"] == "respaldo":
-        return " El modelo de lenguaje no dio una respuesta válida y decidió el planificador de reglas."
+        return (" El modelo de lenguaje no dio una respuesta válida y decidió el planificador "
+                "de reglas.")
     return " Lo decidió el planificador de reglas."
 
 

@@ -1,3 +1,4 @@
+"""Motor OCR de docTR: palabras con su confianza y su caja."""
 from __future__ import annotations
 
 from collections.abc import Iterator
@@ -9,6 +10,8 @@ from src.ocr.base import BBox, OCREngine, OCRWord
 
 
 class DoctrOCREngine(OCREngine):
+    """docTR con sus modelos preentrenados. Las cajas salen en píxeles."""
+
     name = "doctr"
 
     def __init__(self, pretrained: bool = True) -> None:

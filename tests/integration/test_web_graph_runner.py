@@ -7,9 +7,8 @@ que esa salida es la de GraphRunner.run() con el mismo sistema, y que avisa de
 cada nodo de la traza, en orden. Que el grafo `off` (sistema A) reproduce
 DocumentPipeline.run() lo comprueba test_graph_divergence.py.
 
-D y E se añadieron sin poder ejecutarlos en la nube (sin modelos de OCR):
-PENDIENTE DEL PORTÁTIL (docs/agente/plan_portatil.md). E se prueba solo con un
-modelo simulado, como en tests/unit/test_llm_planner.py: nunca con el real.
+E se prueba con un modelo simulado, como en tests/unit/agent/test_llm_planner.py, nunca
+con el real.
 """
 from __future__ import annotations
 
@@ -106,7 +105,8 @@ class _ModeloSimulado:
             c = entrada["candidatas"][0]
             return json.dumps({"accion": c["nombre"], "objetivo_hueco": c["cubre"][0],
                                "motivo": "primera candidata"})
-        return json.dumps({"accion": "terminar", "objetivo_hueco": None, "motivo": "nada que hacer"})
+        return json.dumps({"accion": "terminar", "objetivo_hueco": None,
+                           "motivo": "nada que hacer"})
 
 
 def test_web_runner_matches_graph_runner_e_with_a_simulated_model(pipeline) -> None:

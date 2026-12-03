@@ -106,7 +106,8 @@ class DocumentPipeline:
         """Añade los campos del anverso que salen de las posiciones de las palabras."""
         names = self.extractor.extract_names_by_proximity(words)
         if names.get("surname_1"):
-            fields["surnames"] = " ".join(filter(None, [names["surname_1"], names.get("surname_2")]))
+            fields["surnames"] = " ".join(
+                filter(None, [names["surname_1"], names.get("surname_2")]))
         if names.get("given_name") and not fields.get("name"):
             fields["name"] = names["given_name"]
 

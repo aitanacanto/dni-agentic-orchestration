@@ -208,7 +208,7 @@ def _annotate_async(task_id: str, cara: str, image_path: str, words: list,
 
 
 def _schedule_cleanup(task_id: str, delay_sec: int = 600) -> None:
-    """Borra la carpeta temporal de la tarea a los 10 minutos; las anotaciones ya habrán acabado."""
+    """Borra la carpeta temporal de la tarea a los 10 minutos, con las anotaciones ya hechas."""
     def _do_cleanup() -> None:
         """Borra la carpeta si sigue ahí."""
         tmp_dir = tasks.get(task_id, {}).get("tmp_dir", "")

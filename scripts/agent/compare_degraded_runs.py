@@ -20,7 +20,8 @@ score, motivos y estado de las once verificaciones, antes y después del apoyo
 (VERDICT_KEYS). Es la aceptación de un sistema que debe dar el mismo resultado que
 otro con otro orden de trabajo, p. ej. el bucle D_min contra C:
 
-    python scripts/agent/compare_degraded_runs.py results/54/C results/54/D_min --verdicts-and-states
+    python scripts/agent/compare_degraded_runs.py results/54/C results/54/D_min \\
+        --verdicts-and-states
 """
 from __future__ import annotations
 
@@ -67,7 +68,8 @@ def compare(reference: Path, run: Path, keys: tuple[str, ...] | None = None) -> 
     if ref_data["meta"]["manifest_sha256"] != run_data["meta"]["manifest_sha256"]:
         problems.append("el manifiesto del conjunto degradado no es el mismo")
     if set(ref) != set(act):
-        problems.append(f"documentos distintos: solo en la referencia {sorted(set(ref) - set(act))}, "
+        problems.append(f"documentos distintos: solo en la referencia "
+                        f"{sorted(set(ref) - set(act))}, "
                         f"solo en la ejecución {sorted(set(act) - set(ref))}")
 
     differing, extra_keys = [], set()
@@ -108,7 +110,8 @@ def compare(reference: Path, run: Path, keys: tuple[str, ...] | None = None) -> 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser()
-    parser.add_argument("reference", type=Path, help="ejecución de referencia (p.ej. results/54/A)")
+    parser.add_argument("reference", type=Path,
+                        help="ejecución de referencia (p.ej. results/54/A)")
     parser.add_argument("run", type=Path, help="ejecución a comprobar")
     parser.add_argument("--verdicts-and-states", action="store_true",
                         help="compara solo veredicto, modo, score, motivos y estados "

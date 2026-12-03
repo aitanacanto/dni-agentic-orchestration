@@ -51,7 +51,8 @@ class TestQualityGate:
         assert "por debajo del umbral" in got["MRZ_ICAO"].message
 
     def test_decision_function_is_the_same(self) -> None:
-        assert QualityMarkingModel.decide_from_verifications is DecisionModel.decide_from_verifications
+        decide = DecisionModel.decide_from_verifications
+        assert QualityMarkingModel.decide_from_verifications is decide
         assert QualityMarkingModel.decide_full is DecisionModel.decide_full
 
 

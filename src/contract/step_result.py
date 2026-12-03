@@ -1,4 +1,4 @@
-"""Contrato de salida común de los pasos: verificaciones (`check`) y funciones de apoyo (`support`).
+"""Contrato de salida común de los pasos: verificaciones (`check`) y apoyo (`support`).
 
 Reglas que hace cumplir la validación del modelo:
 - FAILED es un resultado negativo concluyente; "no he podido determinarlo" es NOT_EVALUABLE.
@@ -271,7 +271,8 @@ class StepResult(FrozenModel):
                 )
             owner = FAILURE_CODES[code].step_id
             if owner is not self.step_id:
-                raise ValueError(f"{code.value} pertenece a {owner.value}, no a {self.step_id.value}")
+                raise ValueError(
+                    f"{code.value} pertenece a {owner.value}, no a {self.step_id.value}")
         elif status is StepStatus.NOT_EVALUABLE:
             if code not in NOT_EVALUABLE_CAUSES:
                 causes = sorted(c.value for c in NOT_EVALUABLE_CAUSES)

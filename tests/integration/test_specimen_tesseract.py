@@ -10,7 +10,7 @@ import pytest
 
 from tests.helpers import SPECIMEN_BACK, SPECIMEN_FRONT, specimen_available
 
-pytest.importorskip("pytesseract", reason="pytesseract not installed — skip Tesseract integration tests")
+pytest.importorskip("pytesseract", reason="pytesseract no está instalado")
 
 
 def _tesseract_binary_available() -> bool:

@@ -54,7 +54,8 @@ def run_step(
         outcome = fn(*args, **kwargs)
         duration = _elapsed_ms(t0) if timed else None
         if not isinstance(outcome, StepOutcome):
-            raise TypeError(f"el paso {step_id.value} debe devolver StepOutcome, no {type(outcome).__name__}")
+            raise TypeError(f"el paso {step_id.value} debe devolver StepOutcome, "
+                            f"no {type(outcome).__name__}")
         return StepResult(
             step_id=step_id,
             kind=kind,

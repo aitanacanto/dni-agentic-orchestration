@@ -52,7 +52,8 @@ def decision_code_meta(tag: str, *, report: bool = True) -> dict[str, list[str] 
     """Clave para la cabecera de una ejecución. Avisa si el código difiere o falta la etiqueta."""
     changes = semantic_changes(tag)
     if report and changes is None:
-        print(f"AVISO: no existe la etiqueta {tag}; no se puede comprobar el código del veredicto.")
+        print(f"AVISO: no existe la etiqueta {tag}; "
+              "no se puede comprobar el código del veredicto.")
     elif report and changes:
         print(f"AVISO: el código del veredicto difiere de {tag}: {changes}")
     return {f"decision_code_semantic_changes_since_{tag.replace('-', '_')}": changes}

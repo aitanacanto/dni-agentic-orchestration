@@ -249,7 +249,8 @@ def manifest(docs: list[dict]) -> dict:
     return {
         "meta": {
             "generator": "scripts/data_generation/generate_degraded_set.py",
-            "levels": {k: (None if v is None else {"transform": v[0], **v[1], "jpeg_guardado": v[3]})
+            "levels": {k: (None if v is None
+                           else {"transform": v[0], **v[1], "jpeg_guardado": v[3]})
                        for k, v in LEVELS.items()},
             "count": len(docs),
             "notes": NOTES,

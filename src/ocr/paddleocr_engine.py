@@ -1,3 +1,4 @@
+"""Motor OCR de PaddleOCR, el que usa el sistema por defecto."""
 from __future__ import annotations
 
 import os

@@ -113,7 +113,8 @@ def support_info(result: dict, final: dict[str, tuple]) -> dict:
     Útil es la que cambia algo: el filtro, si marca verificaciones; la relectura, si
     incorpora un valor y su verificación cambia de estado.
     """
-    first = {k: tuple(v) for k, v in ((result.get("first_pass") or {}).get("statuses") or {}).items()}
+    first_statuses = (result.get("first_pass") or {}).get("statuses") or {}
+    first = {k: tuple(v) for k, v in first_statuses.items()}
     runs = []
     for e in result.get("support_log") or []:
         if e["function"] == "IMAGE_QUALITY":

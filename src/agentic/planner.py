@@ -255,7 +255,7 @@ def avisos(estado: dict, obs: Observacion) -> list[dict]:
 
 
 def entrada_registro(obs: Observacion, accion: Accion, duracion_ms: float) -> dict:
-    """Entrada de agent_log: qué veía el planificador, qué eligió, quién, por qué y cuánto tardó."""
+    """Entrada de agent_log: qué vio el planificador, qué eligió, quién, por qué y cuánto."""
     entrada = {
         "iteracion": obs.iteracion,
         "veredicto_provisional": obs.veredicto,
@@ -278,7 +278,7 @@ def entrada_registro(obs: Observacion, accion: Accion, duracion_ms: float) -> di
 
 
 def como_dict(x) -> dict:
-    """Observacion o Accion como dict de JSON (listas en vez de tuplas), igual antes y después de guardarlo."""
+    """Observacion o Accion como dict de JSON (listas en vez de tuplas), igual al guardarlo."""
     return json.loads(json.dumps(asdict(x), ensure_ascii=False))
 
 
@@ -311,7 +311,7 @@ def _verificaciones_del_objetivo(obj: str) -> tuple[str, ...]:
 
 
 def _prioridad(indice_y_candidata: tuple[int, Candidata], centrales: set[str]) -> tuple:
-    """Orden de preferencia: cubre una central, luego menos coste (sin medir, detrás), luego catálogo."""
+    """Preferencia: cubre una central, luego menos coste (sin medir, detrás), luego catálogo."""
     indice, candidata = indice_y_candidata
     coste = float("inf") if candidata.coste_ms is None else candidata.coste_ms
     return (not set(candidata.cubre) & centrales, coste, indice)

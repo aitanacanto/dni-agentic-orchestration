@@ -12,7 +12,8 @@ import warnings
 
 # Avisos de las dependencias que no dicen nada útil; tienen que ir antes de importar el OCR.
 # requests no reconoce las versiones de urllib3 y charset_normalizer que instala paddleocr.
-warnings.filterwarnings("ignore", message=r".*urllib3.*chardet.*charset_normalizer.*doesn't match.*")
+warnings.filterwarnings("ignore",
+                        message=r".*urllib3.*chardet.*charset_normalizer.*doesn't match.*")
 # Paddle avisa de que no hay ccache, que solo importa al compilar.
 warnings.filterwarnings("ignore", message=r".*No ccache found.*", category=UserWarning)
 

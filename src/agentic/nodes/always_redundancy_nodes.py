@@ -37,7 +37,8 @@ def make_always_redundancy_node(ocr_fn) -> dict:
                     local["front"] = {**local["front"], "fields": e.campos_anverso}
                 notes.append(f"{field}: {e.registro[0]['value'] or e.registro[0]['cause']}")
                 continue
-            entry = _releer_y_descartar(field, image, local["front"].get("words") or [], previo, ocr_fn)
+            words = local["front"].get("words") or []
+            entry = _releer_y_descartar(field, image, words, previo, ocr_fn)
             log.append(entry)
             notes.append(f"{field}: descartada" + (" (DISCREPA)" if entry["discrepancy"] else ""))
 

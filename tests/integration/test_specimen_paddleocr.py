@@ -11,7 +11,7 @@ import pytest
 
 from tests.helpers import SPECIMEN_BACK, SPECIMEN_FRONT, specimen_available
 
-pytest.importorskip("paddleocr", reason="paddleocr not installed — skip PaddleOCR integration tests")
+pytest.importorskip("paddleocr", reason="paddleocr no está instalado")
 
 
 @pytest.fixture(scope="module")
@@ -37,7 +37,7 @@ def test_paddleocr_specimen_decision_valido(paddleocr_result) -> None:
 @pytest.mark.integration
 @pytest.mark.skipif(not specimen_available(), reason="Specimen images not found")
 def test_paddleocr_mrz_line1_source_is_ocr(paddleocr_result) -> None:
-    """PP-OCRv5 lee la línea 1 del MRZ del reverso en 30 chars completos — sin reconstrucción."""
+    """PP-OCRv5 lee la línea 1 de la MRZ entera, con sus 30 caracteres: no hay que rehacerla."""
     ev = paddleocr_result["validation_result"].evidence
     assert ev.mrz is not None, "MRZ should be parsed from back image"
 

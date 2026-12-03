@@ -270,7 +270,8 @@ class TestImmutabilityAndJson:
         r2 = r.model_copy(update={"provenance": PROV.model_copy(update={"attempt": 1})})
         assert r.provenance.attempt == 0 and r2.provenance.attempt == 1
 
-    @pytest.mark.parametrize("step_id,evidence", _ALL_EVIDENCE, ids=lambda x: getattr(x, "value", ""))
+    @pytest.mark.parametrize("step_id,evidence", _ALL_EVIDENCE,
+                             ids=lambda x: getattr(x, "value", ""))
     def test_json_round_trip_per_evidence_type(self, step_id, evidence) -> None:
         r = StepResult(step_id=step_id, kind=StepKind.CHECK, status=StepStatus.PASSED,
                        evidence=evidence, provenance=PROV, detail="ok", duration_ms=12.345)
@@ -363,7 +364,7 @@ def _agent_verifications(**passed: bool | None) -> list[Verification]:
     return [v.model_copy(update={"passed": passed.get(v.code)}) for v in base]
 
 
-class TestDecisionAgentCompatibility:
+class TestVerificationStatusMapping:
     def test_status_mapping_round_trip(self) -> None:
         for p in (True, False, None):
             assert passed_from_status(status_from_passed(p)) is p

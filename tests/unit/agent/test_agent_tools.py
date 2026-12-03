@@ -57,11 +57,12 @@ class TestCatalogo:
         for h in cat.values():
             assert h.cara == "front"
             assert h.descripcion and "\n" not in h.descripcion
-            # Una cifra solo si sale de un resultado versionado; si no, sin medir.
+            # Una cifra solo si dice de qué medición sale; si no, sin medir.
             if h.coste_ms is None:
                 assert h.coste_origen == tools.PENDIENTE_DE_MEDIR
             else:
-                assert h.coste_ms > 0 and h.coste_origen.startswith("results/")
+                assert h.coste_ms > 0 and h.coste_origen
+                assert h.coste_origen != tools.PENDIENTE_DE_MEDIR
 
     def test_every_covered_verification_is_mapped_from_its_fields(self, cat) -> None:
         cubiertas = {v for h in cat.values() for v in h.verificaciones}

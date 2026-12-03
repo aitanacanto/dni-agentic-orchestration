@@ -4,7 +4,7 @@ Recupera una aparición no leída de un dato que el anverso imprime dos veces, p
 verificación de redundancia se pueda evaluar:
 - expiry_date: la validez junto a su etiqueta; su pareja es la fecha compacta DDMMYY.
 - document_number_principal: el NIF principal; su pareja es el NIF lateral. Se desenfoca
-  un poco el recorte porque así el detector segmenta los dígitos repetidos (hallazgo 13).
+  un poco el recorte porque así el detector segmenta los dígitos repetidos.
 Mismas reglas que field_reread. Solo se localiza por posición, y el valor se acepta por
 su forma: una fecha que existe o un NIF con la letra correcta.
 """

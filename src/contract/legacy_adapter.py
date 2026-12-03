@@ -170,7 +170,8 @@ class _Ctx:
         if side == "reverso_ocr":
             return FieldOrigin(
                 field=field, source=FieldSource.BACK_OCR, engine=self.ocr_engine, fallback=True,
-                method=method, note=f"el anverso no aportó '{key}'; merge_fields usa el del reverso",
+                method=method,
+                note=f"el anverso no aportó '{key}'; merge_fields usa el del reverso",
             )
         if side == "anverso_ocr":
             return self.front_origin(field, method=method)
@@ -200,6 +201,8 @@ class _Ctx:
 
 @dataclass(frozen=True)
 class _Mapped:
+    """Lo que sale de una verificación: evidencia, campos de origen y reglas de motivo."""
+
     evidence: object
     fields: tuple[FieldOrigin, ...]
     failure_rules: list[Rule]
@@ -583,7 +586,8 @@ def adapt_verifications(
         try:
             step_id = StepId(v.code)
         except ValueError as exc:  # verificación nueva sin registrar en el contrato
-            raise AdapterMappingError(f"verificación sin registrar en el contrato: {v.code}") from exc
+            raise AdapterMappingError(
+                f"verificación sin registrar en el contrato: {v.code}") from exc
         steps.append(run_step(step_id, _adapt_one, v, ctx, marks.get(v.code),
                               strict=strict, timed=False))
     return tuple(steps)
@@ -600,7 +604,8 @@ def _adapt_one(
     if quality_side is not None:
         # La dejó sin evaluar el filtro de calidad, no el modelo de decisión: la causa viene dada.
         if v.passed is not None:
-            raise AdapterMappingError(f"{step_id.value}: marcada por calidad pero passed={v.passed}")
+            raise AdapterMappingError(
+                f"{step_id.value}: marcada por calidad pero passed={v.passed}")
         return StepOutcome(
             status=StepStatus.NOT_EVALUABLE,
             reason_code=CauseCode.INSUFFICIENT_IMAGE_QUALITY,

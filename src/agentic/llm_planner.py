@@ -25,6 +25,7 @@ from src.agentic import planner
 from src.agentic.planner import LLM, TERMINAR, Accion, Observacion
 
 PROMPTS = Path(__file__).parent / "prompts"
+REPO = Path(__file__).resolve().parents[2]
 VERSION = "v1"
 MOTIVO_MAX = 240
 SEMILLA = 42
@@ -79,7 +80,7 @@ def cargar_prompt(version: str = VERSION) -> Prompt:
 
 
 def entrada_llm(obs: Observacion) -> dict:
-    """Lo único que ve el modelo (etapa 9.2). Sin la iteración: el historial basta."""
+    """Lo único que ve el modelo. Sin la iteración: el historial basta."""
     return {
         "veredicto_provisional": obs.veredicto,
         "modo_decision": obs.modo_decision,
@@ -214,7 +215,7 @@ class Grabacion:
 
 
 class PlanificadorLLM:
-    """Planificador con la firma de planner.siguiente_accion; `reintentos` son las consultas extra."""
+    """Planificador con la firma de planner.siguiente_accion; `reintentos`: consultas extra."""
 
     def __init__(self, cliente=None, *, modo: str = "directo", grabacion: Grabacion | None = None,
                  reintentos: int = 1, prompt: Prompt | None = None) -> None:
@@ -289,7 +290,15 @@ class PlanificadorLLM:
         return {"prompt_version": self.prompt.version, "prompt_hash": self.prompt.hash,
                 "modelo": self.modelo, "modo": self.modo, "reintentos": self.reintentos,
                 "url": getattr(self.cliente, "url", None),
-                "grabacion": self.grabacion.carpeta.as_posix() if self.grabacion else None}
+                "grabacion": _ruta_relativa(self.grabacion.carpeta) if self.grabacion else None}
+
+
+def _ruta_relativa(carpeta: Path) -> str:
+    """La carpeta relativa al repositorio, para no guardar rutas de la máquina en la cabecera."""
+    try:
+        return carpeta.resolve().relative_to(REPO).as_posix()
+    except ValueError:
+        return carpeta.name
 
 
 def desde_entorno() -> PlanificadorLLM:
