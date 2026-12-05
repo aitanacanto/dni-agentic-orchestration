@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-04T00:11:27",
+  "head": "d49607b",
+  "decision_code_semantic_changes_since_baseline_A": [
+    "src/decision/decision_model.py",
+    "src/normalization/text_cleaner.py",
+    "src/ocr/tesseract_engine.py",
+    "src/pipeline/document_pipeline.py",
+    "src/schemas.py"
+  ],
+  "cache": "experiments/ocr_cache_fronts.json",
+  "cache_sha256": "8184b9238fafab8c4ac31cc55b748697b130649344d364544677c4fa4f027615",
+  "images": 129,
+  "correct": 129
+}

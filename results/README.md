@@ -11,6 +11,15 @@ Una carpeta por conjunto y, dentro, una por sistema:
 - `midv/`: el informe agregado del sistema A sobre los 100 pares de MIDV-2020
   (`scripts/component_evaluation/run_midv_batch.py`). El CSV y el JSON no se versionan,
   porque llevan lo anotado de cada documento y MIDV-2020 no se redistribuye.
+- `componentes/`: las pruebas de piezas sueltas del sistema A, ejecutadas en d49607b.
+  - `robustness_sweep.csv` (`scripts/data_generation/robustness_sweep.py`): el espécimen
+    con desenfoque, JPEG y bajo contraste a varias intensidades.
+  - `ocr_benchmark.json` (`scripts/component_evaluation/benchmark_ocrs.py`): PaddleOCR,
+    docTR y Tesseract sobre el espécimen.
+  - `version_detection.csv` y `version_detection_meta.json`
+    (`scripts/component_evaluation/evaluate_version_detector.py`): el detector de generación
+    sobre 129 anversos. El CSV solo tiene las 29 filas que no son de MIDV-2020, por lo dicho
+    arriba; el total de 129 aciertos está en el meta.
 - `grabaciones/E_27/` y `grabaciones/E_54/`: las respuestas del LLM que E lee en modo
   `repetir`. No son resultados, sino la entrada de E; un JSON por documento, identificado
   por el hash de sus imágenes.
