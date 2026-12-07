@@ -1,8 +1,9 @@
 """Servidor web de la validación del DNI (FastAPI).
 
 Ejecuta el grafo del sistema elegido (A, B, C, D o E) con TracedGraphRunner y la web
-pregunta por el progreso cada medio segundo. E solo se acepta si el modelo local responde
-(traced_graph.estado_llm).
+pregunta por el progreso cada poco. E solo se acepta si el modelo local responde
+(traced_graph.estado_llm). PaddleOCR se carga en segundo plano al arrancar, para que la
+primera validación no espere al modelo.
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ import threading
 import traceback
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -39,10 +41,19 @@ from web.traced_graph import (
     SYSTEM_MODES,
     TracedGraphRunner,
     estado_llm,
+    graph_topology,
     ocr_stats,
 )
 
-app = FastAPI(title="Validación documental del DNI", version="1.0.0")
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    """Carga PaddleOCR en segundo plano nada más arrancar el servidor."""
+    threading.Thread(target=_get_pipeline, args=("paddleocr",), daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Validación documental del DNI", version="1.0.0", lifespan=_lifespan)
 
 STATIC_DIR = Path(__file__).parent / "static"
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
@@ -55,14 +66,17 @@ annotation_executor = ThreadPoolExecutor(max_workers=2)
 tasks: dict[str, dict[str, Any]] = {}
 
 _pipeline_cache: dict[str, DocumentPipeline] = {}
+_pipeline_lock = threading.Lock()  # la precarga y una petición no crean dos a la vez
 VALID_ENGINES = {"paddleocr", "doctr", "tesseract"}
 
 
 def _get_pipeline(engine: str) -> DocumentPipeline:
     """Un pipeline por motor OCR, creado la primera vez que se pide."""
-    if engine not in _pipeline_cache:
-        _pipeline_cache[engine] = DocumentPipeline(ocr_engine=engine)
-    return _pipeline_cache[engine]
+    with _pipeline_lock:
+        if engine not in _pipeline_cache:
+            _pipeline_cache[engine] = DocumentPipeline(ocr_engine=engine)
+        return _pipeline_cache[engine]
+
 
 
 # --- Informe para app.js ---
@@ -230,8 +244,13 @@ def run_verification_sync(task_id: str, anverso_path: str, reverso_path: str,
     (un evento). Las imágenes anotadas se generan después de marcar la tarea como hecha.
     """
     try:
+        # Si el modelo aún se está cargando, la web lo dice en vez de quedarse parada.
+        if ocr_engine not in _pipeline_cache:
+            tasks[task_id]["phase"] = "cargando_modelo"
+        pipeline = _get_pipeline(ocr_engine)
+        tasks[task_id]["phase"] = "ejecutando"
         runner = TracedGraphRunner(
-            _get_pipeline(ocr_engine),
+            pipeline,
             sistema,
             on_event=lambda ev: tasks[task_id]["events"].append(ev),
             on_node_start=lambda node: tasks[task_id].update(current_node=node),
@@ -304,6 +323,14 @@ async def sistemas() -> dict:
             for s in SYSTEM_MODES}
 
 
+@app.get("/api/grafo/{sistema}")
+async def grafo(sistema: str) -> dict:
+    """Nodos y flechas del grafo que ejecuta ese sistema, para dibujarlo en la web."""
+    if sistema not in SYSTEM_MODES:
+        raise HTTPException(status_code=404, detail=f"Sistema no válido: '{sistema}'")
+    return graph_topology(sistema)
+
+
 @app.post("/api/verificar")
 async def verificar(
     anverso:    UploadFile = File(...),
@@ -346,6 +373,7 @@ async def verificar(
         "events":       [],
         "sistema":      sistema,
         "current_node": None,
+        "phase":        "en_cola",
         "tmp_dir":      str(tmp_dir),
         "annotations": {
             "anverso": {"status": "pending", "path": None, "error": None},
@@ -370,6 +398,7 @@ async def progreso(task_id: str) -> dict:
         "status":         task["status"],
         "sistema":        task["sistema"],
         "current_node":   task.get("current_node"),
+        "phase":          task.get("phase"),
         "events":         task.get("events", []),
         "n_events_total": EXPECTED_NODES[task["sistema"]],
         "error":          task.get("error"),

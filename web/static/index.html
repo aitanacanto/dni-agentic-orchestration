@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Validación documental del DNI · TFG Aitana Cantó</title>
+  <title>Herramientas frente a decisión: el DNI · TFG Aitana Cantó</title>
   <script>
     // Aplica el modo guardado antes de pintar, para que no parpadee.
     try {
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Jost:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="/static/css/styles.css?v=7">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 </head>
 <body>
@@ -33,8 +33,9 @@
   <!-- ============ PANTALLA UPLOAD ============ -->
   <div id="screen-upload" class="screen active">
     <div class="upload-head">
-      <h1 class="display-title display-upload">Comprueba un DNI por sus dos caras</h1>
-      <p class="lead">Sube una foto del anverso y otra del reverso. El sistema lee los datos, recalcula los dígitos de control de la zona MRZ y la compara con el anverso para dar un veredicto: válido, inválido o revisión manual.</p>
+      <h1 class="display-title display-upload">Valida un DNI por sus dos caras</h1>
+      <p class="lead">Sube una foto del anverso y otra del reverso. El sistema lee los datos, recalcula los dígitos de control de la MRZ y la compara con el anverso. Con eso da uno de tres veredictos (válido, revisión manual o inválido) y explica por qué.
+        <span class="lead-note">Comprueba el contenido del documento, no su autenticidad física: no lee el chip ni mira las medidas de seguridad.</span></p>
     </div>
 
     <section class="upload-grid" aria-label="Imágenes del DNI">
@@ -91,30 +92,31 @@
     </section>
 
     <fieldset class="config-field">
-      <legend class="config-legend">Configuración del sistema</legend>
+      <legend class="config-legend">Configuración, de menos a más agencia</legend>
+      <p class="config-hint">En las cinco, el veredicto lo da el mismo modelo de decisión. Lo que cambia es si hay herramientas que vuelven a mirar la imagen y quién decide cuándo usarlas.</p>
       <div class="config-grid">
         <label class="config-option">
           <input type="radio" name="sistema" value="A" checked>
           <span class="config-letter">A</span>
           <span class="config-text">
             <span class="config-title">Sistema base</span>
-            <span class="config-desc">Lee las dos caras y decide solo con las reglas de validación.</span>
+            <span class="config-desc">Sin herramientas. Lee, valida y decide siempre por el mismo camino.</span>
           </span>
         </label>
         <label class="config-option">
           <input type="radio" name="sistema" value="B">
           <span class="config-letter">B</span>
           <span class="config-text">
-            <span class="config-title">Apoyo en todos los documentos</span>
-            <span class="config-desc">Mide la calidad de cada cara y vuelve a leer nombre, apellidos y sexo siempre.</span>
+            <span class="config-title">Herramientas siempre</span>
+            <span class="config-desc">Mide la calidad de cada cara y relee nombre, apellidos y sexo en todos los documentos. Todavía no hay ninguna decisión.</span>
           </span>
         </label>
         <label class="config-option">
           <input type="radio" name="sistema" value="C">
           <span class="config-letter">C</span>
           <span class="config-text">
-            <span class="config-title">Apoyo cuando hace falta</span>
-            <span class="config-desc">Mide la calidad y vuelve a leer un campo solo si falta y la imagen lo permite.</span>
+            <span class="config-title">Regla fija</span>
+            <span class="config-desc">Mide la calidad y una regla decide, una sola vez, si releer: solo los campos que no encontró, y nunca si el anverso no pasa el filtro de calidad.</span>
           </span>
         </label>
         <label class="config-option">
@@ -122,7 +124,7 @@
           <span class="config-letter">D</span>
           <span class="config-text">
             <span class="config-title">Agente con reglas</span>
-            <span class="config-desc">Mira qué falta para decidir y elige, una a una, qué relectura usar. El veredicto sigue siendo de las reglas.</span>
+            <span class="config-desc">En cada vuelta mira el veredicto provisional, se pone un objetivo y elige una de sus cuatro relecturas, con cuatro acciones como máximo.</span>
           </span>
         </label>
         <label class="config-option" id="config-option-e">
@@ -130,7 +132,7 @@
           <span class="config-letter">E</span>
           <span class="config-text">
             <span class="config-title">Agente con modelo de lenguaje</span>
-            <span class="config-desc">Como D, pero la relectura la elige un modelo local que solo ve códigos y estados.<span id="config-note-e"> Necesita el modelo local.</span></span>
+            <span class="config-desc">Como D, pero la siguiente relectura la elige un modelo de lenguaje local entre las que le ofrece el código. Solo ve códigos y estados, no los datos del DNI.<span id="config-note-e"> Necesita el modelo local.</span></span>
           </span>
         </label>
       </div>
@@ -192,33 +194,14 @@
             <span><i class="lg lg-current"></i>En curso</span>
             <span><i class="lg lg-done"></i>Hecho</span>
             <span><i class="lg lg-pending"></i>Pendiente</span>
-            <span><i class="lg lg-skip"></i>No se usa o no hizo falta</span>
+            <span><i class="lg lg-skip"></i>No hizo falta</span>
+            <span><i class="lg lg-path"></i>Recorrido</span>
+            <span><b class="lg-badge">×2</b>Veces que pasa</span>
           </div>
         </div>
+        <p class="graph-desc" id="graph-desc"></p>
         <div class="graph-panel">
-          <div class="graph-host" id="graph-host">
-          <svg class="g-arrow" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="left: 186px; top: 72px; width: 8px; height: 35px;" aria-hidden="true"><defs><marker id="g-head-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path class="g-head" d="M0 0 L4 2 L0 4 Z"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#g-head-1)"/></svg>
-          <svg class="g-arrow" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="left: 186px; top: 180px; width: 8px; height: 35px;" aria-hidden="true"><defs><marker id="g-head-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path class="g-head" d="M0 0 L4 2 L0 4 Z"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#g-head-2)"/></svg>
-          <svg class="g-arrow" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="left: 186px; top: 288px; width: 8px; height: 35px;" aria-hidden="true"><defs><marker id="g-head-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path class="g-head" d="M0 0 L4 2 L0 4 Z"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#g-head-3)"/></svg>
-          <svg class="g-arrow" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="left: 186px; top: 412px; width: 8px; height: 35px;" aria-hidden="true"><defs><marker id="g-head-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path class="g-head" d="M0 0 L4 2 L0 4 Z"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#g-head-4)"/></svg>
-          <svg class="g-arrow g-arrow-tool" width="139" height="8" viewBox="0 0 139 8" preserveAspectRatio="none" style="left: 290px; top: 364px; width: 139px; height: 8px;" aria-hidden="true"><defs><marker id="g-head-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path class="g-head" d="M0 0 L4 2 L0 4 Z"/></marker></defs><path d="M 0 4 L 135 4" marker-end="url(#g-head-5)"/></svg>
-          <svg class="g-arrow g-arrow-tool" width="8" height="63" viewBox="0 0 8 63" preserveAspectRatio="none" style="left: 536px; top: 279px; width: 8px; height: 63px;" aria-hidden="true"><defs><marker id="g-head-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path class="g-head" d="M0 0 L4 2 L0 4 Z"/></marker></defs><path d="M 4 63 L 4 4" marker-end="url(#g-head-6)"/></svg>
-          <svg class="g-arrow g-arrow-tool" width="79" height="8" viewBox="0 0 79 8" preserveAspectRatio="none" style="left: 351px; top: 248px; width: 79px; height: 8px;" aria-hidden="true"><defs><marker id="g-head-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path class="g-head" d="M0 0 L4 2 L0 4 Z"/></marker></defs><path d="M 79 4 L 4 4" marker-end="url(#g-head-7)"/></svg>
-          <svg class="g-arrow g-arrow-tool g-arrow-close" width="8" height="86" viewBox="0 0 8 86" preserveAspectRatio="none" style="left: 536px; top: 394px; width: 8px; height: 86px;" aria-hidden="true"><path d="M 4 0 L 4 86"/></svg>
-          <svg class="g-arrow g-arrow-tool g-arrow-close" width="189" height="8" viewBox="0 0 189 8" preserveAspectRatio="none" style="left: 351px; top: 476px; width: 189px; height: 8px;" aria-hidden="true"><defs><marker id="g-head-9" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path class="g-head" d="M0 0 L4 2 L0 4 Z"/></marker></defs><path d="M 189 4 L 4 4" marker-end="url(#g-head-9)"/></svg>
-          <svg class="g-arrow g-arrow-tool g-arrow-loop hidden" width="180" height="8" viewBox="0 0 180 8" preserveAspectRatio="none" style="left: 250px; top: 382px; width: 180px; height: 8px;" aria-hidden="true"><defs><marker id="g-head-10" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path class="g-head" d="M0 0 L4 2 L0 4 Z"/></marker></defs><path d="M 180 4 L 4 4" marker-end="url(#g-head-10)"/></svg>
-          <div class="g-node " id="g-quality" style="left: 30px; top: 20px; width: 320px; height: 52px;"><span class="g-body"><span class="g-dot"></span><b class="g-title">Medir la calidad</b><br><span class="g-subs"></span></span></div>
-          <div class="g-node " id="g-lectura" style="left: 30px; top: 108px; width: 320px; height: 72px;"><span class="g-body"><span class="g-dot"></span><b class="g-title">Leer y combinar</b><br><span class="g-subs"></span></span></div>
-          <div class="g-node " id="g-validar" style="left: 30px; top: 216px; width: 320px; height: 72px;"><span class="g-body"><span class="g-dot"></span><b class="g-title">Validar y decidir</b><br><span class="g-subs"></span></span></div>
-          <div class="g-node " id="g-refresh" style="left: 430px; top: 226px; width: 220px; height: 52px;"><span class="g-body"><span class="g-dot"></span><b class="g-title">Actualizar campos</b><br><span class="g-subs"></span></span></div>
-          <div class="g-node " id="g-reread" style="left: 430px; top: 342px; width: 220px; height: 52px;"><span class="g-body"><span class="g-dot"></span><b class="g-title" id="g-reread-title">Releer campos</b><br><span class="g-subs"></span></span></div>
-          <div class="g-node " id="g-cerrar" style="left: 30px; top: 448px; width: 320px; height: 64px;"><span class="g-body"><span class="g-dot"></span><b class="g-title">Cerrar el informe</b><br><span class="g-subs"></span></span></div>
-          <div class="g-node g-policy" id="g-policy" style="left: 90px; top: 324px; width: 200px; height: 88px;"><span class="g-body"><b class="g-title" id="g-policy-title">Política</b><br><span class="g-subs"></span></span></div>
-          <div class="g-label" id="g-label-sigue" style="left: 296px; top: 340px; width: 128px; text-align: center;"></div>
-          <div class="g-label" id="g-label-termina" style="left: 202px; top: 422px; width: 130px;"></div>
-          <div class="g-label" id="g-label-recupera" style="left: 552px; top: 302px; width: 80px;"></div>
-          <div class="g-label" id="g-label-norecupera" style="left: 552px; top: 429px; width: 96px;"></div>
-          </div>
+          <div class="graph-host" id="graph-host"></div>
         </div>
       </section>
 
@@ -422,6 +405,6 @@
   </div>
 </div>
 
-<script src="/static/js/app.js"></script>
+<script src="/static/js/app.js?v=7"></script>
 </body>
 </html>

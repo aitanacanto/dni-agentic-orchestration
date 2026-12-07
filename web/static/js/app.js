@@ -28,28 +28,60 @@
     tesseract: "Tesseract",
   };
 
-  // Configuraciones del experimento (web/traced_graph.py, SYSTEM_MODES).
-  // En D y E el rombo es el planificador y la caja de relectura, la herramienta
-  // que elige; si no incorpora nada, el bucle vuelve al planificador.
+  // Configuraciones del experimento (web/traced_graph.py, SYSTEM_MODES). Lo que
+  // cambia en el grafo de cada una: el texto del rombo y las etiquetas de sus
+  // flechas condicionales, por "origen>destino".
   const SISTEMAS = {
-    A: { nombre: "A, sistema base", politica: "Política", herramienta: "Releer campos",
-         sigue: "", termina: "", recupera: "", norecupera: "" },
-    B: { nombre: "B, apoyo en todos los documentos", politica: "Política B",
-         herramienta: "Releer campos",
-         sigue: "siempre, 1ª vez", termina: "ya releído", recupera: "recupera", norecupera: "no recupera" },
-    C: { nombre: "C, apoyo cuando hace falta", politica: "Política C",
-         herramienta: "Releer campos",
-         sigue: "si falta un campo", termina: "nada que releer", recupera: "recupera", norecupera: "no recupera" },
-    D: { nombre: "D, agente con reglas", politica: "Planificador D",
-         herramienta: "Usar la herramienta",
-         sigue: "elige una herramienta", termina: "terminar", recupera: "incorpora algo",
-         norecupera: "nada que incorporar" },
-    E: { nombre: "E, agente con modelo de lenguaje", politica: "Planificador E",
-         herramienta: "Usar la herramienta",
-         sigue: "elige una herramienta", termina: "terminar", recupera: "incorpora algo",
-         norecupera: "nada que incorporar" },
+    A: {
+      nombre: "A, sistema base",
+      descripcion: "Sin herramientas: lee las dos caras, valida y decide en línea recta. "
+        + "Todos los documentos recorren los mismos nodos.",
+      flechas: {},
+    },
+    B: {
+      nombre: "B, herramientas siempre",
+      descripcion: "Mide la calidad de cada cara y, tras la primera decisión, la política "
+        + "relee siempre nombre, apellidos y sexo, una sola vez: recupera los que faltan y "
+        + "descarta lo releído si ya estaban. Si recupera algo, vuelve a validar y decidir.",
+      decisor: "Política B", regla: "releer siempre, una vez",
+      flechas: { "policy>reread": "1.ª vez", "policy>document_version": "ya releído",
+                 "reread>refresh_fields": "recupera algo",
+                 "reread>document_version": "no recupera nada" },
+    },
+    C: {
+      nombre: "C, regla fija",
+      descripcion: "Como B, pero la política solo relee los campos cuya comprobación quedó "
+        + "sin evaluar porque no se leyeron, y no relee si el anverso no llega al umbral "
+        + "de calidad.",
+      decisor: "Política C", regla: "releer solo lo que falta",
+      flechas: { "policy>reread": "falta un campo", "policy>document_version": "nada que releer",
+                 "reread>refresh_fields": "recupera algo",
+                 "reread>document_version": "no recupera nada" },
+    },
+    D: {
+      nombre: "D, agente con reglas",
+      descripcion: "Tras la primera decisión, un planificador de reglas mira el veredicto "
+        + "provisional y se pone un objetivo: completar las comprobaciones centrales que "
+        + "faltan si sale revisión manual, o comprobar las redundancias si sale válido. "
+        + "Para cumplirlo elige, una a una, qué relectura usar (nombre, sexo, validez o NIF "
+        + "principal), con un máximo de 4 acciones. El veredicto lo sigue decidiendo el "
+        + "modelo de decisión.",
+      decisor: "Planificador D", regla: "reglas",
+      flechas: { "planificar>actuar": "elige una", "planificar>document_version": "terminar",
+                 "actuar>refresh_fields": "incorpora algo",
+                 "actuar>observar": "nada que incorporar" },
+    },
+    E: {
+      nombre: "E, agente con modelo de lenguaje",
+      descripcion: "El mismo bucle que D, pero la relectura la elige un modelo de lenguaje "
+        + "local, que solo ve códigos y estados; si su respuesta no vale, decide el "
+        + "planificador de reglas. El veredicto lo sigue decidiendo el modelo de decisión.",
+      decisor: "Planificador E", regla: "modelo de lenguaje",
+      flechas: { "planificar>actuar": "elige una", "planificar>document_version": "terminar",
+                 "actuar>refresh_fields": "incorpora algo",
+                 "actuar>observar": "nada que incorporar" },
+    },
   };
-  const AGENTE = new Set(["D", "E"]);
 
   // Mismos títulos que NODE_TITLES en web/traced_graph.py.
   const NODE_TITLES = {
@@ -161,7 +193,6 @@
   let currentTaskId       = null;
   let pollTimer           = null;
   let annotationPollTimer = null;
-  let lastEventCount      = 0;
   let nEventsTotal        = 12;
   let currentInforme      = null;
   let currentOcrStats     = null;
@@ -314,8 +345,8 @@
 
   function startPolling() {
     if (pollTimer) clearInterval(pollTimer);
-    lastEventCount = 0;
-    pollTimer = setInterval(pollProgress, 500);
+    startPlayback();
+    pollTimer = setInterval(pollProgress, 250);
   }
 
   async function pollProgress() {
@@ -324,33 +355,14 @@
       const resp = await fetch(`/api/progreso/${currentTaskId}`);
       if (!resp.ok) return;
       const data = await resp.json();
-
       if (data.n_events_total) nEventsTotal = data.n_events_total;
-
-      // Con relectura B y C recorren más nodos de los previstos: la barra no
-      // llega al 100 % hasta que la tarea termina.
-      const finished = data.status === "done";
-      const pct = finished ? 100
-        : Math.min(95, Math.round((data.events.length / nEventsTotal) * 100));
-      updateProgressBar(pct);
-
-      if (progressPct) progressPct.textContent = `${pct} %`;
-      if (progressText) {
-        progressText.textContent = data.current_node
-          ? NODE_TITLES[data.current_node] || data.current_node
-          : data.events.length > 0 ? data.events[data.events.length - 1].title : "Inicializando…";
-      }
-
-      renderEvents(data.events);
-      updateGraph(data.current_node, data.events, finished);
-
+      feedPlayback(data);
       if (data.status === "done") {
         stopPolling();
-        // Un momento con el grafo terminado: se ve qué nodos se usaron.
-        await new Promise((resolve) => setTimeout(resolve, 1500));
-        await loadResult();
+        play.finished = true;   // loadResult llega cuando se haya enseñado todo
       } else if (data.status === "error") {
         stopPolling();
+        resetPlayback();
         showError(data.error || "Error en la verificacion");
       }
     } catch (e) {
@@ -385,109 +397,325 @@
     if (progressPct)  progressPct.textContent  = "0 %";
     if (progressText) progressText.textContent = "Inicializando…";
     if (eventsLog)    eventsLog.innerHTML = "";
-    lastEventCount = 0;
+    resetPlayback();
     currentInforme = null;
   }
 
   // -------------------------------------------------------------------------
-  // Grafo del sistema (pantalla procesando). Cada caja agrupa varios nodos de
-  // src/agentic/graph.py; dentro de la caja se subraya el nodo en curso.
+  // Grafo del sistema (pantalla procesando). Se dibuja con los nodos y las flechas
+  // del grafo que ejecuta el servidor (/api/grafo), así que cada configuración
+  // tiene el suyo. La columna principal es el recorrido normal; a la derecha van
+  // las herramientas y la vuelta a validar.
   // -------------------------------------------------------------------------
 
-  const GRAPH_TOOLS = ["g-quality", "g-policy", "g-reread", "g-refresh"];
-  let graphSistema  = "A";
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const SIDE_NODES = new Set(["reread", "actuar", "refresh_fields"]);
+  const DECISION_NODES = new Set(["policy", "planificar"]);
+  const G = {
+    width: 680, mainX: 190, sideX: 515, mainW: 260, sideW: 250,
+    nodeH: 30, sideH: 46, decisionW: 220, decisionH: 56, gap: 15, top: 34,
+  };
+  const topologyCache = {};
+  let graph = null;  // { sis, topo, pos, nodeEls, edgeEls }
 
-  function graphGroups(sis) {
-    const validar = ["validate", "build_evidence", "decide"];
-    if (AGENTE.has(sis)) {
-      return {
-        "g-quality": ["quality"],
-        "g-lectura": ["read_front", "read_back", "merge", "parse_mrz"],
-        "g-validar": [...validar, "contract"],
-        "g-policy":  ["observar", "planificar"],
-        "g-reread":  ["actuar"],
-        "g-refresh": ["refresh_fields"],
-        "g-cerrar":  ["document_version", "assemble"],
-      };
+  async function loadTopology(sis) {
+    if (!topologyCache[sis]) {
+      const resp = await fetch(`/api/grafo/${sis}`);
+      if (!resp.ok) throw new Error("No se pudo cargar el grafo");
+      topologyCache[sis] = await resp.json();
     }
-    return {
-      "g-quality": ["quality"],
-      "g-lectura": ["read_front", "read_back", "merge", "parse_mrz"],
-      "g-validar": sis === "A" ? validar : [...validar, "contract"],
-      "g-policy":  ["policy"],
-      "g-reread":  ["reread"],
-      "g-refresh": ["refresh_fields"],
-      "g-cerrar":  sis === "A" ? ["document_version", "assemble", "contract"]
-                               : ["document_version", "assemble"],
-    };
+    return topologyCache[sis];
+  }
+
+  function svgEl(tag, attrs, parent) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+
+  // Columna principal: desde el inicio, la flecha que no lleva a una herramienta.
+  // Las herramientas se ponen a la altura del rombo que las elige, y la
+  // actualización de campos, a la altura de validar, adonde vuelve.
+  function layoutGraph(topo) {
+    const next = {};
+    topo.edges.forEach((e) => (next[e.source] = next[e.source] || []).push(e.target));
+    const main = [];
+    let node = (next.__start__ || [])[0];
+    while (node && node !== "__end__" && !main.includes(node)) {
+      main.push(node);
+      node = (next[node] || []).find((t) => !SIDE_NODES.has(t) && !main.includes(t));
+    }
+
+    const pos = {};
+    let y = G.top;
+    // Sin herramientas (A) la columna va centrada.
+    const mainX = topo.nodes.some(({ id }) => SIDE_NODES.has(id)) ? G.mainX : G.width / 2;
+    main.forEach((n) => {
+      const decision = DECISION_NODES.has(n);
+      const w = decision ? G.decisionW : G.mainW;
+      const h = decision ? G.decisionH : G.nodeH;
+      pos[n] = { x: mainX, y, w, h, side: false, decision };
+      y += h + G.gap;
+    });
+    topo.nodes.forEach(({ id }) => {
+      if (pos[id]) return;
+      const anchor = id === "refresh_fields" ? "validate"
+        : main.find((m) => DECISION_NODES.has(m) && (next[m] || []).includes(id));
+      const ref = pos[anchor] || pos[main[main.length - 1]];
+      pos[id] = { x: G.sideX, y: ref.y + (ref.h - G.sideH) / 2, w: G.sideW, h: G.sideH,
+                  side: true, decision: false };
+    });
+    const last = pos[main[main.length - 1]];
+    return { pos, main, height: last.y + last.h + 46 };
+  }
+
+  // Trazado de una flecha según dónde están sus dos nodos. Devuelve el camino y
+  // dónde va su etiqueta.
+  function routeEdge(a, b) {
+    const midY = (n) => n.y + n.h / 2;
+    const left = (n) => n.x - n.w / 2;
+    const right = (n) => n.x + n.w / 2;
+    if (a.side === b.side) {
+      if (b.y > a.y) {   // hacia abajo, en la misma columna
+        return { d: `M ${a.x} ${a.y + a.h} V ${b.y - 3}`,
+                 lx: a.x + 10, ly: (a.y + a.h + b.y) / 2 + 4, anchor: "start" };
+      }
+      return { d: `M ${a.x} ${a.y} V ${b.y + b.h + 3}`,   // hacia arriba (herramientas)
+               lx: a.x + 10, ly: (a.y + b.y + b.h) / 2 + 4, anchor: "start" };
+    }
+    if (Math.abs(midY(a) - midY(b)) < 1) {   // a la misma altura
+      const toRight = !a.side;
+      const x1 = toRight ? right(a) : left(a);
+      const x2 = toRight ? left(b) - 3 : right(b) + 3;
+      return { d: `M ${x1} ${midY(a)} H ${x2}`,
+               lx: (x1 + x2) / 2, ly: midY(a) - 8, anchor: "middle" };
+    }
+    // De una herramienta a la columna principal, más arriba o más abajo.
+    const sx = left(a) + 26;
+    const sy = b.y < a.y ? a.y : a.y + a.h;
+    return { d: `M ${sx} ${sy} V ${midY(b)} H ${right(b) + 3}`,
+             lx: sx + 8, ly: midY(b) + 4, anchor: "start" };
+  }
+
+  function drawGraph(sis, topo, host) {
+    const { pos, main, height } = layoutGraph(topo);
+    const cfg = SISTEMAS[sis];
+    const svg = svgEl("svg", { viewBox: `0 0 ${G.width} ${height}`, width: G.width,
+                               height, class: "g-svg", role: "img",
+                               "aria-label": `Grafo de la configuración ${sis}` }, host);
+    const defs = svgEl("defs", {}, svg);
+    ["base", "walked", "current"].forEach((kind) => {
+      const marker = svgEl("marker", { id: `g-head-${kind}`, viewBox: "0 0 8 8", refX: 6,
+                                       refY: 4, markerWidth: 8, markerHeight: 8,
+                                       markerUnits: "userSpaceOnUse",
+                                       orient: "auto-start-reverse" }, defs);
+      svgEl("path", { d: "M 0 0 L 8 4 L 0 8 Z", class: `g-head g-head-${kind}` }, marker);
+    });
+
+    const edgeLayer = svgEl("g", { class: "g-edges" }, svg);
+    const nodeLayer = svgEl("g", { class: "g-nodes" }, svg);
+    const edgeEls = {};
+    const first = pos[main[0]];
+    const last = pos[main[main.length - 1]];
+
+    topo.edges.forEach((e) => {
+      const key = `${e.source}>${e.target}`;
+      let route;
+      if (e.source === "__start__") {
+        svgEl("circle", { cx: first.x, cy: first.y - 20, r: 5, class: "g-terminal" }, edgeLayer);
+        route = { d: `M ${first.x} ${first.y - 15} V ${first.y - 3}` };
+      } else if (e.target === "__end__") {
+        svgEl("circle", { cx: last.x, cy: last.y + last.h + 24, r: 6,
+                          class: "g-terminal g-terminal-end" }, edgeLayer);
+        route = { d: `M ${last.x} ${last.y + last.h} V ${last.y + last.h + 15}` };
+      } else {
+        route = routeEdge(pos[e.source], pos[e.target]);
+      }
+      const path = svgEl("path", { d: route.d, class: "g-edge" + (e.conditional ? " is-conditional" : ""),
+                                   "marker-end": "url(#g-head-base)" }, edgeLayer);
+      const label = cfg.flechas[key];
+      if (label && route.lx != null) {
+        const text = svgEl("text", { x: route.lx, y: route.ly, class: "g-edge-label",
+                                     "text-anchor": route.anchor }, edgeLayer);
+        text.textContent = label;
+      }
+      edgeEls[key] = path;
+    });
+
+    const nodeEls = {};
+    topo.nodes.forEach(({ id, title }) => {
+      const p = pos[id];
+      const g = svgEl("g", { class: "gn" + (p.side ? " is-side" : "") + (p.decision ? " is-decision" : ""),
+                             "data-node": id }, nodeLayer);
+      const tip = svgEl("title", {}, g);
+      tip.textContent = id;
+      if (p.decision) {
+        const { x, y, w, h } = p;
+        svgEl("polygon", { class: "gn-shape",
+                           points: `${x},${y} ${x + w / 2},${y + h / 2} ${x},${y + h} ${x - w / 2},${y + h / 2}` }, g);
+        const t = svgEl("text", { x, y: y + h / 2 - 3, class: "gn-title", "text-anchor": "middle" }, g);
+        t.textContent = cfg.decisor || title;
+        const s = svgEl("text", { x, y: y + h / 2 + 12, class: "gn-rule", "text-anchor": "middle" }, g);
+        s.textContent = cfg.regla || "";
+      } else {
+        svgEl("rect", { class: "gn-shape", x: p.x - p.w / 2, y: p.y, width: p.w, height: p.h, rx: 9 }, g);
+        // En las herramientas, el título sube para dejar sitio a lo que hicieron.
+        const titleY = p.side ? p.y + 19 : p.y + p.h / 2 + 4.5;
+        const t = svgEl("text", { x: p.x - p.w / 2 + 14, y: titleY, class: "gn-title" }, g);
+        t.textContent = id === "actuar" ? "Usar una herramienta" : title;
+        const code = svgEl("text", { x: p.x + p.w / 2 - 12, y: titleY - 0.5, class: "gn-code",
+                                     "text-anchor": "end" }, g);
+        code.textContent = id;
+        if (p.side) svgEl("text", { x: p.x - p.w / 2 + 14, y: p.y + 36, class: "gn-note" }, g);
+      }
+      const badge = svgEl("g", { class: "gn-badge hidden" }, g);
+      const bx = p.decision ? p.x - p.w / 2 + 22 : p.x + p.w / 2;
+      svgEl("rect", { x: bx - 13, y: p.y - 9, width: 26, height: 17, rx: 8.5 }, badge);
+      svgEl("text", { x: bx, y: p.y + 3.5, "text-anchor": "middle" }, badge);
+      nodeEls[id] = g;
+    });
+
+    return { sis, topo, pos, nodeEls, edgeEls };
   }
 
   function renderGraph(sis) {
-    graphSistema = sis;
-    const cfg = SISTEMAS[sis];
-    $("#graph-title").textContent    = `Grafo de la configuración ${sis}`;
-    $("#g-policy-title").textContent = cfg.politica;
-    $("#g-reread-title").textContent = cfg.herramienta;
-    ["sigue", "termina", "recupera", "norecupera"].forEach((k) => {
-      $(`#g-label-${k}`).textContent = cfg[k];
-    });
-    $("#graph-host").classList.toggle("is-base", sis === "A");
-    // D y E: sin nada que incorporar se vuelve al planificador, no se cierra.
-    const agente = AGENTE.has(sis);
-    $$(".g-arrow-loop").forEach((el) => el.classList.toggle("hidden", !agente));
-    $$(".g-arrow-close").forEach((el) => el.classList.toggle("hidden", agente));
-    Object.assign($("#g-label-norecupera").style, agente
-      ? { left: "296px", top: "392px", width: "128px", textAlign: "center" }
-      : { left: "552px", top: "429px", width: "96px", textAlign: "" });
-
-    for (const [id, members] of Object.entries(graphGroups(sis))) {
-      const subs = document.querySelector(`#${id} .g-subs`);
-      subs.innerHTML = "";
-      if (sis === "A" && GRAPH_TOOLS.includes(id)) {
-        subs.textContent = "no se usa en A";
-        continue;
-      }
-      members.forEach((node, i) => {
-        const span = document.createElement("span");
-        span.className    = "g-sub";
-        span.dataset.node = node;
-        span.textContent  = node + (i < members.length - 1 ? " › " : "");
-        subs.appendChild(span);
-      });
-    }
-    updateGraph(null, [], false);
+    $("#graph-title").textContent = `Grafo de la configuración ${sis}`;
+    $("#graph-desc").textContent = SISTEMAS[sis].descripcion;
+    const host = $("#graph-host");
+    host.innerHTML = "";
+    graph = null;
+    loadTopology(sis)
+      .then((topo) => {
+        graph = drawGraph(sis, topo, host);
+        updateGraph();
+      })
+      .catch(() => { host.textContent = "No se ha podido dibujar el grafo."; });
   }
 
-  function updateGraph(current, events, finished) {
-    const done = new Set(events.map((ev) => ev.step));
-    for (const [id, members] of Object.entries(graphGroups(graphSistema))) {
-      let state = "";
-      if (graphSistema === "A" && GRAPH_TOOLS.includes(id)) state = "is-na";
-      else if (current && members.includes(current))        state = "is-current";
-      else if (members.some((m) => done.has(m)))             state = "is-done";
-      else if (finished)                                     state = "is-skipped";
+  // Pinta en el grafo lo que lleva enseñado la reproducción (play).
+  function updateGraph() {
+    if (!graph) return;
+    const visits = {};
+    play.shown.forEach((ev) => { visits[ev.step] = (visits[ev.step] || 0) + 1; });
+    const current = play.current ? play.current.step : play.queue.length ? null : play.serverCurrent;
+    const lastShown = play.shown.length ? play.shown[play.shown.length - 1].step : "__start__";
 
-      const box = document.getElementById(id);
-      box.classList.remove("is-current", "is-done", "is-skipped", "is-na");
-      if (state) box.classList.add(state);
-      box.querySelectorAll(".g-sub").forEach((span) => {
-        span.classList.toggle("is-current", span.dataset.node === current);
-        span.classList.toggle("is-done", done.has(span.dataset.node));
-      });
+    const walked = new Set(["__start__>" + (play.shown[0] || {}).step]);
+    for (let i = 1; i < play.shown.length; i++) {
+      walked.add(`${play.shown[i - 1].step}>${play.shown[i].step}`);
+    }
+    if (play.done) walked.add(`${lastShown}>__end__`);
+    const currentEdge = current ? `${lastShown}>${current}` : null;
+
+    for (const [key, path] of Object.entries(graph.edgeEls)) {
+      const kind = key === currentEdge ? "current" : walked.has(key) ? "walked" : "base";
+      path.classList.toggle("is-walked", kind === "walked");
+      path.classList.toggle("is-current", kind === "current");
+      path.setAttribute("marker-end", `url(#g-head-${kind})`);
+    }
+
+    for (const [id, g] of Object.entries(graph.nodeEls)) {
+      const state = id === current ? "is-current"
+        : visits[id] ? "is-done"
+        : play.done ? "is-skipped" : "";
+      g.classList.remove("is-current", "is-done", "is-skipped");
+      if (state) g.classList.add(state);
+
+      const n = visits[id] || 0;
+      const badge = g.querySelector(".gn-badge");
+      badge.classList.toggle("hidden", n < 2);
+      badge.querySelector("text").textContent = `×${n}`;
+
+      const lastEv = [...play.shown].reverse().find((ev) => ev.step === id);
+      const shownEv = play.current && play.current.step === id ? play.current : lastEv;
+      g.querySelector("title").textContent = shownEv ? `${id}: ${shownEv.summary || ""}` : id;
+      const note = g.querySelector(".gn-note");
+      if (note) note.textContent = shownEv ? sideNote(id, shownEv) : "";
+    }
+  }
+
+  // Lo que se escribe debajo de una herramienta: cuál usó el agente y qué leyó.
+  function sideNote(id, ev) {
+    let text = ev.summary || "";
+    if (id === "actuar") text = `${ev.title}: ${text}`;
+    return text.length > 40 ? text.slice(0, 39) + "…" : text;
+  }
+
+  // -------------------------------------------------------------------------
+  // Reproducción del recorrido. El servidor avisa de cada nodo, pero mientras
+  // corre el OCR tarda en contestar y, después, los demás nodos duran
+  // milisegundos: sin esto la página saltaría del reverso al final. Cada evento
+  // se enseña en orden, con una pausa mínima; su duración real va en la tarjeta.
+  // -------------------------------------------------------------------------
+
+  const MIN_DWELL_MS = 420;
+  const play = {
+    timer: null, queue: [], shown: [], current: null, since: 0, received: 0,
+    serverCurrent: null, phase: null, finished: false, done: false,
+  };
+
+  function resetPlayback() {
+    if (play.timer) clearInterval(play.timer);
+    Object.assign(play, { timer: null, queue: [], shown: [], current: null, since: 0,
+                          received: 0, serverCurrent: null, phase: null,
+                          finished: false, done: false });
+  }
+
+  function startPlayback() {
+    resetPlayback();
+    play.timer = setInterval(playbackTick, 70);
+  }
+
+  function feedPlayback(data) {
+    play.serverCurrent = data.current_node;
+    play.phase = data.phase;
+    play.queue.push(...data.events.slice(play.received));
+    play.received = data.events.length;
+  }
+
+  function playbackTick() {
+    const now = performance.now();
+    if (play.current && now - play.since >= MIN_DWELL_MS) {
+      play.shown.push(play.current);
+      eventsLog.prepend(buildEventCard(play.current));
+      play.current = null;
+    }
+    if (!play.current && play.queue.length) {
+      play.current = play.queue.shift();
+      play.since = now;
+    }
+    if (!play.current && !play.queue.length && play.finished && !play.done) {
+      play.done = true;
+      clearInterval(play.timer);
+      play.timer = null;
+      // Un momento con el grafo terminado: se ve qué nodos se usaron.
+      setTimeout(loadResult, 1500);
+    }
+    updateProgress();
+    updateGraph();
+  }
+
+  function updateProgress() {
+    const pct = play.done ? 100
+      : Math.min(95, Math.round((play.shown.length / nEventsTotal) * 100));
+    updateProgressBar(pct);
+    if (progressPct) progressPct.textContent = `${pct} %`;
+    if (!progressText) return;
+    if (play.current) {
+      progressText.textContent = play.current.title;
+    } else if (play.phase === "cargando_modelo") {
+      progressText.textContent = "Cargando el modelo de lectura (solo la primera vez)…";
+    } else if (play.serverCurrent && !play.queue.length) {
+      progressText.textContent = NODE_TITLES[play.serverCurrent] || play.serverCurrent;
+    } else if (play.done) {
+      progressText.textContent = "Recorrido terminado";
     }
   }
 
   // -------------------------------------------------------------------------
-  // Renderizado de eventos estructurados (pantalla procesando)
+  // Tarjeta de cada paso (pantalla procesando), la más reciente arriba
   // -------------------------------------------------------------------------
-
-  function renderEvents(events) {
-    if (!eventsLog || !events) return;
-    // El paso más reciente va arriba.
-    const newEvents = events.slice(lastEventCount);
-    newEvents.forEach((ev) => eventsLog.prepend(buildEventCard(ev)));
-    if (newEvents.length > 0) lastEventCount = events.length;
-  }
 
   function buildEventCard(ev) {
     const card = document.createElement("div");
@@ -1062,12 +1290,12 @@
   function resetAll() {
     closeLightbox();
     stopPolling();
+    resetPlayback();
     if (annotationPollTimer) { clearInterval(annotationPollTimer); annotationPollTimer = null; }
 
     currentTaskId   = null;
     currentInforme  = null;
     currentOcrStats = null;
-    lastEventCount  = 0;
     files = { anverso: null, reverso: null };
 
     previewAnverso.src = ""; previewAnverso.classList.add("hidden");

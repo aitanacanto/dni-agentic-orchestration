@@ -276,6 +276,11 @@ button, select, input { font: inherit; }
   max-width: 54ch;
   font-size: 16px;
 }
+.lead-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+}
 
 /* Zonas de subida: borde discontinuo mientras falta la imagen,
    verde y continuo cuando ya está */
@@ -412,7 +417,7 @@ button, select, input { font: inherit; }
 }
 .drop-change { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Configuración del sistema (A, B, C) */
+/* Configuración del sistema (A a E) */
 .config-field {
   margin: 0;
   padding: 0;
@@ -426,6 +431,13 @@ button, select, input { font: inherit; }
   font-weight: 600;
   font-variation-settings: "opsz" 10;
   font-size: 21px;
+}
+.config-hint {
+  margin: 0 0 14px;
+  max-width: 72ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 .config-grid {
   display: grid;
@@ -622,6 +634,26 @@ button, select, input { font: inherit; }
 .lg-pending { width: 8px; height: 8px; border: 1px solid var(--line-strong); }
 .lg-skip    { width: 14px; height: 0; border-radius: 0; border-top: 1px dashed var(--line-strong); }
 
+.lg-path   { width: 16px; height: 0; border-radius: 0; border-top: 2px solid var(--accent); }
+.lg-badge {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.graph-desc {
+  margin: 0;
+  max-width: 72ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 .graph-panel {
   padding: 16px;
   border: 1px solid var(--line);
@@ -632,101 +664,79 @@ button, select, input { font: inherit; }
   overflow-x: auto;
 }
 .graph-host {
-  position: relative;
   width: 680px;
-  height: 532px;
+  min-height: 200px;
   margin: 0 auto;
+  color: var(--muted);
 }
+.g-svg { display: block; overflow: visible; }
 
-.g-arrow {
-  position: absolute;
-  overflow: visible;
+/* Flechas: discontinuas las condicionales; el recorrido, con el color de acento */
+.g-edge {
   fill: none;
   stroke: var(--line-strong);
-  stroke-width: 2;
-  stroke-linecap: round;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transition: stroke 0.3s, stroke-width 0.3s;
+}
+.g-edge.is-conditional { stroke-dasharray: 5 4; }
+.g-edge.is-walked { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: none; }
+.g-edge.is-current {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 7 5;
+  animation: gFlow 0.7s linear infinite;
+}
+.g-head-base    { fill: var(--line-strong); }
+.g-head-walked,
+.g-head-current { fill: var(--accent); }
+.g-edge-label {
+  font-size: 11.5px;
+  fill: var(--muted);
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 4px;
   stroke-linejoin: round;
 }
-.g-head { fill: var(--line-strong); stroke: none; }
-.graph-host.is-base .g-arrow-tool { stroke: var(--line); stroke-dasharray: 5 6; }
-.graph-host.is-base .g-arrow-tool .g-head { fill: var(--line); }
+.g-terminal { fill: var(--line-strong); }
+.g-terminal-end { fill: var(--panel); stroke: var(--line-strong); stroke-width: 3; }
 
-.g-node {
-  position: absolute;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  padding: 8px 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surf);
-  color: var(--muted);
-  transition: background 0.4s, box-shadow 0.4s, color 0.4s;
+/* Nodos */
+.gn-shape {
+  fill: var(--surf);
+  stroke: var(--line);
+  stroke-width: 1.2;
+  transition: fill 0.3s, stroke 0.3s;
 }
-.g-body { font-size: 15px; line-height: 18px; }
-.g-title { font-weight: 500; }
-.g-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 8px;
-  vertical-align: 1px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
+.gn.is-decision .gn-shape { fill: var(--surf-2); }
+.gn-title { font-size: 13.5px; font-weight: 500; fill: var(--muted); }
+.gn-code  { font-family: var(--font-mono); font-size: 10.5px; fill: var(--muted); opacity: 0.75; }
+.gn-rule  { font-family: var(--font-mono); font-size: 10.5px; fill: var(--muted); }
+.gn-note  { font-size: 11.5px; fill: var(--text); font-style: italic; }
+
+.gn.is-done .gn-shape  { stroke: var(--line-strong); }
+.gn.is-done .gn-title  { fill: var(--text); }
+.gn.is-current .gn-shape {
+  fill: var(--accent);
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 6px var(--ring));
 }
-.g-subs {
+.gn.is-current .gn-title,
+.gn.is-current .gn-code,
+.gn.is-current .gn-rule { fill: var(--accent-ink); opacity: 1; }
+.gn.is-skipped .gn-shape { fill: transparent; stroke: var(--line-strong); stroke-dasharray: 4 4; }
+.gn.is-skipped .gn-title { opacity: 0.7; }
+
+.gn-badge rect { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
+.gn-badge text {
   font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 17px;
-}
-.g-sub { opacity: 0.6; }
-.g-sub.is-done { opacity: 1; }
-.g-sub.is-current {
-  opacity: 1;
+  font-size: 10.5px;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  fill: var(--accent-ink);
 }
+.gn-badge.hidden { display: none; }
 
-.g-node.is-done { border-color: var(--line-strong); color: var(--text); }
-.g-node.is-done .g-dot { background: var(--text); border-color: var(--text); }
-.g-node.is-current {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 0 0 6px var(--ring);
-}
-.g-node.is-current .g-dot { background: var(--accent-ink); border-color: var(--accent-ink); }
-.g-node.is-skipped,
-.g-node.is-na {
-  border-style: dashed;
-  border-color: var(--line-strong);
-  background: transparent;
-}
-
-/* La política es un rombo: sin borde, solo relleno */
-.g-policy {
-  justify-content: center;
-  padding: 8px 36px;
-  border: 0;
-  border-radius: 0;
-  text-align: center;
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  background: var(--surf-2);
-}
-.g-policy .g-body { font-size: 14px; line-height: 17px; }
-.g-policy .g-subs { font-size: 11px; }
-.g-policy.is-done { color: var(--text); background: var(--surf-2); }
-.g-policy.is-current { background: var(--accent); box-shadow: none; }
-.g-policy.is-skipped,
-.g-policy.is-na { background: var(--bg); }
-
-.g-label {
-  position: absolute;
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--muted);
-}
+@keyframes gFlow { to { stroke-dashoffset: -12; } }
 
 .events-section {
   display: flex;

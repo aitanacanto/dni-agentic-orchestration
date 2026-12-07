@@ -45,7 +45,41 @@ class TestRegistro:
             assert f'name="sistema" value="{s}"' in html, s
         assert 'value="E" disabled' in html and "Necesita el modelo local" in html
         js = (STATIC / "js" / "app.js").read_text(encoding="utf-8")
-        assert all(re.search(rf"^\s+{s}: {{ nombre:", js, re.M) for s in T.SYSTEM_MODES)
+        assert all(re.search(rf"^\s+{s}: {{\s+nombre:", js, re.M) for s in T.SYSTEM_MODES)
+
+
+class TestTopologia:
+    """El grafo que dibuja la web es el que compila el servidor para cada sistema."""
+
+    @staticmethod
+    def _edges(system: str) -> set[tuple[str, str, bool]]:
+        """Flechas del grafo de un sistema, con si son condicionales."""
+        topo = T.graph_topology(system)
+        return {(e["source"], e["target"], e["conditional"]) for e in topo["edges"]}
+
+    def test_a_is_a_straight_line_without_tools(self) -> None:
+        nodes = {n["id"] for n in T.graph_topology("A")["nodes"]}
+        assert not nodes & {"quality", "policy", "reread", "observar", "actuar"}
+        assert not any(cond for _, _, cond in self._edges("A"))
+
+    def test_b_and_c_reread_after_the_policy_and_go_back_to_validate(self) -> None:
+        for system in "BC":
+            edges = self._edges(system)
+            assert ("policy", "reread", True) in edges
+            assert ("reread", "refresh_fields", True) in edges
+            assert ("refresh_fields", "validate", False) in edges
+
+    def test_d_and_e_loop_through_the_planner(self) -> None:
+        for system in "DE":
+            edges = self._edges(system)
+            assert ("observar", "planificar", False) in edges
+            assert ("planificar", "actuar", True) in edges
+            assert ("actuar", "observar", True) in edges
+
+    def test_every_node_has_its_title(self) -> None:
+        for system in T.SYSTEM_MODES:
+            for node in T.graph_topology(system)["nodes"]:
+                assert node["title"] == T.NODE_TITLES[node["id"]], node
 
 
 def _obs():
@@ -131,6 +165,11 @@ def test_server_lists_the_systems_and_e_needs_the_model(client) -> None:
     assert all(data[s]["disponible"] for s in "ABCD")
     assert data["E"] == {"disponible": False, "nota": "necesita el modelo local",
                          "motivo": "no hay servidor del modelo configurado (DVA_LLM_URL)"}
+
+
+def test_server_gives_the_graph_of_each_system(client) -> None:
+    assert client.get("/api/grafo/B").json() == T.graph_topology("B")
+    assert client.get("/api/grafo/X").status_code == 404
 
 
 def test_server_rejects_e_without_the_model_with_a_clear_message(client) -> None:

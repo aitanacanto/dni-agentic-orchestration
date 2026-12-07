@@ -13,6 +13,8 @@ import os
 import urllib.request
 from collections.abc import Callable
 from datetime import datetime
+from functools import cache
+from types import SimpleNamespace
 
 from src.agentic.graph import (
     AGENT_CHAIN,
@@ -222,6 +224,25 @@ def _summary(node: str, note: str, state: dict) -> str:
     for field, label in _FIELD_LABELS.items():
         note = note.replace(field, label)
     return _upper_first(note)
+
+
+@cache
+def graph_topology(system: str) -> dict:
+    """Nodos y flechas del grafo compilado del sistema, tal como los recorre LangGraph.
+
+    Se construye con un pipeline vacío: para la forma del grafo no hace falta el OCR.
+    """
+    from src.decision.decision_model import DecisionModel
+
+    empty_pipeline = SimpleNamespace(ocr=SimpleNamespace(_ocr=None),
+                                     decision_model=DecisionModel())
+    graph = GraphRunner.for_system(WEB_SYSTEMS[system], empty_pipeline).app.get_graph()
+    nodes = [n for n in graph.nodes if not n.startswith("__")]
+    edges = [{"source": e.source, "target": e.target, "conditional": bool(e.conditional)}
+             for e in graph.edges]
+    return {"system": system, "mode": SYSTEM_MODES[system],
+            "nodes": [{"id": n, "title": NODE_TITLES.get(n, n)} for n in nodes],
+            "edges": edges}
 
 
 LLM_NOTE = "necesita el modelo local"
