@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Jost:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/static/css/styles.css?v=7">
+  <link rel="stylesheet" href="/static/css/styles.css?v=9">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 </head>
 <body>
@@ -61,7 +61,7 @@
         <div class="drop-zone-done">
           <img class="preview hidden" id="preview-anverso" alt="Anverso subido">
           <span class="drop-ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Anverso subido</span>
-          <span class="drop-file"><span class="drop-filename" id="filename-anverso"></span><span class="drop-change">Cambiar imagen</span></span>
+          <span class="drop-file"><span class="drop-filename" id="filename-anverso"></span><span class="drop-change">Cambiar imagen</span><button type="button" class="drop-adjust">Ajustar recorte</button></span>
         </div>
       </div>
 
@@ -86,7 +86,7 @@
         <div class="drop-zone-done">
           <img class="preview hidden" id="preview-reverso" alt="Reverso subido">
           <span class="drop-ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Reverso subido</span>
-          <span class="drop-file"><span class="drop-filename" id="filename-reverso"></span><span class="drop-change">Cambiar imagen</span></span>
+          <span class="drop-file"><span class="drop-filename" id="filename-reverso"></span><span class="drop-change">Cambiar imagen</span><button type="button" class="drop-adjust">Ajustar recorte</button></span>
         </div>
       </div>
     </section>
@@ -397,6 +397,37 @@
   <span>Trabajo Fin de Grado, Aitana Cantó</span>
 </footer>
 
+<!-- Recorte de la tarjeta: cuatro esquinas que se arrastran (web/card_crop.py) -->
+<div class="crop-modal" id="crop-modal" role="dialog" aria-modal="true" aria-labelledby="crop-title" hidden>
+  <div class="crop-dialog">
+    <div class="crop-head">
+      <h2 class="crop-title" id="crop-title">Recorta el anverso</h2>
+      <button type="button" class="crop-close" id="crop-close" aria-label="Cancelar">&times;</button>
+    </div>
+    <p class="crop-hint" id="crop-hint" aria-live="polite"></p>
+    <div class="crop-area">
+      <div class="crop-stage" id="crop-stage">
+        <img class="crop-img" id="crop-img" alt="Foto subida">
+        <svg class="crop-svg" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+          <path class="crop-shade" id="crop-shade" fill-rule="evenodd"/>
+          <polygon class="crop-poly" id="crop-poly"/>
+          <line class="crop-top" id="crop-top"/>
+        </svg>
+        <span class="crop-top-label" id="crop-top-label">arriba</span>
+      <button type="button" class="crop-handle" aria-label="Esquina 1 del DNI"></button>
+      <button type="button" class="crop-handle" aria-label="Esquina 2 del DNI"></button>
+      <button type="button" class="crop-handle" aria-label="Esquina 3 del DNI"></button>
+      <button type="button" class="crop-handle" aria-label="Esquina 4 del DNI"></button>
+      </div>
+    </div>
+    <div class="crop-actions">
+      <button type="button" class="btn btn-secondary" id="crop-rotate">Girar</button>
+      <button type="button" class="btn btn-secondary" id="crop-whole">Usar la foto entera</button>
+      <button type="button" class="btn btn-primary" id="crop-apply">Recortar</button>
+    </div>
+  </div>
+</div>
+
 <div class="lightbox" id="lightbox" hidden>
   <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar">&times;</button>
   <div class="lightbox-content">
@@ -405,6 +436,6 @@
   </div>
 </div>
 
-<script src="/static/js/app.js?v=7"></script>
+<script src="/static/js/app.js?v=9"></script>
 </body>
 </html>

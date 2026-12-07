@@ -8,6 +8,7 @@ primera validación no espere al modelo.
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import shutil
 import sys
@@ -26,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import uvicorn
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from src.decision.decision_model import DecisionModel
@@ -35,6 +36,7 @@ from src.mrz.td1_parser import mrz_full_year
 from src.pipeline.document_pipeline import DocumentPipeline
 from src.schemas import MRZTD1, Decision, DocumentEvidence, ValidationResult
 from web.annotators import annotate_image_with_words
+from web.card_crop import detect_card, encode_jpeg, load_image, warp_card
 from web.traced_graph import (
     EXPECTED_NODES,
     LLM_NOTE,
@@ -329,6 +331,43 @@ async def grafo(sistema: str) -> dict:
     if sistema not in SYSTEM_MODES:
         raise HTTPException(status_code=404, detail=f"Sistema no válido: '{sistema}'")
     return graph_topology(sistema)
+
+
+def _read_photo(data: bytes):
+    """La foto subida, o 400 si no es una imagen que se pueda abrir."""
+    try:
+        return load_image(data)
+    except Exception as exc:
+        raise HTTPException(status_code=400,
+                            detail="No se ha podido abrir la imagen (prueba con JPG o PNG)") from exc
+
+
+@app.post("/api/tarjeta/esquinas")
+async def tarjeta_esquinas(imagen: UploadFile = File(...)) -> dict:
+    """Dónde está el DNI en una foto: cuatro esquinas en fracciones de la imagen."""
+    image = _read_photo(await imagen.read())
+    corners = await asyncio.to_thread(detect_card, image)
+    h, w = image.shape[:2]
+    return {"detectada": corners is not None,
+            "esquinas": None if corners is None else corners.round(4).tolist(),
+            "ancho": w, "alto": h}
+
+
+@app.post("/api/tarjeta/recorte")
+async def tarjeta_recorte(imagen: UploadFile = File(...), esquinas: str = Form(...)) -> Response:
+    """La tarjeta enderezada a partir de sus cuatro esquinas, en JPEG."""
+    try:
+        corners = json.loads(esquinas)
+        valid = (len(corners) == 4
+                 and all(len(c) == 2 and all(0 <= float(v) <= 1 for v in c) for c in corners))
+    except (ValueError, TypeError):
+        valid = False
+    if not valid:
+        raise HTTPException(status_code=400,
+                            detail="Las esquinas son cuatro pares [x, y] entre 0 y 1")
+    image = _read_photo(await imagen.read())
+    card = await asyncio.to_thread(warp_card, image, corners)
+    return Response(content=encode_jpeg(card), media_type="image/jpeg")
 
 
 @app.post("/api/verificar")

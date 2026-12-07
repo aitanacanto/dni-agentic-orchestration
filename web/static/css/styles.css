@@ -416,6 +416,136 @@ button, select, input { font: inherit; }
   color: var(--muted);
 }
 .drop-change { text-decoration: underline; text-underline-offset: 3px; }
+.drop-adjust {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ================================================================
+   Recorte de la tarjeta: la foto con las cuatro esquinas encima
+   ================================================================ */
+
+.crop-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--overlay);
+}
+.crop-modal[hidden] { display: none; }
+
+.crop-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(920px, 100%);
+  max-height: 100%;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.crop-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.crop-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "opsz" 10;
+  font-size: 24px;
+}
+.crop-close {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surf);
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.crop-hint { margin: 0; font-size: 15px; color: var(--muted); }
+
+.crop-area { display: flex; justify-content: center; min-height: 0; }
+.crop-stage {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.crop-img {
+  display: block;
+  max-width: 100%;
+  max-height: 62vh;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.crop-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.crop-shade { fill: rgba(0, 0, 0, 0.45); }
+.crop-poly {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.crop-top {
+  stroke: #F2C14E;
+  stroke-width: 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.crop-top-label {
+  position: absolute;
+  transform: translate(-50%, -140%);
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #F2C14E;
+  color: #1F1A16;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  pointer-events: none;
+}
+/* Esquinas grandes para el dedo; el punto se ve pequeño en el centro */
+.crop-handle {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.crop-handle::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 3px solid #FFFFFF;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+.crop-handle.is-dragging { cursor: grabbing; }
+.crop-handle.is-dragging::after,
+.crop-handle:focus-visible::after { background: #F2C14E; }
+
+.crop-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.crop-actions .btn { min-height: 46px; padding: 0 24px; }
 
 /* Configuración del sistema (A a E) */
 .config-field {
@@ -1551,6 +1681,10 @@ button, select, input { font: inherit; }
   .upload-actions, .upload-actions .btn { width: 100%; }
   .verification-message { padding-left: 0; }
   .legend-hint { margin-left: 0; width: 100%; }
+  .crop-modal { padding: 0; }
+  .crop-dialog { height: 100%; border-radius: 0; padding: 16px; }
+  .crop-img { max-height: 58vh; }
+  .crop-actions .btn { flex: 1 1 auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

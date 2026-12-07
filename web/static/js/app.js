@@ -236,7 +236,7 @@
   }
 
   // --- Upload ---
-  function setupDropZone(zone, input, preview, side) {
+  function setupDropZone(zone, input, side) {
     zone.addEventListener("click", () => input.click());
     zone.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
@@ -253,30 +253,202 @@
       e.preventDefault();
       zone.classList.remove("drag-over");
       const file = e.dataTransfer.files[0];
-      if (file) handleFile(file, side, preview);
+      if (file) handleFile(file, side);
     });
     input.addEventListener("change", () => {
-      if (input.files[0]) handleFile(input.files[0], side, preview);
+      if (input.files[0]) handleFile(input.files[0], side);
+      input.value = "";   // para que volver a elegir la misma foto también cuente
     });
+
+    // "Ajustar recorte" vive dentro de la zona: que no abra el selector de archivos.
+    const adjust = zone.querySelector(".drop-adjust");
+    adjust.addEventListener("click", (e) => { e.stopPropagation(); reopenCropper(side); });
+    adjust.addEventListener("keydown", (e) => e.stopPropagation());
   }
 
-  function handleFile(file, side, preview) {
+  async function handleFile(file, side) {
     if (!file.type.startsWith("image/")) {
       showUploadError("Solo se admiten archivos de imagen (JPG, PNG, etc.)");
       return;
     }
     hideUploadError();
+    uploadStatus.textContent = "Buscando el DNI en la foto…";
+    let info;
+    try {
+      info = await detectCorners(file);
+    } catch (e) {
+      showUploadError(e.message);
+      updateVerifyButton();
+      return;
+    }
+    originals[side] = { file, info };
+    lastCorners[side] = null;
+    if (looksCropped(info)) setSideFile(side, file, file.name);
+    else openCropper(side, file, info.detectada ? info.esquinas : DEFAULT_CORNERS, info.detectada);
+  }
+
+  function setSideFile(side, file, label) {
     files[side] = file;
-    $(`#filename-${side}`).textContent = file.name;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      preview.src = e.target.result;
-      preview.classList.remove("hidden");
-      (side === "anverso" ? zoneAnverso : zoneReverso).classList.add("has-file");
-    };
-    reader.readAsDataURL(file);
+    $(`#filename-${side}`).textContent = label;
+    const preview = side === "anverso" ? previewAnverso : previewReverso;
+    if (preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
+    preview.src = URL.createObjectURL(file);
+    preview.classList.remove("hidden");
+    (side === "anverso" ? zoneAnverso : zoneReverso).classList.add("has-file");
     updateVerifyButton();
   }
+
+  // -------------------------------------------------------------------------
+  // Recorte de la tarjeta (web/card_crop.py). Con el móvil la foto lleva fondo
+  // alrededor: el servidor busca las cuatro esquinas, se corrigen arrastrándolas
+  // y el servidor endereza ese trozo. Una foto que ya es la tarjeta pasa tal cual.
+  // -------------------------------------------------------------------------
+
+  const cropModal   = $("#crop-modal");
+  const cropStage   = $("#crop-stage");
+  const cropImg     = $("#crop-img");
+  const cropHint    = $("#crop-hint");
+  const cropHandles = [...$$(".crop-handle")];
+  const cropButtons = [...$$(".crop-actions .btn")];
+  const DEFAULT_CORNERS = [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]];
+  const originals   = { anverso: null, reverso: null };   // la foto tal cual y su detección
+  const lastCorners = { anverso: null, reverso: null };   // el último recorte aplicado
+  let crop = null;   // { side, file, corners }
+
+  async function detectCorners(file) {
+    const body = new FormData();
+    body.append("imagen", file);
+    const resp = await fetch("/api/tarjeta/esquinas", { method: "POST", body });
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.detail || "No se ha podido abrir la imagen");
+    }
+    return resp.json();
+  }
+
+  function looksCropped(info) {
+    // Ya es la tarjeta si tiene la proporción de un DNI (85,6 × 54 mm, unos 1,59).
+    // Las fotos del móvil salen a 4:3 o 16:9 (1,33 y 1,78) y abren el recorte.
+    const aspect = Math.max(info.ancho, info.alto) / Math.min(info.ancho, info.alto);
+    return info.ancho > info.alto && aspect >= 1.45 && aspect <= 1.72;
+  }
+
+  function openCropper(side, file, corners, found) {
+    crop = { side, file, corners: corners.map((c) => c.slice()) };
+    $("#crop-title").textContent = `Recorta el ${side}`;
+    cropHint.textContent = found
+      ? "He encontrado el DNI. Si alguna esquina no cae en su sitio, arrástrala."
+      : "No he encontrado el DNI. Arrastra las cuatro esquinas hasta las de la tarjeta.";
+    if (cropImg.src.startsWith("blob:")) URL.revokeObjectURL(cropImg.src);
+    cropImg.src = URL.createObjectURL(file);
+    cropButtons.forEach((b) => { b.disabled = false; });
+    cropModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    renderCrop();
+  }
+
+  function reopenCropper(side) {
+    const original = originals[side];
+    if (!original) return;
+    const { file, info } = original;
+    const corners = lastCorners[side] || (info.detectada ? info.esquinas : DEFAULT_CORNERS);
+    openCropper(side, file, corners, info.detectada);
+  }
+
+  function closeCropper() {
+    cropModal.hidden = true;
+    document.body.style.overflow = "";
+    crop = null;
+    updateVerifyButton();
+  }
+
+  function renderCrop() {
+    const c = crop.corners;
+    cropHandles.forEach((h, i) => {
+      h.style.left = `${c[i][0] * 100}%`;
+      h.style.top  = `${c[i][1] * 100}%`;
+    });
+    const pts = c.map(([x, y]) => `${x},${y}`).join(" ");
+    $("#crop-poly").setAttribute("points", pts);
+    $("#crop-shade").setAttribute("d", `M0 0H1V1H0Z M${c.map(([x, y]) => `${x} ${y}`).join(" L")}Z`);
+    // El lado de arriba del recorte, marcado para que se vea cómo saldrá girado.
+    const top = $("#crop-top");
+    top.setAttribute("x1", c[0][0]); top.setAttribute("y1", c[0][1]);
+    top.setAttribute("x2", c[1][0]); top.setAttribute("y2", c[1][1]);
+    const label = $("#crop-top-label");
+    label.style.left = `${(c[0][0] + c[1][0]) * 50}%`;
+    label.style.top  = `${(c[0][1] + c[1][1]) * 50}%`;
+  }
+
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+  cropHandles.forEach((h, i) => {
+    h.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      h.setPointerCapture(e.pointerId);
+      h.classList.add("is-dragging");
+    });
+    h.addEventListener("pointermove", (e) => {
+      if (!crop || !h.hasPointerCapture(e.pointerId)) return;
+      const r = cropStage.getBoundingClientRect();
+      crop.corners[i] = [clamp01((e.clientX - r.left) / r.width),
+                         clamp01((e.clientY - r.top) / r.height)];
+      renderCrop();
+    });
+    const drop = () => h.classList.remove("is-dragging");
+    h.addEventListener("pointerup", drop);
+    h.addEventListener("pointercancel", drop);
+    // Con el teclado: las flechas mueven la esquina un 1 %.
+    h.addEventListener("keydown", (e) => {
+      const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!step || !crop) return;
+      e.preventDefault();
+      const [x, y] = crop.corners[i];
+      crop.corners[i] = [clamp01(x + step[0] / 100), clamp01(y + step[1] / 100)];
+      renderCrop();
+    });
+  });
+
+  $("#crop-rotate").addEventListener("click", () => {
+    const c = crop.corners;
+    crop.corners = [c[3], c[0], c[1], c[2]];   // el lado izquierdo pasa a ser el de arriba
+    renderCrop();
+  });
+
+  $("#crop-whole").addEventListener("click", () => {
+    setSideFile(crop.side, crop.file, crop.file.name);
+    lastCorners[crop.side] = null;
+    closeCropper();
+  });
+
+  $("#crop-apply").addEventListener("click", async () => {
+    const { side, file, corners } = crop;
+    cropButtons.forEach((b) => { b.disabled = true; });
+    cropHint.textContent = "Enderezando la tarjeta…";
+    try {
+      const body = new FormData();
+      body.append("imagen", file);
+      body.append("esquinas", JSON.stringify(corners));
+      const resp = await fetch("/api/tarjeta/recorte", { method: "POST", body });
+      if (!resp.ok) {
+        const err = await resp.json().catch(() => ({}));
+        throw new Error(err.detail || "No se ha podido recortar la imagen");
+      }
+      const name = file.name.replace(/\.[^.]+$/, "") + "_recorte.jpg";
+      const cropped = new File([await resp.blob()], name, { type: "image/jpeg" });
+      lastCorners[side] = corners.map((c) => c.slice());
+      setSideFile(side, cropped, `${file.name} (recortada)`);
+      closeCropper();
+    } catch (e) {
+      cropHint.textContent = e.message;
+      cropButtons.forEach((b) => { b.disabled = false; });
+    }
+  });
+
+  $("#crop-close").addEventListener("click", closeCropper);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !cropModal.hidden) closeCropper();
+  });
 
   function updateVerifyButton() {
     const ready = !!(files.anverso && files.reverso);
@@ -298,8 +470,8 @@
 
   function hideUploadError() { uploadError.classList.add("hidden"); }
 
-  setupDropZone(zoneAnverso, inputAnverso, previewAnverso, "anverso");
-  setupDropZone(zoneReverso, inputReverso, previewReverso, "reverso");
+  setupDropZone(zoneAnverso, inputAnverso, "anverso");
+  setupDropZone(zoneReverso, inputReverso, "reverso");
 
   // --- Verify button ---
   btnVerificar.addEventListener("click", startVerification);
@@ -1297,6 +1469,8 @@
     currentInforme  = null;
     currentOcrStats = null;
     files = { anverso: null, reverso: null };
+    originals.anverso = originals.reverso = null;
+    lastCorners.anverso = lastCorners.reverso = null;
 
     previewAnverso.src = ""; previewAnverso.classList.add("hidden");
     previewReverso.src = ""; previewReverso.classList.add("hidden");
