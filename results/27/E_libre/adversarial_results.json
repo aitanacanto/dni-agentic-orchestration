@@ -1,0 +1,4921 @@
+{
+  "meta": {
+    "system": "E_libre",
+    "evaluated_at": "2026-12-07T19:56:54",
+    "head": "c7363e1",
+    "decision_code_semantic_changes_since_baseline_A": [
+      "src/decision/decision_model.py",
+      "src/normalization/text_cleaner.py",
+      "src/ocr/tesseract_engine.py",
+      "src/pipeline/document_pipeline.py",
+      "src/schemas.py"
+    ],
+    "ocr_engine": "paddleocr (paddleocr-3.5.0/latin_PP-OCRv5_mobile_rec)",
+    "agent_profile": "D_libre",
+    "llm": {
+      "prompt_version": "v3",
+      "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+      "modelo": "bonsai-9b-pq2_0",
+      "modo": "grabar",
+      "reintentos": 1,
+      "url": "http://127.0.0.1:8080",
+      "grabacion": "results/grabaciones/E_libre_27"
+    }
+  },
+  "cases": {
+    "case_01": {
+      "front_image": "data/synthetic/case01-incorrect_letter/front_case1.jpg",
+      "back_image": "data/synthetic/case01-incorrect_letter/back_case1.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "NIF_CHECKSUM_FAIL"
+      ],
+      "expected_failing_verifications": [
+        "NIF_MOD23",
+        "CROSS_NIF"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.6087,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "NIF_CHECKSUM_FAIL"
+      ],
+      "actual_failing_verifications": [
+        "NIF_MOD23",
+        "CROSS_NIF"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999A"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "failed",
+        "CROSS_NIF": "failed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes",
+          "duracion_ms": 25196.485,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "dc41df588fc01912e16d959ef71e0a7c9fa65eb610f8d3df6aa3602369504c34",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes\"}",
+                "error": null,
+                "llm_ms": 25193.851
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 25193.851
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_02": {
+      "front_image": "data/synthetic/case02-incorrect_number/front_case2.jpg",
+      "back_image": "data/synthetic/case02-incorrect_number/back_case2.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "NIF_CHECKSUM_FAIL"
+      ],
+      "expected_failing_verifications": [
+        "NIF_MOD23",
+        "CROSS_NIF"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.6087,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "NIF_CHECKSUM_FAIL"
+      ],
+      "actual_failing_verifications": [
+        "NIF_MOD23",
+        "CROSS_NIF"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "19999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "failed",
+        "CROSS_NIF": "failed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes",
+          "duracion_ms": 4916.403,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "dc41df588fc01912e16d959ef71e0a7c9fa65eb610f8d3df6aa3602369504c34",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes\"}",
+                "error": null,
+                "llm_ms": 4915.048
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 4915.048
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_03": {
+      "front_image": "data/synthetic/case03-invalid_format/front_case3.jpg",
+      "back_image": "data/synthetic/case03-invalid_format/back_case3.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "NIF_FORMAT_INVALID"
+      ],
+      "expected_failing_verifications": [
+        "NIF_MOD23"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.6087,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "NIF_FORMAT_INVALID"
+      ],
+      "actual_failing_verifications": [
+        "NIF_MOD23",
+        "CROSS_NIF"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "9999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "failed",
+        "CROSS_NIF": "failed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes",
+          "duracion_ms": 4924.454,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "dc41df588fc01912e16d959ef71e0a7c9fa65eb610f8d3df6aa3602369504c34",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes\"}",
+                "error": null,
+                "llm_ms": 4921.233
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 4921.233
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_04": {
+      "front_image": "data/synthetic/case04-mrz_support_check/front_case4.jpg",
+      "back_image": "data/synthetic/case04-mrz_support_check/back_case4.jpg",
+      "expected_decision": "revision_manual",
+      "expected_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_check_digits": [
+        "document_number"
+      ],
+      "actual_decision": "revision_manual",
+      "actual_score_documental": 0.8455,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "actual_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "actual_not_evaluable_verifications": [
+        "CROSS_SUPPORT",
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [
+        "composite"
+      ],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "not_evaluable",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": false,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "revision_manual",
+          "modo_decision": "weighted_score",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "ninguno: no hay huecos pendientes y el veredicto provisional es revision_manual",
+          "duracion_ms": 107853.949,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "revision_manual",
+            "modo_decision": "weighted_score",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "be423aafd648b740169302d9a4ef44d923ec35a2c52e023fd01f7b46937a8212",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"ninguno: no hay huecos pendientes y el veredicto provisional es revision_manual\"}",
+                "error": null,
+                "llm_ms": 107851.704
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 107851.704
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_05": {
+      "front_image": "data/synthetic/case05-mrz_birth_check/front_case5.jpg",
+      "back_image": "data/synthetic/case05-mrz_birth_check/back_case5.jpg",
+      "expected_decision": "revision_manual",
+      "expected_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_check_digits": [
+        "birth_date"
+      ],
+      "actual_decision": "revision_manual",
+      "actual_score_documental": 0.8522,
+      "actual_decision_mode": "capped_at_review",
+      "actual_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "actual_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [
+        "birth_date"
+      ],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "revision_manual",
+          "modo_decision": "capped_at_review",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "ninguno: no hay huecos pendientes y el veredicto provisional es revision_manual",
+          "duracion_ms": 27724.356,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "revision_manual",
+            "modo_decision": "capped_at_review",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "c471266cc42e740ab1a819843973f0566973c0206ae831a57f089ea4dfda2f29",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"ninguno: no hay huecos pendientes y el veredicto provisional es revision_manual\"}",
+                "error": null,
+                "llm_ms": 27722.699
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 27722.699
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_06": {
+      "front_image": "data/synthetic/case06-mrz_expiry_check/front_case6.jpg",
+      "back_image": "data/synthetic/case06-mrz_expiry_check/back_case6.jpg",
+      "expected_decision": "revision_manual",
+      "expected_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_check_digits": [
+        "expiry_date"
+      ],
+      "actual_decision": "revision_manual",
+      "actual_score_documental": 0.8522,
+      "actual_decision_mode": "capped_at_review",
+      "actual_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "actual_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [
+        "expiry_date"
+      ],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "revision_manual",
+          "modo_decision": "capped_at_review",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "ninguno: no hay huecos pendientes y el veredicto provisional es revision_manual",
+          "duracion_ms": 5090.396,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "revision_manual",
+            "modo_decision": "capped_at_review",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "c471266cc42e740ab1a819843973f0566973c0206ae831a57f089ea4dfda2f29",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"ninguno: no hay huecos pendientes y el veredicto provisional es revision_manual\"}",
+                "error": null,
+                "llm_ms": 5089.01
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 5089.01
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_07": {
+      "front_image": "data/synthetic/case07-mrz_composite_check/front_case7.jpg",
+      "back_image": "data/synthetic/case07-mrz_composite_check/back_case7.jpg",
+      "expected_decision": "revision_manual",
+      "expected_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_check_digits": [
+        "composite"
+      ],
+      "actual_decision": "revision_manual",
+      "actual_score_documental": 0.8522,
+      "actual_decision_mode": "capped_at_review",
+      "actual_reason_codes": [
+        "MRZ_PARTIAL_CHECKDIGIT_FAIL"
+      ],
+      "actual_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [
+        "composite"
+      ],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "revision_manual",
+          "modo_decision": "capped_at_review",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "ninguno: no hay huecos pendientes y el veredicto provisional es revision_manual",
+          "duracion_ms": 5017.993,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "revision_manual",
+            "modo_decision": "capped_at_review",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "c471266cc42e740ab1a819843973f0566973c0206ae831a57f089ea4dfda2f29",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"ninguno: no hay huecos pendientes y el veredicto provisional es revision_manual\"}",
+                "error": null,
+                "llm_ms": 5016.638
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 5016.638
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_08": {
+      "front_image": "data/synthetic/case08-mrz_truncated_line2/front_case8.jpg",
+      "back_image": "data/synthetic/case08-mrz_truncated_line2/back_case8.jpg",
+      "expected_decision": "revision_manual",
+      "expected_reason_codes": [
+        "NO_MRZ_PARSED",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "expected_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "revision_manual",
+      "actual_score_documental": 0.8,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "NO_MRZ_PARSED",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "actual_failing_verifications": [
+        "MRZ_ICAO"
+      ],
+      "actual_not_evaluable_verifications": [
+        "CROSS_NAME",
+        "CROSS_SUPPORT",
+        "CROSS_SEX",
+        "CROSS_BIRTHDATE",
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "failed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable",
+        "CROSS_SUPPORT": "not_evaluable",
+        "CROSS_SEX": "not_evaluable",
+        "CROSS_BIRTHDATE": "not_evaluable",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "revision_manual",
+          "modo_decision": "weighted_score",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "ninguno: no hay huecos pendientes y el veredicto provisional es revision_manual",
+          "duracion_ms": 106833.774,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "revision_manual",
+            "modo_decision": "weighted_score",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "be423aafd648b740169302d9a4ef44d923ec35a2c52e023fd01f7b46937a8212",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"ninguno: no hay huecos pendientes y el veredicto provisional es revision_manual\"}",
+                "error": null,
+                "llm_ms": 106831.741
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 106831.741
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_09": {
+      "front_image": "data/synthetic/case09-validez_date/front_case9.jpg",
+      "back_image": "data/synthetic/case09-validez_date/back_case9.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [],
+      "expected_failing_verifications": [
+        "DATES"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.887,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [],
+      "actual_failing_verifications": [
+        "DATES"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "failed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes",
+          "duracion_ms": 27708.803,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "dc41df588fc01912e16d959ef71e0a7c9fa65eb610f8d3df6aa3602369504c34",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes\"}",
+                "error": null,
+                "llm_ms": 27706.494
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 27706.494
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_10": {
+      "front_image": "data/synthetic/case10-birthdate_future/front_case10.jpg",
+      "back_image": "data/synthetic/case10-birthdate_future/back_case10.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [],
+      "expected_failing_verifications": [
+        "DATES"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.8286,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "actual_failing_verifications": [
+        "DATES",
+        "CROSS_BIRTHDATE"
+      ],
+      "actual_not_evaluable_verifications": [
+        "CROSS_SUPPORT",
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "failed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "not_evaluable",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "failed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos por cubrir",
+          "duracion_ms": 27687.783,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": true
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "700fc2bb95df09db0239d6d01ac4d6dce40d479a6772d021d9f8e4d8ef654d07",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos por cubrir\"}",
+                "error": null,
+                "llm_ms": 27685.62
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 27685.62
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_11": {
+      "front_image": "data/synthetic/case11-birthdate_front_back_different/front_case11.jpg",
+      "back_image": "data/synthetic/case11-birthdate_front_back_different/back_case11.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [],
+      "expected_failing_verifications": [
+        "CROSS_BIRTHDATE"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9565,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [],
+      "actual_failing_verifications": [
+        "CROSS_BIRTHDATE"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "failed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos por cubrir",
+          "duracion_ms": 5058.943,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": true
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "700fc2bb95df09db0239d6d01ac4d6dce40d479a6772d021d9f8e4d8ef654d07",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos por cubrir\"}",
+                "error": null,
+                "llm_ms": 5056.909
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 5056.909
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_12": {
+      "front_image": "data/synthetic/case12-nif_mismatch_back_front/front_case12.jpg",
+      "back_image": "data/synthetic/case12-nif_mismatch_back_front/back_case12.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "CROSS_DOCNUM_MISMATCH"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NIF"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.7917,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "CROSS_DOCNUM_MISMATCH"
+      ],
+      "actual_failing_verifications": [
+        "CROSS_NIF"
+      ],
+      "actual_not_evaluable_verifications": [],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "12345678Z",
+        "12345678Z"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin candidatos utilizables",
+          "duracion_ms": 107170.571,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": false
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "22e66ddcfe8892dba647ac211034a9dc75e965165abacda50f52aef9604d20fe",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin candidatos utilizables\"}",
+                "error": null,
+                "llm_ms": 107168.277
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 107168.277
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_13": {
+      "front_image": "data/synthetic/case13-name_mismatch/front_case13.jpg",
+      "back_image": "data/synthetic/case13-name_mismatch/back_case13.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "MRZ_NAME_MISMATCH"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.8636,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "MRZ_NAME_MISMATCH"
+      ],
+      "actual_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "failed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes",
+          "duracion_ms": 27998.334,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "dc41df588fc01912e16d959ef71e0a7c9fa65eb610f8d3df6aa3602369504c34",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes\"}",
+                "error": null,
+                "llm_ms": 27996.116
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 27996.116
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_14": {
+      "front_image": "data/synthetic/case14-surname_mismatch/front_case14.jpg",
+      "back_image": "data/synthetic/case14-surname_mismatch/back_case14.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "MRZ_NAME_MISMATCH"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.8696,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "MRZ_NAME_MISMATCH"
+      ],
+      "actual_failing_verifications": [
+        "CROSS_NAME"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "failed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos por cubrir",
+          "duracion_ms": 27566.313,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": true
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "700fc2bb95df09db0239d6d01ac4d6dce40d479a6772d021d9f8e4d8ef654d07",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos por cubrir\"}",
+                "error": null,
+                "llm_ms": 27563.981
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 27563.981
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_15": {
+      "front_image": "data/synthetic/case15-soporte_mismatch/front_case15.jpg",
+      "back_image": "data/synthetic/case15-soporte_mismatch/back_case15.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "CROSS_SUPPORT_MISMATCH"
+      ],
+      "expected_failing_verifications": [
+        "CROSS_SUPPORT"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9565,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "CROSS_SUPPORT_MISMATCH"
+      ],
+      "actual_failing_verifications": [
+        "CROSS_SUPPORT"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "failed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes",
+          "duracion_ms": 27441.83,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "dc41df588fc01912e16d959ef71e0a7c9fa65eb610f8d3df6aa3602369504c34",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes\"}",
+                "error": null,
+                "llm_ms": 27439.692
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 27439.692
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_16": {
+      "front_image": "data/synthetic/case16-coherent_nif/front_case16.jpg",
+      "back_image": "data/synthetic/case16-coherent_nif/back_case16.jpg",
+      "expected_decision": "valido",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_failing_verifications": [],
+      "expected_failing_check_digits": [],
+      "actual_decision": "valido",
+      "actual_score_documental": 1.0,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_failing_verifications": [],
+      "actual_not_evaluable_verifications": [],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "12345678Z",
+        "12345678Z"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "passed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "verificar_aceptacion: todos los huecos ya evaluados y sin candidatas utilizables",
+          "duracion_ms": 28797.891,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "valido",
+            "modo_decision": "weighted_score",
+            "objetivo": "verificar_aceptacion",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": false
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "73df6bcf0f9224669a1201aecc7de5fc9758f2db51333360f9d6245d8c2776f0",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"verificar_aceptacion: todos los huecos ya evaluados y sin candidatas utilizables\"}",
+                "error": null,
+                "llm_ms": 28795.706
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 28795.706
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_17": {
+      "front_image": "data/synthetic/case17-sex_mismatch/front_case17.jpg",
+      "back_image": "data/synthetic/case17-sex_mismatch/back_case17.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [],
+      "expected_failing_verifications": [
+        "CROSS_SEX"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9545,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [],
+      "actual_failing_verifications": [
+        "CROSS_SEX"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "failed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes",
+          "duracion_ms": 27638.127,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "dc41df588fc01912e16d959ef71e0a7c9fa65eb610f8d3df6aa3602369504c34",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes\"}",
+                "error": null,
+                "llm_ms": 27629.407
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 27629.407
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_18a": {
+      "front_image": "data/synthetic/case18-nif_dual_occurrence/front_case18a.jpg",
+      "back_image": "data/synthetic/case18-nif_dual_occurrence/back_case18.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "FRONT_NIF_INCONSISTENT"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9565,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "FRONT_NIF_INCONSISTENT"
+      ],
+      "actual_failing_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "12345678Z",
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "failed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "FIELD_REREAD",
+          "target": "document_number_principal",
+          "action": "recuperar",
+          "status": "passed",
+          "value": "99999999R"
+        }
+      ],
+      "reread_incorporated": [
+        "document_number_principal"
+      ],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_NIF_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "releer_nif",
+          "objetivo_hueco": "FRONT_NIF_CONSISTENCY",
+          "decidido_por": "llm",
+          "motivo": "verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms",
+          "duracion_ms": 36283.428,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "valido",
+            "modo_decision": "weighted_score",
+            "objetivo": "verificar_aceptacion",
+            "huecos": [
+              {
+                "verificacion": "FRONT_NIF_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              }
+            ],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [
+                  "FRONT_NIF_CONSISTENCY"
+                ],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "675d9685218d2be3ef34dc65d9d2895557351ae7d82eda41b5f3adf2419f6fbd",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"releer_nif\",\"objetivo_hueco\":\"FRONT_NIF_CONSISTENCY\",\"motivo\":\"verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms\"}",
+                "error": null,
+                "llm_ms": 36281.797
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 36281.797
+          }
+        },
+        {
+          "iteracion": 2,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 3,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes",
+          "duracion_ms": 32752.808,
+          "observacion": {
+            "iteracion": 2,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": false
+              }
+            ],
+            "historial": [
+              {
+                "iteracion": 1,
+                "accion": "releer_nif",
+                "resultados": [
+                  [
+                    "document_number_principal",
+                    "passed",
+                    null
+                  ]
+                ]
+              }
+            ],
+            "presupuesto": 3
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "dd2c1fdd9e5fcc2fb3ead33bc58258fef3238956d7dacbdf08ad1dc4d576e360",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes\"}",
+                "error": null,
+                "llm_ms": 32750.458
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 32750.458
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_18b": {
+      "front_image": "data/synthetic/case18-nif_dual_occurrence/front_case18b.jpg",
+      "back_image": "data/synthetic/case18-nif_dual_occurrence/back_case18.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "FRONT_NIF_INCONSISTENT"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.7391,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "CROSS_DOCNUM_MISMATCH",
+        "FRONT_NIF_INCONSISTENT"
+      ],
+      "actual_failing_verifications": [
+        "CROSS_NIF",
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "12345678Z",
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "failed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "failed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin candidatos utilizables",
+          "duracion_ms": 27496.64,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": false
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "22e66ddcfe8892dba647ac211034a9dc75e965165abacda50f52aef9604d20fe",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin candidatos utilizables\"}",
+                "error": null,
+                "llm_ms": 27495.1
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 27495.1
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_19a": {
+      "front_image": "data/synthetic/case19-expiry_dual_occurrence/front_case19a.jpg",
+      "back_image": "data/synthetic/case19-expiry_dual_occurrence/back_case19.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9545,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT"
+      ],
+      "actual_failing_verifications": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "failed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes",
+          "duracion_ms": 27522.832,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "dc41df588fc01912e16d959ef71e0a7c9fa65eb610f8d3df6aa3602369504c34",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes\"}",
+                "error": null,
+                "llm_ms": 27520.539
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 27520.539
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_19b": {
+      "front_image": "data/synthetic/case19-expiry_dual_occurrence/front_case19b.jpg",
+      "back_image": "data/synthetic/case19-expiry_dual_occurrence/back_case19.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9545,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "FRONT_EXPIRY_INCONSISTENT"
+      ],
+      "actual_failing_verifications": [
+        "FRONT_EXPIRY_CONSISTENCY"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "failed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes",
+          "duracion_ms": 4957.415,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "dc41df588fc01912e16d959ef71e0a7c9fa65eb610f8d3df6aa3602369504c34",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos pendientes\"}",
+                "error": null,
+                "llm_ms": 4955.946
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 4955.946
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_20a": {
+      "front_image": "data/synthetic/case20-support_multiple_occurrence/front_case20a.jpg",
+      "back_image": "data/synthetic/case20-support_multiple_occurrence/back_case20.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "FRONT_SUPPORT_INCONSISTENT"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9565,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "FRONT_SUPPORT_INCONSISTENT"
+      ],
+      "actual_failing_verifications": [
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "failed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos por cubrir",
+          "duracion_ms": 106969.285,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": true
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "700fc2bb95df09db0239d6d01ac4d6dce40d479a6772d021d9f8e4d8ef654d07",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos por cubrir\"}",
+                "error": null,
+                "llm_ms": 106966.993
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 106966.993
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_20b": {
+      "front_image": "data/synthetic/case20-support_multiple_occurrence/front_case20b.jpg",
+      "back_image": "data/synthetic/case20-support_multiple_occurrence/back_case20.jpg",
+      "expected_decision": "invalido",
+      "expected_reason_codes": [
+        "FRONT_SUPPORT_INCONSISTENT"
+      ],
+      "expected_failing_verifications": [
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "expected_failing_check_digits": [],
+      "actual_decision": "invalido",
+      "actual_score_documental": 0.9,
+      "actual_decision_mode": "hard_rule_failure",
+      "actual_reason_codes": [
+        "FRONT_SUPPORT_INCONSISTENT",
+        "CROSS_SUPPORT_MISMATCH",
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "actual_failing_verifications": [
+        "CROSS_SUPPORT",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_not_evaluable_verifications": [
+        "CROSS_NAME",
+        "FRONT_NIF_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "not_evaluable",
+        "CROSS_SUPPORT": "failed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "failed"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "invalido",
+          "modo_decision": "hard_rule_failure",
+          "objetivo": "ninguno",
+          "huecos": [],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "veredicto provisional invalido (hard_rule_failure) y sin huecos por cubrir",
+          "duracion_ms": 5002.189,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "invalido",
+            "modo_decision": "hard_rule_failure",
+            "objetivo": "ninguno",
+            "huecos": [],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": true
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "700fc2bb95df09db0239d6d01ac4d6dce40d479a6772d021d9f8e4d8ef654d07",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"veredicto provisional invalido (hard_rule_failure) y sin huecos por cubrir\"}",
+                "error": null,
+                "llm_ms": 5000.798
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 5000.798
+          }
+        }
+      ],
+      "avisos": []
+    },
+    "case_21": {
+      "front_image": "data/synthetic/case21-control_clean/front_case21.jpg",
+      "back_image": "data/synthetic/case21-control_clean/back_case21.jpg",
+      "expected_decision": "valido",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_failing_verifications": [],
+      "expected_failing_check_digits": [],
+      "actual_decision": "valido",
+      "actual_score_documental": 1.0,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_failing_verifications": [],
+      "actual_not_evaluable_verifications": [
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R",
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "FIELD_REREAD",
+          "target": "document_number_principal",
+          "action": "recuperar",
+          "status": "passed",
+          "value": "99999999R"
+        },
+        {
+          "function": "FIELD_REREAD",
+          "target": "expiry_date",
+          "action": "recuperar",
+          "status": "passed",
+          "value": "02/06/2031"
+        }
+      ],
+      "reread_incorporated": [
+        "document_number_principal",
+        "expiry_date"
+      ],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_NIF_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            },
+            {
+              "verificacion": "FRONT_EXPIRY_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            },
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "releer_nif",
+          "objetivo_hueco": "FRONT_NIF_CONSISTENCY",
+          "decidido_por": "llm",
+          "motivo": "verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms",
+          "duracion_ms": 119253.471,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "valido",
+            "modo_decision": "weighted_score",
+            "objetivo": "verificar_aceptacion",
+            "huecos": [
+              {
+                "verificacion": "FRONT_NIF_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              },
+              {
+                "verificacion": "FRONT_EXPIRY_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              },
+              {
+                "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              }
+            ],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [
+                  "FRONT_EXPIRY_CONSISTENCY"
+                ],
+                "coste_ms": 246.6,
+                "utilizable": true
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [
+                  "FRONT_NIF_CONSISTENCY"
+                ],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "200f1ce1778b97d392001d4d69e84fc8ddd17df1eb1ffbeaf237bd41166292b8",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"releer_nif\",\"objetivo_hueco\":\"FRONT_NIF_CONSISTENCY\",\"motivo\":\"verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms\"}",
+                "error": null,
+                "llm_ms": 119251.134
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 119251.134
+          }
+        },
+        {
+          "iteracion": 2,
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_EXPIRY_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            },
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 3,
+          "accion": "releer_validez",
+          "objetivo_hueco": "FRONT_EXPIRY_CONSISTENCY",
+          "decidido_por": "llm",
+          "motivo": "verificar_aceptacion: cubre FRONT_EXPIRY_CONSISTENCY (redundancia); coste 246.6 ms",
+          "duracion_ms": 44520.154,
+          "observacion": {
+            "iteracion": 2,
+            "veredicto": "valido",
+            "modo_decision": "weighted_score",
+            "objetivo": "verificar_aceptacion",
+            "huecos": [
+              {
+                "verificacion": "FRONT_EXPIRY_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              },
+              {
+                "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              }
+            ],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [
+                  "FRONT_EXPIRY_CONSISTENCY"
+                ],
+                "coste_ms": 246.6,
+                "utilizable": true
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": false
+              }
+            ],
+            "historial": [
+              {
+                "iteracion": 1,
+                "accion": "releer_nif",
+                "resultados": [
+                  [
+                    "document_number_principal",
+                    "passed",
+                    null
+                  ]
+                ]
+              }
+            ],
+            "presupuesto": 3
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "33a4646992de0a6180944459041ff1735f0229024834e877eaa2db9c1a09206c",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"releer_validez\",\"objetivo_hueco\":\"FRONT_EXPIRY_CONSISTENCY\",\"motivo\":\"verificar_aceptacion: cubre FRONT_EXPIRY_CONSISTENCY (redundancia); coste 246.6 ms\"}",
+                "error": null,
+                "llm_ms": 44517.657
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 44517.657
+          }
+        },
+        {
+          "iteracion": 3,
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 2,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "verificar_aceptacion: hueco central FRONT_SUPPORT_CONSISTENCY no cubierto por ninguna herramienta disponible",
+          "duracion_ms": 41740.514,
+          "observacion": {
+            "iteracion": 3,
+            "veredicto": "valido",
+            "modo_decision": "weighted_score",
+            "objetivo": "verificar_aceptacion",
+            "huecos": [
+              {
+                "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              }
+            ],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": false
+              }
+            ],
+            "historial": [
+              {
+                "iteracion": 1,
+                "accion": "releer_nif",
+                "resultados": [
+                  [
+                    "document_number_principal",
+                    "passed",
+                    null
+                  ]
+                ]
+              },
+              {
+                "iteracion": 2,
+                "accion": "releer_validez",
+                "resultados": [
+                  [
+                    "expiry_date",
+                    "passed",
+                    null
+                  ]
+                ]
+              }
+            ],
+            "presupuesto": 2
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "5693961a36b4616111b7f4e1880cfe3d45c8b484c4a23e7d8a9531359adde757",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"verificar_aceptacion: hueco central FRONT_SUPPORT_CONSISTENCY no cubierto por ninguna herramienta disponible\"}",
+                "error": null,
+                "llm_ms": 41737.904
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 41737.904
+          }
+        }
+      ],
+      "avisos": [
+        {
+          "codigo": "ACEPTADO_SIN_COMPROBAR",
+          "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+          "causa": "FIELD_NOT_FOUND",
+          "texto": "aceptado sin comprobar FRONT_SUPPORT_CONSISTENCY (FIELD_NOT_FOUND)"
+        }
+      ],
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ]
+    },
+    "case_22": {
+      "front_image": "data/synthetic/case22-control_jpeg/front_case22.jpg",
+      "back_image": "data/synthetic/case22-control_jpeg/back_case22.jpg",
+      "expected_decision": "valido",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_failing_verifications": [],
+      "expected_failing_check_digits": [],
+      "actual_decision": "valido",
+      "actual_score_documental": 1.0,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_failing_verifications": [],
+      "actual_not_evaluable_verifications": [
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R",
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "FIELD_REREAD",
+          "target": "given_name",
+          "action": "recuperar",
+          "status": "passed",
+          "value": "CARMEN"
+        },
+        {
+          "function": "FIELD_REREAD",
+          "target": "surnames",
+          "action": "recuperar",
+          "status": "passed",
+          "value": "ESPAÑOLA ESPAÑOLA"
+        },
+        {
+          "function": "FIELD_REREAD",
+          "target": "document_number_principal",
+          "action": "recuperar",
+          "status": "passed",
+          "value": "99999999R"
+        }
+      ],
+      "reread_incorporated": [
+        "given_name",
+        "surnames",
+        "document_number_principal"
+      ],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "revision_manual",
+          "modo_decision": "insufficient_coverage",
+          "objetivo": "completar_cobertura",
+          "huecos": [
+            {
+              "verificacion": "CROSS_NAME",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": true
+            }
+          ],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "releer_nombre",
+          "objetivo_hueco": "CROSS_NAME",
+          "decidido_por": "llm",
+          "motivo": "completar_cobertura: cubre CROSS_NAME (central); coste 595.3 ms",
+          "duracion_ms": 33391.196,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "revision_manual",
+            "modo_decision": "insufficient_coverage",
+            "objetivo": "completar_cobertura",
+            "huecos": [
+              {
+                "verificacion": "CROSS_NAME",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": true
+              }
+            ],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [
+                  "CROSS_NAME"
+                ],
+                "coste_ms": 595.3,
+                "utilizable": true
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "72658387a279ad07ad493ed8342c444828d3282aa7ce42d572f1bcb0e093c655",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"releer_nombre\",\"objetivo_hueco\":\"CROSS_NAME\",\"motivo\":\"completar_cobertura: cubre CROSS_NAME (central); coste 595.3 ms\"}",
+                "error": null,
+                "llm_ms": 33388.908
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 33388.908
+          }
+        },
+        {
+          "iteracion": 2,
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_NIF_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            },
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 3,
+          "accion": "releer_nif",
+          "objetivo_hueco": "FRONT_NIF_CONSISTENCY",
+          "decidido_por": "llm",
+          "motivo": "verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms",
+          "duracion_ms": 45968.558,
+          "observacion": {
+            "iteracion": 2,
+            "veredicto": "valido",
+            "modo_decision": "weighted_score",
+            "objetivo": "verificar_aceptacion",
+            "huecos": [
+              {
+                "verificacion": "FRONT_NIF_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              },
+              {
+                "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              }
+            ],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [
+                  "FRONT_NIF_CONSISTENCY"
+                ],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [
+              {
+                "iteracion": 1,
+                "accion": "releer_nombre",
+                "resultados": [
+                  [
+                    "given_name",
+                    "passed",
+                    null
+                  ],
+                  [
+                    "surnames",
+                    "passed",
+                    null
+                  ]
+                ]
+              }
+            ],
+            "presupuesto": 3
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "463824f663a04a8a86b58bfc9dd347a728f30b179330e5b574dbcdd629717721",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"releer_nif\",\"objetivo_hueco\":\"FRONT_NIF_CONSISTENCY\",\"motivo\":\"verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms\"}",
+                "error": null,
+                "llm_ms": 45966.202
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 45966.202
+          }
+        },
+        {
+          "iteracion": 3,
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 2,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "verificar_aceptacion: todos los huecos resueltos (FRONT_SUPPORT_CONSISTENCY ya evaluado en iteración anterior o no presente en candidatas actuales); sin herramientas útiles para cubrir huecos restantes.",
+          "duracion_ms": 52179.647,
+          "observacion": {
+            "iteracion": 3,
+            "veredicto": "valido",
+            "modo_decision": "weighted_score",
+            "objetivo": "verificar_aceptacion",
+            "huecos": [
+              {
+                "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              }
+            ],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": false
+              }
+            ],
+            "historial": [
+              {
+                "iteracion": 1,
+                "accion": "releer_nombre",
+                "resultados": [
+                  [
+                    "given_name",
+                    "passed",
+                    null
+                  ],
+                  [
+                    "surnames",
+                    "passed",
+                    null
+                  ]
+                ]
+              },
+              {
+                "iteracion": 2,
+                "accion": "releer_nif",
+                "resultados": [
+                  [
+                    "document_number_principal",
+                    "passed",
+                    null
+                  ]
+                ]
+              }
+            ],
+            "presupuesto": 2
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "a3c1922e35490d1c469994090d21d4a6da641a43da49be5258e8151622704362",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"verificar_aceptacion: todos los huecos resueltos (FRONT_SUPPORT_CONSISTENCY ya evaluado en iteración anterior o no presente en candidatas actuales); sin herramientas útiles para cubrir huecos restantes.\"}",
+                "error": null,
+                "llm_ms": 52176.826
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 52176.826
+          }
+        }
+      ],
+      "avisos": [
+        {
+          "codigo": "ACEPTADO_SIN_COMPROBAR",
+          "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+          "causa": "FIELD_NOT_FOUND",
+          "texto": "aceptado sin comprobar FRONT_SUPPORT_CONSISTENCY (FIELD_NOT_FOUND)"
+        }
+      ],
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ]
+    },
+    "case_23": {
+      "front_image": "data/synthetic/case23-control_blur/front_case23.jpg",
+      "back_image": "data/synthetic/case23-control_blur/back_case23.jpg",
+      "expected_decision": "valido",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_failing_verifications": [],
+      "expected_failing_check_digits": [],
+      "actual_decision": "valido",
+      "actual_score_documental": 1.0,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_failing_verifications": [],
+      "actual_not_evaluable_verifications": [
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R",
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "passed",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "FIELD_REREAD",
+          "target": "document_number_principal",
+          "action": "recuperar",
+          "status": "passed",
+          "value": "99999999R"
+        }
+      ],
+      "reread_incorporated": [
+        "document_number_principal"
+      ],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_NIF_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            },
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "releer_nif",
+          "objetivo_hueco": "FRONT_NIF_CONSISTENCY",
+          "decidido_por": "llm",
+          "motivo": "verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms",
+          "duracion_ms": 41541.559,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "valido",
+            "modo_decision": "weighted_score",
+            "objetivo": "verificar_aceptacion",
+            "huecos": [
+              {
+                "verificacion": "FRONT_NIF_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              },
+              {
+                "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              }
+            ],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": true
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [
+                  "FRONT_NIF_CONSISTENCY"
+                ],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "e047a15b2aabdb780d78872e2339f8ff2d12a1c032d1cfc5990fd912b43f0d85",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"releer_nif\",\"objetivo_hueco\":\"FRONT_NIF_CONSISTENCY\",\"motivo\":\"verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms\"}",
+                "error": null,
+                "llm_ms": 41539.456
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 41539.456
+          }
+        },
+        {
+          "iteracion": 2,
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 3,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "verificar_aceptacion: hueco central FRONT_SUPPORT_CONSISTENCY no cubierto por ninguna candidata disponible",
+          "duracion_ms": 37612.307,
+          "observacion": {
+            "iteracion": 2,
+            "veredicto": "valido",
+            "modo_decision": "weighted_score",
+            "objetivo": "verificar_aceptacion",
+            "huecos": [
+              {
+                "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              }
+            ],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": true
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [],
+                "coste_ms": 199.3,
+                "utilizable": false
+              }
+            ],
+            "historial": [
+              {
+                "iteracion": 1,
+                "accion": "releer_nif",
+                "resultados": [
+                  [
+                    "document_number_principal",
+                    "passed",
+                    null
+                  ]
+                ]
+              }
+            ],
+            "presupuesto": 3
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "3006b45f483ac5a5bc857c5c0c237495829271917b587b39d9f99431a5c2d7b0",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"verificar_aceptacion: hueco central FRONT_SUPPORT_CONSISTENCY no cubierto por ninguna candidata disponible\"}",
+                "error": null,
+                "llm_ms": 37610.702
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 37610.702
+          }
+        }
+      ],
+      "avisos": [
+        {
+          "codigo": "ACEPTADO_SIN_COMPROBAR",
+          "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+          "causa": "FIELD_NOT_FOUND",
+          "texto": "aceptado sin comprobar FRONT_SUPPORT_CONSISTENCY (FIELD_NOT_FOUND)"
+        }
+      ],
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ]
+    },
+    "case_24": {
+      "front_image": "data/synthetic/case24-control_low_contrast/front_case24.jpg",
+      "back_image": "data/synthetic/case24-control_low_contrast/back_case24.jpg",
+      "expected_decision": "valido",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_failing_verifications": [],
+      "expected_failing_check_digits": [],
+      "actual_decision": "valido",
+      "actual_score_documental": 1.0,
+      "actual_decision_mode": "weighted_score",
+      "actual_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_failing_verifications": [],
+      "actual_not_evaluable_verifications": [
+        "FRONT_NIF_CONSISTENCY",
+        "FRONT_SUPPORT_CONSISTENCY"
+      ],
+      "actual_failing_check_digits": [],
+      "actual_front_nif_occurrences": [
+        "99999999R"
+      ],
+      "verification_status": {
+        "NIF_MOD23": "passed",
+        "CROSS_NIF": "passed",
+        "MRZ_ICAO": "passed",
+        "DATES": "passed",
+        "CROSS_NAME": "passed",
+        "CROSS_SUPPORT": "passed",
+        "CROSS_SEX": "passed",
+        "CROSS_BIRTHDATE": "passed",
+        "FRONT_NIF_CONSISTENCY": "not_evaluable",
+        "FRONT_EXPIRY_CONSISTENCY": "passed",
+        "FRONT_SUPPORT_CONSISTENCY": "not_evaluable"
+      },
+      "matches_expected_decision": true,
+      "matches_acceptable_decision": true,
+      "matches_expected_diagnosis": true,
+      "quality_below": [],
+      "support_actions": [
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "front",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "IMAGE_QUALITY",
+          "target": "back",
+          "action": "medir",
+          "status": "passed",
+          "value": null
+        },
+        {
+          "function": "FIELD_REREAD",
+          "target": "document_number_principal",
+          "action": "recuperar",
+          "status": "not_evaluable",
+          "value": null
+        }
+      ],
+      "reread_incorporated": [],
+      "reread_discrepancies": [],
+      "agent_profile": "D_libre",
+      "agent_log": [
+        {
+          "iteracion": 1,
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_NIF_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            },
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 4,
+          "accion": "releer_nif",
+          "objetivo_hueco": "FRONT_NIF_CONSISTENCY",
+          "decidido_por": "llm",
+          "motivo": "verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms",
+          "duracion_ms": 39425.059,
+          "observacion": {
+            "iteracion": 1,
+            "veredicto": "valido",
+            "modo_decision": "weighted_score",
+            "objetivo": "verificar_aceptacion",
+            "huecos": [
+              {
+                "verificacion": "FRONT_NIF_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              },
+              {
+                "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              }
+            ],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [
+                  "FRONT_NIF_CONSISTENCY"
+                ],
+                "coste_ms": 199.3,
+                "utilizable": true
+              }
+            ],
+            "historial": [],
+            "presupuesto": 4
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "1a07a091ddce7239939ea7182762e28e35c52ea8e3fa12b9c98f2f348af2af3d",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"releer_nif\",\"objetivo_hueco\":\"FRONT_NIF_CONSISTENCY\",\"motivo\":\"verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms\"}",
+                "error": null,
+                "llm_ms": 39423.469
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 39423.469
+          }
+        },
+        {
+          "iteracion": 2,
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_NIF_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            },
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "candidatas": [
+            "releer_nombre",
+            "releer_sexo",
+            "releer_validez",
+            "releer_nif"
+          ],
+          "presupuesto": 3,
+          "accion": "terminar",
+          "objetivo_hueco": null,
+          "decidido_por": "llm",
+          "motivo": "verificar_aceptacion: todas las candidatas inutilizables (utilizable:false) y no cubren los huecos pendientes",
+          "duracion_ms": 42453.957,
+          "observacion": {
+            "iteracion": 2,
+            "veredicto": "valido",
+            "modo_decision": "weighted_score",
+            "objetivo": "verificar_aceptacion",
+            "huecos": [
+              {
+                "verificacion": "FRONT_NIF_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              },
+              {
+                "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+                "estado": "not_evaluable",
+                "causa": "FIELD_NOT_FOUND",
+                "central": false
+              }
+            ],
+            "caras_bajo_umbral": [],
+            "candidatas": [
+              {
+                "nombre": "releer_nombre",
+                "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+                "cubre": [],
+                "coste_ms": 595.3,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_sexo",
+                "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+                "cubre": [],
+                "coste_ms": 150.9,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_validez",
+                "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+                "cubre": [],
+                "coste_ms": 246.6,
+                "utilizable": false
+              },
+              {
+                "nombre": "releer_nif",
+                "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+                "cubre": [
+                  "FRONT_NIF_CONSISTENCY"
+                ],
+                "coste_ms": 199.3,
+                "utilizable": false
+              }
+            ],
+            "historial": [
+              {
+                "iteracion": 1,
+                "accion": "releer_nif",
+                "resultados": [
+                  [
+                    "document_number_principal",
+                    "not_evaluable",
+                    "FIELD_NOT_FOUND"
+                  ]
+                ]
+              }
+            ],
+            "presupuesto": 3
+          },
+          "detalle": {
+            "prompt_version": "v3",
+            "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+            "entrada_hash": "070ce2ea2dd1f5691e7f41a13de061db07aa2c038ef6376b51913575834a7e8e",
+            "modelo": "bonsai-9b-pq2_0",
+            "modo": "grabar",
+            "intentos": [
+              {
+                "intento": 0,
+                "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"verificar_aceptacion: todas las candidatas inutilizables (utilizable:false) y no cubren los huecos pendientes\"}",
+                "error": null,
+                "llm_ms": 42451.55
+              }
+            ],
+            "salidas_invalidas": 0,
+            "llm_ms": 42451.55
+          }
+        }
+      ],
+      "avisos": [
+        {
+          "codigo": "ACEPTADO_SIN_COMPROBAR",
+          "verificacion": "FRONT_NIF_CONSISTENCY",
+          "causa": "FIELD_NOT_FOUND",
+          "texto": "aceptado sin comprobar FRONT_NIF_CONSISTENCY (FIELD_NOT_FOUND)"
+        },
+        {
+          "codigo": "ACEPTADO_SIN_COMPROBAR",
+          "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+          "causa": "FIELD_NOT_FOUND",
+          "texto": "aceptado sin comprobar FRONT_SUPPORT_CONSISTENCY (FIELD_NOT_FOUND)"
+        }
+      ],
+      "acceptable_decisions": [
+        "valido",
+        "revision_manual"
+      ]
+    }
+  }
+}

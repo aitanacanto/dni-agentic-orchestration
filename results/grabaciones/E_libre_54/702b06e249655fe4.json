@@ -1,0 +1,59 @@
+{
+  "documento": "702b06e249655fe4",
+  "imagenes": [
+    "data/degraded/case_13__blur_s3/front_case13_degraded.jpg",
+    "data/degraded/case_13__blur_s3/back_case13_degraded.jpg"
+  ],
+  "decisiones": {
+    "ad2345eed252f6af3a86d6e5ba448757734a6d5a460ef29ec9e333ce5e285716": {
+      "0": {
+        "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"ninguna candidata utilizable para completar cobertura; caras bajo umbral impiden uso\"}",
+        "error": null,
+        "llm_ms": 28036.378,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+        "entrada": {
+          "veredicto_provisional": "revision_manual",
+          "modo_decision": "insufficient_coverage",
+          "objetivo": "completar_cobertura",
+          "huecos": [],
+          "caras_bajo_umbral": [
+            "front"
+          ],
+          "candidatas": [
+            {
+              "nombre": "releer_nombre",
+              "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+              "cubre": [],
+              "coste_ms": 595.3,
+              "utilizable": false
+            },
+            {
+              "nombre": "releer_sexo",
+              "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+              "cubre": [],
+              "coste_ms": 150.9,
+              "utilizable": false
+            },
+            {
+              "nombre": "releer_validez",
+              "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+              "cubre": [],
+              "coste_ms": 246.6,
+              "utilizable": false
+            },
+            {
+              "nombre": "releer_nif",
+              "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+              "cubre": [],
+              "coste_ms": 199.3,
+              "utilizable": false
+            }
+          ],
+          "historial": [],
+          "presupuesto": 4
+        }
+      }
+    }
+  }
+}

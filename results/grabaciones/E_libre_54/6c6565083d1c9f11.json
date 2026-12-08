@@ -1,0 +1,57 @@
+{
+  "documento": "6c6565083d1c9f11",
+  "imagenes": [
+    "data/degraded/case_16__original/front_case16_degraded.jpg",
+    "data/degraded/case_16__original/back_case16_degraded.jpg"
+  ],
+  "decisiones": {
+    "73df6bcf0f9224669a1201aecc7de5fc9758f2db51333360f9d6245d8c2776f0": {
+      "0": {
+        "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"verificar_aceptacion: todos los huecos ya evaluados y sin candidatas utilizables\"}",
+        "error": null,
+        "llm_ms": 30965.296,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+        "entrada": {
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [],
+          "caras_bajo_umbral": [],
+          "candidatas": [
+            {
+              "nombre": "releer_nombre",
+              "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+              "cubre": [],
+              "coste_ms": 595.3,
+              "utilizable": false
+            },
+            {
+              "nombre": "releer_sexo",
+              "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+              "cubre": [],
+              "coste_ms": 150.9,
+              "utilizable": false
+            },
+            {
+              "nombre": "releer_validez",
+              "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+              "cubre": [],
+              "coste_ms": 246.6,
+              "utilizable": false
+            },
+            {
+              "nombre": "releer_nif",
+              "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+              "cubre": [],
+              "coste_ms": 199.3,
+              "utilizable": false
+            }
+          ],
+          "historial": [],
+          "presupuesto": 4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "documento": "f0012a387e9ea5da",
+  "imagenes": [
+    "data/synthetic/case24-control_low_contrast/front_case24.jpg",
+    "data/synthetic/case24-control_low_contrast/back_case24.jpg"
+  ],
+  "decisiones": {
+    "1a07a091ddce7239939ea7182762e28e35c52ea8e3fa12b9c98f2f348af2af3d": {
+      "0": {
+        "salida": "{\"accion\":\"releer_nif\",\"objetivo_hueco\":\"FRONT_NIF_CONSISTENCY\",\"motivo\":\"verificar_aceptacion: cubre FRONT_NIF_CONSISTENCY (redundancia); coste 199.3 ms\"}",
+        "error": null,
+        "llm_ms": 39423.469,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+        "entrada": {
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_NIF_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            },
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "caras_bajo_umbral": [],
+          "candidatas": [
+            {
+              "nombre": "releer_nombre",
+              "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+              "cubre": [],
+              "coste_ms": 595.3,
+              "utilizable": false
+            },
+            {
+              "nombre": "releer_sexo",
+              "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+              "cubre": [],
+              "coste_ms": 150.9,
+              "utilizable": false
+            },
+            {
+              "nombre": "releer_validez",
+              "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+              "cubre": [],
+              "coste_ms": 246.6,
+              "utilizable": false
+            },
+            {
+              "nombre": "releer_nif",
+              "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+              "cubre": [
+                "FRONT_NIF_CONSISTENCY"
+              ],
+              "coste_ms": 199.3,
+              "utilizable": true
+            }
+          ],
+          "historial": [],
+          "presupuesto": 4
+        }
+      }
+    },
+    "070ce2ea2dd1f5691e7f41a13de061db07aa2c038ef6376b51913575834a7e8e": {
+      "0": {
+        "salida": "{\"accion\":\"terminar\",\"objetivo_hueco\":null,\"motivo\":\"verificar_aceptacion: todas las candidatas inutilizables (utilizable:false) y no cubren los huecos pendientes\"}",
+        "error": null,
+        "llm_ms": 42451.55,
+        "modelo": "bonsai-9b-pq2_0",
+        "prompt_hash": "807dd24aa7e7de8cd81173f0b6427210e47a0179eea62ddc70a1adfd01ee2ca8",
+        "entrada": {
+          "veredicto_provisional": "valido",
+          "modo_decision": "weighted_score",
+          "objetivo": "verificar_aceptacion",
+          "huecos": [
+            {
+              "verificacion": "FRONT_NIF_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            },
+            {
+              "verificacion": "FRONT_SUPPORT_CONSISTENCY",
+              "estado": "not_evaluable",
+              "causa": "FIELD_NOT_FOUND",
+              "central": false
+            }
+          ],
+          "caras_bajo_umbral": [],
+          "candidatas": [
+            {
+              "nombre": "releer_nombre",
+              "descripcion": "Relee nombre y apellidos del anverso en su banda recortada, solo los que no se leyeron.",
+              "cubre": [],
+              "coste_ms": 595.3,
+              "utilizable": false
+            },
+            {
+              "nombre": "releer_sexo",
+              "descripcion": "Relee el sexo del anverso en su recorte ampliado, si no se leyó.",
+              "cubre": [],
+              "coste_ms": 150.9,
+              "utilizable": false
+            },
+            {
+              "nombre": "releer_validez",
+              "descripcion": "Relee la fecha de validez junto a su etiqueta, si no se leyó y hay una fecha compacta con la que compararla.",
+              "cubre": [],
+              "coste_ms": 246.6,
+              "utilizable": false
+            },
+            {
+              "nombre": "releer_nif",
+              "descripcion": "Relee el NIF principal junto a la etiqueta DNI, si solo se leyó la repetición lateral.",
+              "cubre": [
+                "FRONT_NIF_CONSISTENCY"
+              ],
+              "coste_ms": 199.3,
+              "utilizable": false
+            }
+          ],
+          "historial": [
+            {
+              "iteracion": 1,
+              "accion": "releer_nif",
+              "resultados": [
+                {
+                  "campo": "document_number_principal",
+                  "estado": "not_evaluable",
+                  "causa": "FIELD_NOT_FOUND"
+                }
+              ]
+            }
+          ],
+          "presupuesto": 3
+        }
+      }
+    }
+  }
+}
