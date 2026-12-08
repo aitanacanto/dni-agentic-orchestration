@@ -46,13 +46,18 @@ class Perfil:
     # cobertura siempre que falte una central.
     segun_veredicto: bool
     herramientas: tuple[str, ...]
+    # True: el planificador ve todo el catálogo en cada vuelta, aunque una herramienta no
+    # se pueda usar o no cubra ningún hueco (E_libre); False: solo las candidatas.
+    catalogo_completo: bool = False
 
 
 D_MIN = Perfil("D_min", frozenset({COMPLETAR_COBERTURA}), segun_veredicto=False,
                herramientas=("releer_nombre", "releer_sexo"))
 D = Perfil("D", frozenset({COMPLETAR_COBERTURA, VERIFICAR_ACEPTACION}), segun_veredicto=True,
            herramientas=("releer_nombre", "releer_sexo", "releer_validez", "releer_nif"))
-PERFILES: dict[str, Perfil] = {p.nombre: p for p in (D_MIN, D)}
+D_LIBRE = Perfil("D_libre", D.objetivos, segun_veredicto=True, herramientas=D.herramientas,
+                 catalogo_completo=True)
+PERFILES: dict[str, Perfil] = {p.nombre: p for p in (D_MIN, D, D_LIBRE)}
 
 
 @dataclass(frozen=True)
@@ -69,6 +74,8 @@ class Candidata:
     descripcion: str
     cubre: tuple[str, ...]   # huecos de esta vuelta que puede cubrir
     coste_ms: float | None   # None: sin medir
+    # Solo con el catálogo completo: si se puede usar en esta vuelta. None en el resto.
+    utilizable: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -153,12 +160,20 @@ def huecos(estado: dict, obj: str) -> tuple[Hueco, ...]:
 
 def candidatas(estado: dict, hs: tuple[Hueco, ...], catalogo: dict,
                perfil: Perfil) -> tuple[Candidata, ...]:
-    """Herramientas del perfil, aplicables y que cubren algún hueco, en el orden del catálogo."""
+    """Herramientas del perfil, aplicables y que cubren algún hueco, en el orden del catálogo.
+
+    Con el catálogo completo van todas, con lo que cubren y si se pueden usar.
+    """
     objetivos = {h.verificacion for h in hs}
     out = []
     for nombre, h in catalogo.items():
+        if nombre not in perfil.herramientas:
+            continue
         cubre = tuple(v for v in h.verificaciones if v in objetivos)
-        if nombre in perfil.herramientas and cubre and h.aplicable(estado):
+        if perfil.catalogo_completo:
+            out.append(Candidata(nombre, h.descripcion, cubre, h.coste_ms,
+                                 utilizable=h.aplicable(estado)))
+        elif cubre and h.aplicable(estado):
             out.append(Candidata(nombre, h.descripcion, cubre, h.coste_ms))
     return tuple(out)
 
@@ -187,13 +202,15 @@ def siguiente_accion(obs: Observacion) -> Accion:
                       f"({obs.modo_decision})")
     if not obs.huecos:
         return Accion(TERMINAR, None, f"{obs.objetivo}: no quedan huecos por campo no encontrado")
-    if not obs.candidatas:
+    # Con el catálogo completo, las reglas solo eligen entre las que sirven.
+    utiles = [c for c in obs.candidatas if c.cubre and c.utilizable is not False]
+    if not utiles:
         return Accion(TERMINAR, None,
                       f"{obs.objetivo}: ninguna herramienta aplicable cubre "
                       + ", ".join(h.verificacion for h in obs.huecos))
 
     centrales = {h.verificacion for h in obs.huecos if h.central}
-    _, elegida = min(enumerate(obs.candidatas), key=lambda ic: _prioridad(ic, centrales))
+    _, elegida = min(enumerate(utiles), key=lambda ic: _prioridad(ic, centrales))
     hueco = next(h for h in sorted(obs.huecos, key=lambda h: not h.central)
                  if h.verificacion in elegida.cubre)
     tipo = "central" if hueco.central else "redundancia"
@@ -212,13 +229,20 @@ def respaldo(obs: Observacion, error: str, detalle: dict | None) -> Accion:
 def validar(accion: Accion, obs: Observacion) -> str | None:
     """Por qué una acción no es admisible, o None si lo es.
 
-    Admisible es terminar, o una candidata con un hueco que esa candidata cubre.
+    Admisible es terminar, o una candidata con un hueco que esa candidata cubre. Con el
+    catálogo completo basta con una herramienta del catálogo y un hueco de la vuelta (o
+    ninguno): si no sirve, no se ejecuta y gasta una acción.
     """
     if accion.accion == TERMINAR:
         return None
     elegida = next((c for c in obs.candidatas if c.nombre == accion.accion), None)
     if elegida is None:
         return f"acción fuera de las candidatas: {accion.accion!r}"
+    if es_catalogo_completo(obs):
+        huecos = {h.verificacion for h in obs.huecos}
+        if accion.objetivo_hueco is not None and accion.objetivo_hueco not in huecos:
+            return f"el hueco {accion.objetivo_hueco!r} no está entre los de esta vuelta"
+        return None
     if accion.objetivo_hueco not in elegida.cubre:
         return (f"{accion.accion} no cubre el hueco {accion.objetivo_hueco!r} "
                 f"(cubre {', '.join(elegida.cubre)})")
@@ -277,9 +301,22 @@ def entrada_registro(obs: Observacion, accion: Accion, duracion_ms: float) -> di
     return entrada
 
 
+def es_catalogo_completo(obs: Observacion) -> bool:
+    """Si la observación lleva el catálogo completo (E_libre) en lugar de las candidatas."""
+    return any(c.utilizable is not None for c in obs.candidatas)
+
+
 def como_dict(x) -> dict:
-    """Observacion o Accion como dict de JSON (listas en vez de tuplas), igual al guardarlo."""
-    return json.loads(json.dumps(asdict(x), ensure_ascii=False))
+    """Observacion o Accion como dict de JSON (listas en vez de tuplas), igual al guardarlo.
+
+    `utilizable` solo se guarda con el catálogo completo, para que el registro de D y E no
+    cambie.
+    """
+    d = json.loads(json.dumps(asdict(x), ensure_ascii=False))
+    for c in d.get("candidatas") or []:
+        if isinstance(c, dict) and c.get("utilizable") is None:
+            c.pop("utilizable", None)
+    return d
 
 
 def observacion_desde_dict(d: dict) -> Observacion:
@@ -289,7 +326,7 @@ def observacion_desde_dict(d: dict) -> Observacion:
         objetivo=d["objetivo"], huecos=tuple(Hueco(**h) for h in d["huecos"]),
         caras_bajo_umbral=tuple(d["caras_bajo_umbral"]),
         candidatas=tuple(Candidata(c["nombre"], c["descripcion"], tuple(c["cubre"]),
-                                   c["coste_ms"]) for c in d["candidatas"]),
+                                   c["coste_ms"], c.get("utilizable")) for c in d["candidatas"]),
         historial=tuple(Intento(i["iteracion"], i["accion"],
                                 tuple(tuple(r) for r in i["resultados"]))
                         for i in d["historial"]),

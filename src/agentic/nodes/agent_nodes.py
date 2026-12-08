@@ -53,6 +53,11 @@ def make_agent_nodes(catalogo: dict, perfil: Perfil,
         accion: Accion = state["accion"]
         herramienta = catalogo[accion.accion]
         iteracion = state["agent_log"][-1]["iteracion"]
+        if not herramienta.aplicable(state):
+            # Solo con el catálogo completo (E_libre): no se ejecuta y gasta una acción.
+            presupuesto = int(state.get("presupuesto") or 0) - 1
+            return ({"presupuesto": presupuesto, "recalcular": False},
+                    f"{herramienta.nombre}: no aplicable, no se ejecuta")
         e = herramienta.ejecutar(state)
         registro = [{**r, "tool": herramienta.nombre, "iteration": iteracion}
                     for r in e.registro]

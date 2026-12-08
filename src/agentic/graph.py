@@ -45,6 +45,7 @@ GRAPH_SYSTEMS: dict[str, tuple[str, str | None]] = {
     "D_min": ("agent_rules", "D_min"),
     "D": ("agent_rules", "D"),
     "E": ("agent_llm", "D"),
+    "E_libre": ("agent_llm", "D_libre"),
 }
 
 # Pasos comunes a todos los modos con apoyo, desde la calidad hasta el contrato.

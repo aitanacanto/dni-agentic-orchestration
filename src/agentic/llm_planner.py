@@ -22,7 +22,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from src.agentic import planner
-from src.agentic.planner import LLM, TERMINAR, Accion, Observacion
+from src.agentic.planner import LLM, TERMINAR, Accion, Candidata, Observacion
 
 PROMPTS = Path(__file__).parent / "prompts"
 REPO = Path(__file__).resolve().parents[2]
@@ -44,9 +44,13 @@ def _sha256(texto: str) -> str:
 
 def esquema(obs: Observacion) -> dict:
     """Esquema JSON de la respuesta para esta observación: solo las candidatas o
-    "terminar", y solo los huecos que cubren las candidatas (o null)."""
+    "terminar", y solo los huecos que cubren las candidatas (o null). Con el catálogo
+    completo, cualquier hueco de la vuelta."""
     acciones = [c.nombre for c in obs.candidatas] + [TERMINAR]
-    huecos = sorted({v for c in obs.candidatas for v in c.cubre})
+    if planner.es_catalogo_completo(obs):
+        huecos = sorted({h.verificacion for h in obs.huecos})
+    else:
+        huecos = sorted({v for c in obs.candidatas for v in c.cubre})
     hueco = ({"anyOf": [{"type": "string", "enum": huecos}, {"type": "null"}]} if huecos
              else {"type": "null"})
     return {"type": "object", "additionalProperties": False,
@@ -88,13 +92,21 @@ def entrada_llm(obs: Observacion) -> dict:
         "huecos": [{"verificacion": h.verificacion, "estado": h.estado, "causa": h.causa,
                     "central": h.central} for h in obs.huecos],
         "caras_bajo_umbral": list(obs.caras_bajo_umbral),
-        "candidatas": [{"nombre": c.nombre, "descripcion": c.descripcion, "cubre": list(c.cubre),
-                        "coste_ms": c.coste_ms} for c in obs.candidatas],
+        "candidatas": [_candidata_llm(c) for c in obs.candidatas],
         "historial": [{"iteracion": i.iteracion, "accion": i.accion,
                        "resultados": [{"campo": c, "estado": e, "causa": k}
                                       for c, e, k in i.resultados]} for i in obs.historial],
         "presupuesto": obs.presupuesto,
     }
+
+
+def _candidata_llm(c: Candidata) -> dict:
+    """Una herramienta como la ve el modelo; `utilizable`, solo con el catálogo completo."""
+    out = {"nombre": c.nombre, "descripcion": c.descripcion, "cubre": list(c.cubre),
+           "coste_ms": c.coste_ms}
+    if c.utilizable is not None:
+        out["utilizable"] = c.utilizable
+    return out
 
 
 def mensajes(prompt: Prompt, entrada: dict) -> list[dict]:

@@ -81,6 +81,7 @@ SYSTEMS: dict[str, Callable[[], Callable[[str, str], dict]]] = {
     "D_min": _graph("D_min"),
     "D": _graph("D"),
     "E": _graph("E"),
+    "E_libre": _graph("E_libre"),
 }
 
 
