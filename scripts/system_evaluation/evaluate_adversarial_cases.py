@@ -34,7 +34,7 @@ RESULTS_NAME = "adversarial_results.json"
 # Modo del grafo de cada sistema; A es el pipeline directo, sin grafo.
 GRAPH_MODES = {"A_grafo": "off", "B": "always", "C": "conditional", "B4": "always_all",
                "D_min": "agent_rules", "D": "agent_rules", "E": "agent_llm",
-               "E_libre": "agent_llm"}
+               "E_libre": "agent_llm", "D_lector": "agent_rules"}
 SYSTEMS = ("A", *GRAPH_MODES)
 
 # Las aceptaciones con alguna de estas sin evaluar se cuentan aparte.

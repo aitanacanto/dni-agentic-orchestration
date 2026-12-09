@@ -82,6 +82,7 @@ SYSTEMS: dict[str, Callable[[], Callable[[str, str], dict]]] = {
     "D": _graph("D"),
     "E": _graph("E"),
     "E_libre": _graph("E_libre"),
+    "D_lector": _graph("D_lector"),
 }
 
 
@@ -153,6 +154,9 @@ def agent_meta(runner) -> dict:
     describe = getattr(getattr(runner, "planificador", None), "descripcion", None)
     if describe is not None:
         meta["llm"] = describe()
+    describe = getattr(getattr(runner, "lector", None), "descripcion", None)
+    if describe is not None:
+        meta["lector"] = describe()
     return meta
 
 

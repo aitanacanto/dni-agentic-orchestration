@@ -13,6 +13,7 @@ usar las funciones de apoyo. Modos:
       actuar --(incorporó algo)--> refresh_fields -> validate -> ... -> observar
       planificar --(terminar)--> document_version -> assemble
   En E elige un modelo de lenguaje; si su respuesta no vale, el planificador de reglas.
+  En D_lector las herramientas leen el recorte con el LLM en lugar de PaddleOCR.
 """
 from __future__ import annotations
 
@@ -29,7 +30,7 @@ from src.agentic.nodes.support_nodes import make_support_nodes
 from src.agentic.quality_gate import QualityMarkingModel
 from src.agentic.state import GraphState, NodeTrace
 from src.agentic.tools import catalogo
-from src.reread.field_reread import paddle_ocr_fn
+from src.reread.field_reread import OcrFn, paddle_ocr_fn
 
 MODES = ("off", "always", "conditional", "always_all", "agent_rules", "agent_llm")
 AGENT_MODES = ("agent_rules", "agent_llm")
@@ -46,7 +47,10 @@ GRAPH_SYSTEMS: dict[str, tuple[str, str | None]] = {
     "D": ("agent_rules", "D"),
     "E": ("agent_llm", "D"),
     "E_libre": ("agent_llm", "D_libre"),
+    "D_lector": ("agent_rules", "D"),
 }
+# Sistemas cuyas herramientas leen con el LLM (llm_reader) en lugar de PaddleOCR.
+LECTOR_LLM: frozenset[str] = frozenset({"D_lector"})
 
 # Pasos comunes a todos los modos con apoyo, desde la calidad hasta el contrato.
 PIPELINE_CHAIN = ["quality", "read_front", "read_back", "merge", "parse_mrz", "validate",
@@ -56,14 +60,16 @@ AGENT_CHAIN = PIPELINE_CHAIN + ["observar", "planificar"]
 
 
 def build_graph(pipeline, mode: str = "off", perfil: planner.Perfil | None = None,
-                planificador: Planificador | None = None):
-    """Grafo compilado para un pipeline. Perfil y planificador solo cuentan en el agente."""
+                planificador: Planificador | None = None, lector: OcrFn | None = None):
+    """Grafo compilado para un pipeline. Perfil, planificador y lector solo cuentan en el
+    agente; sin lector, las herramientas leen con PaddleOCR."""
     if mode not in MODES:
         raise ValueError(f"modo desconocido: {mode} (disponibles: {MODES})")
     if mode == "off":
         graph = _linear(pipeline)
     elif mode in AGENT_MODES:
-        graph = _agent(pipeline, mode, perfil or planner.D, planificador or default_planner(mode))
+        graph = _agent(pipeline, mode, perfil or planner.D,
+                       planificador or default_planner(mode), lector)
     elif mode == "always_all":
         graph = _with_support(pipeline, "always", redundancias=True)
     else:
@@ -114,12 +120,14 @@ def _with_support(pipeline, mode: str, redundancias: bool = False) -> StateGraph
     return graph
 
 
-def _agent(pipeline, mode: str, perfil: planner.Perfil, planificador: Planificador) -> StateGraph:
-    """D, D_min y E: el bucle del agente con sus herramientas."""
+def _agent(pipeline, mode: str, perfil: planner.Perfil, planificador: Planificador,
+           lector: OcrFn | None = None) -> StateGraph:
+    """D, D_min, E y D_lector: el bucle del agente con sus herramientas."""
     support = make_support_nodes(pipeline, mode)
     nodes = {**make_nodes(pipeline, QualityMarkingModel()),
              "quality": support["quality"], "refresh_fields": support["refresh_fields"],
-             **make_agent_nodes(catalogo(paddle_ocr_fn(pipeline.ocr)), perfil, planificador)}
+             **make_agent_nodes(catalogo(lector or paddle_ocr_fn(pipeline.ocr)), perfil,
+                                planificador)}
     return agent_topology(nodes)
 
 
@@ -178,18 +186,22 @@ class GraphRunner:
     """
 
     def __init__(self, pipeline, mode: str = "off", perfil: planner.Perfil | None = None,
-                 planificador: Planificador | None = None) -> None:
+                 planificador: Planificador | None = None, lector: OcrFn | None = None) -> None:
         self.pipeline = pipeline
         self.mode = mode
         agent = mode in AGENT_MODES
         self.perfil = (perfil or planner.D) if agent else None
         self.planificador = (planificador or default_planner(mode)) if agent else None
-        self.app = build_graph(pipeline, mode, self.perfil, self.planificador)
+        self.lector = lector if agent else None
+        self.app = build_graph(pipeline, mode, self.perfil, self.planificador, self.lector)
 
     @classmethod
     def for_system(cls, system: str, pipeline, **kwargs) -> GraphRunner:
         """El runner de un sistema de GRAPH_SYSTEMS."""
         mode, perfil = GRAPH_SYSTEMS[system]
+        if system in LECTOR_LLM and "lector" not in kwargs:
+            from src.agentic.llm_reader import desde_entorno  # solo si se usa el LLM
+            kwargs["lector"] = desde_entorno()
         return cls(pipeline, mode=mode,
                    perfil=planner.PERFILES[perfil] if perfil else None, **kwargs)
 
