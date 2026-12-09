@@ -1,0 +1,53 @@
+{
+  "lecturas": {
+    "6d4e5ec416d4937ccdd6f56c2a4a2ae0115a75295f837ac03abcc95f9912db49": {
+      "salida": "999999999R",
+      "error": null,
+      "llm_ms": 5153.942,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "653341823b54c91dd6ce4c0fcfbe3733748615117735f8fea43ae2dc9e9e16c2": {
+      "salida": "999999999R",
+      "error": null,
+      "llm_ms": 1695.065,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "a8e0f4fa301f12ecedd28f2c61fa86681d6656356e1f96d2bf401968640214ef": {
+      "salida": "02 06 2031",
+      "error": null,
+      "llm_ms": 1578.265,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "5d65374b628e631c59226fedf5b9fba074a0b385f55f6b2e3451fb8299a4f63a": {
+      "salida": "CARMEN",
+      "error": null,
+      "llm_ms": 686.989,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "9a8707e9df966d1d574021999ef683e957d15b2b6a80ade3a12c2822a20349c1": {
+      "salida": "ARTE DE LA LENGUA ESPAÑOLA\nESPAÑOLA\nESPAÑOLA",
+      "error": null,
+      "llm_ms": 2736.511,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "eaab856b7ee5bee507ca109d15d71929379556eeee43c4b456488a1409b5af4e": {
+      "salida": "999999999R",
+      "error": null,
+      "llm_ms": 1654.289,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "8ccec294f7d779e86f7d3c2664e5884fddacae8f38d2fbc47720d71257011a71": {
+      "salida": "999999999R",
+      "error": null,
+      "llm_ms": 1678.021,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "lecturas": {
+    "653341823b54c91dd6ce4c0fcfbe3733748615117735f8fea43ae2dc9e9e16c2": {
+      "salida": "999999999R",
+      "error": null,
+      "llm_ms": 5567.011,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "a8e0f4fa301f12ecedd28f2c61fa86681d6656356e1f96d2bf401968640214ef": {
+      "salida": "02 06 2031",
+      "error": null,
+      "llm_ms": 5597.071,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "a3a4e3c41019233e36c219b18bfd6747f2204578b3f7307b01c7b4be321d817b": {
+      "salida": "F",
+      "error": null,
+      "llm_ms": 4473.539,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "bd8e886292cacb52d3613711bd9c65856201cee81832614648c08c53a24dbc4f": {
+      "salida": "CARMEN",
+      "error": null,
+      "llm_ms": 4399.685,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "0da4f90dcae5df031d02ac2f331a7ba61fd7a6cca1034674bd4c65f04b0ed55f": {
+      "salida": "ESPAÑOLA\nESPAÑOLA",
+      "error": null,
+      "llm_ms": 5886.721,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "9bdbeb450e8f8af24cee8c43238aa7cfc611bfe0724359dbf0e3d0f8a10273e0": {
+      "salida": "F",
+      "error": null,
+      "llm_ms": 4236.44,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "40df6a69bb4d5678c848b2c992766466ea1b08138c9cfb50e2d66e4a69b3e710": {
+      "salida": "CARMEN",
+      "error": null,
+      "llm_ms": 4325.548,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "e7a59c3522685e3933669bd01681784059a3290acf95f5db28263befbaa973f5": {
+      "salida": "ESPAÑOLA\nESPAÑOLA",
+      "error": null,
+      "llm_ms": 5523.539,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "151dda4b128c451cc07d2b042b1be1f56e1091a439495220b41faf0c68324c13": {
+      "salida": "VACIO",
+      "error": null,
+      "llm_ms": 4903.185,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "263e5f7554e3e0f69543863148efb9481ead41e68cdb0da8262783a82b073c74": {
+      "salida": "JUAN",
+      "error": null,
+      "llm_ms": 4282.294,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "5c4ec40762cb4e5d3dcd23ca0f9dae94f0d0954201e65fa8948535280e6307f9": {
+      "salida": "ESPAÑOLA\nESPAÑOLA",
+      "error": null,
+      "llm_ms": 5691.253,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "52911f573ffc98542a2ebacdf2192daab4e5250774968cd86e57800043c27d8d": {
+      "salida": "F",
+      "error": null,
+      "llm_ms": 4180.583,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "234d298a195a2e422f3cbeeb15e5dcbe7373f7b8a540f0509c62ff87ed85a473": {
+      "salida": "CARMEN",
+      "error": null,
+      "llm_ms": 4152.531,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "c9d463a9317564f802387b17f401b3563f5828565a43b2597cc5ca766b45e133": {
+      "salida": "GARCIA\nLOPEZ",
+      "error": null,
+      "llm_ms": 4667.24,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "aca8983da4482e4d2da4292b4d6a6ac36a41e0e70b7471c6e107c0001378086d": {
+      "salida": "N SHIRT\nCARMEN",
+      "error": null,
+      "llm_ms": 4461.348,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "e5596f5f673e7ef99b1790d31083f79b2c30d92dea9b860ca8c304b52fd928e0": {
+      "salida": "GARCIA\nLOPEZ",
+      "error": null,
+      "llm_ms": 4760.613,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "e3f4396db976ecc9f21d4465067b461a56bc389e3e2a3517e3db411b80381a0b": {
+      "salida": "M",
+      "error": null,
+      "llm_ms": 4268.271,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "aab0c2bca591e83826e6383cffc69889d592ca3c0fe1ccf38b11824e95dccf9f": {
+      "salida": "VACIO",
+      "error": null,
+      "llm_ms": 4404.445,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "a7cd27a06079f670dd65d8664b7e38d8cf18ca7f1b129929e0a85f3af4d5f7c0": {
+      "salida": "CARMEN",
+      "error": null,
+      "llm_ms": 4192.988,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "1e8b6398f4dddf012125b1bd0113e34875840ea27a2aaae57a4e58f27d029544": {
+      "salida": "ESPAÑOLA\nESPAÑOLA",
+      "error": null,
+      "llm_ms": 4964.255,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "5d65374b628e631c59226fedf5b9fba074a0b385f55f6b2e3451fb8299a4f63a": {
+      "salida": "CARMEN",
+      "error": null,
+      "llm_ms": 4173.986,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "9a8707e9df966d1d574021999ef683e957d15b2b6a80ade3a12c2822a20349c1": {
+      "salida": "ARTE DE LA LENGUA ESPAÑOLA\nESPAÑOLA\nESPAÑOLA",
+      "error": null,
+      "llm_ms": 6426.338,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "eaab856b7ee5bee507ca109d15d71929379556eeee43c4b456488a1409b5af4e": {
+      "salida": "999999999R",
+      "error": null,
+      "llm_ms": 4931.692,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    },
+    "8ccec294f7d779e86f7d3c2664e5884fddacae8f38d2fbc47720d71257011a71": {
+      "salida": "999999999R",
+      "error": null,
+      "llm_ms": 5312.261,
+      "modelo": "bonsai-9b-pq2_0",
+      "prompt_hash": "41c028e57438"
+    }
+  }
+}
