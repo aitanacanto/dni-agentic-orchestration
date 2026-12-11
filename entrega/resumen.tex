@@ -1,0 +1,63 @@
+% Resumen del TFG para entregar por separado (zip de entrega).
+% Compilar con: pdflatex resumen.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage[top=3cm,bottom=3cm,left=3cm,right=3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+
+% ---------------------------------------------------------------------------
+% Datos del trabajo
+% ---------------------------------------------------------------------------
+\newcommand{\autora}{Aitana Cantó Rico}
+\newcommand{\titulotfg}{Herramientas frente a decisión en la orquestación agéntica: el DNI español como caso de estudio}
+\newcommand{\subtitulotfg}{Validación del contenido del documento usando diferentes configuraciones a partir de la MRZ y de la coherencia entre anverso y reverso}
+\newcommand{\titulacion}{Grado en Ingeniería Informática}
+\newcommand{\centro}{Escuela Politécnica Superior, Universidad de Alicante}
+\newcommand{\fecha}{Diciembre 2026}
+
+% ---------------------------------------------------------------------------
+% Encabezado y pie
+% ---------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape \autora}
+\fancyhead[R]{\small\scshape Trabajo Fin de Grado · \fecha}
+\fancyfoot[C]{\small\itshape \titulotfg}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+
+\begin{document}
+
+% Datos del trabajo al inicio de la página
+\begin{center}
+  {\Large\bfseries \titulotfg\par}
+  \vspace{0.6cm}
+  {\small\itshape \subtitulotfg\par}
+  \vspace{0.6cm}
+  \textbf{Autora:} \autora\par
+  \vspace{0.2cm}
+  \textbf{Tutores:} José García Rodríguez (Tecnología Informática y Computación)\\
+  Ángela Sánchez Pérez (Facephi)\par
+  \vspace{0.4cm}
+  {\small \titulacion\\ \centro\par}
+\end{center}
+
+\vspace{0.8cm}
+
+\section*{Resumen}
+
+Este trabajo estudia qué aporta una capa de orquestación con agentes a un sistema de validación documental, y separa lo que se debe a las herramientas de lo que se debe a decidir cuándo usarlas. El caso de estudio es el Documento Nacional de Identidad (DNI) español. Primero se desarrolla un sistema determinista que valida el contenido del documento a partir de sus dos caras. Se apoya en la zona de lectura mecánica (MRZ) y en la coherencia entre anverso y reverso, y decide si el documento es válido, inválido o necesita revisión manual, con el motivo registrado.
+
+Sobre ese sistema se añaden dos tipos de herramientas: un filtro de calidad de imagen y la relectura de los campos que no se han podido leer. Se compara aplicarlas siempre con varias formas de decidir cuándo usarlas, desde una regla fija hasta un agente que planifica con reglas o con un modelo de lenguaje local. Todas las configuraciones comparten el código que emite el veredicto, así que las diferencias solo pueden venir de la orquestación. La evaluación se hace con casos manipulados y degradados construidos para el trabajo. Las herramientas son las que mejoran el acierto, y decidir con reglas cuándo usarlas reduce el coste sin cambiar los veredictos. Con un modelo de lenguaje como planificador, los veredictos son los mismos, pero el tiempo de ejecución aumenta. El trabajo se ha realizado en colaboración con Facephi, empresa de \textit{onboarding} digital.
+
+% Si la plantilla o el repositorio (RUA) piden palabras clave, descomentar y ajustar:
+% \textbf{Palabras clave:} orquestación agéntica, validación documental, DNI, MRZ, OCR, modelos de lenguaje.
+
+\end{document}
